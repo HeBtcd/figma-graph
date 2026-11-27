@@ -1,0 +1,11 @@
+{
+  "name": "canon-render",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "design.json → SVG / Markdown / PNG renderer. No dependencies.",
+  "license": "MIT",
+  "scripts": {
+    "render": "node tools/render.mjs"
+  }
+}

@@ -1,0 +1,28 @@
+{
+ "file": "F:/Dev/live-graph/Tools~/render-html/fixtures/example.fig",
+ "source": "../canonical.example.json",
+ "counts": {
+  "emitted": {
+   "CANVAS": 1,
+   "ELLIPSE": 1,
+   "FRAME": 1,
+   "INSTANCE": 1,
+   "ROUNDED_RECTANGLE": 1,
+   "SYMBOL(COMPONENT)": 1
+  },
+  "emittedTotal": 6,
+  "consumedInstanceInternals": {},
+  "consumedTotal": 0,
+  "skipped": {},
+  "skippedTotal": 0,
+  "degradedCount": 0,
+  "derivedOverrideFields": 0,
+  "carriedFields": {}
+ },
+ "images": {
+  "embedded": 0,
+  "thumbnailsReused": 0,
+  "missing": []
+ },
+ "degraded": []
+}

@@ -1,0 +1,3524 @@
+{
+  "name": "Untitled",
+  "schemaVersion": 0,
+  "editorType": "figma",
+  "document": {
+    "id": "0:0",
+    "type": "DOCUMENT",
+    "name": "Untitled",
+    "children": [
+      {
+        "id": "0:1",
+        "name": "Page 1",
+        "type": "CANVAS",
+        "children": [
+          {
+            "id": "22:2",
+            "name": "fx-shadow-24",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": false,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L140 0 L140 100 L0 100 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 140,
+              "height": 100
+            },
+            "absoluteRenderBounds": {
+              "x": 0,
+              "y": 0,
+              "width": 140,
+              "height": 100
+            },
+            "rotation": 0,
+            "stackMode": "NONE",
+            "stackSpacing": 0,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 0,
+            "stackPaddingRight": 0,
+            "stackVerticalPadding": 0,
+            "stackPaddingBottom": 0,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "FIXED",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 140,
+              "y": 100
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:3",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [
+                  {
+                    "type": "DROP_SHADOW",
+                    "visible": true,
+                    "radius": 24,
+                    "boundVariables": {},
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 8
+                    },
+                    "spread": 0,
+                    "blendMode": "NORMAL",
+                    "showShadowBehindNode": true
+                  }
+                ],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L80 0 L80 50 L0 50 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 30,
+                  "y": 10,
+                  "width": 80,
+                  "height": 50
+                },
+                "absoluteRenderBounds": {
+                  "x": 6,
+                  "y": 0,
+                  "width": 128,
+                  "height": 92
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 80,
+                  "y": 50
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.949999988079071,
+                      "g": 0.949999988079071,
+                      "b": 0.9800000190734863
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 30,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 10
+                },
+                "componentPropRefs": null
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 0,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          },
+          {
+            "id": "22:4",
+            "name": "fx-stroke-align",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": false,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L220 0 L220 60 L0 60 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 188,
+              "y": 0,
+              "width": 220,
+              "height": 60
+            },
+            "absoluteRenderBounds": {
+              "x": 188,
+              "y": 0,
+              "width": 220,
+              "height": 60
+            },
+            "rotation": 0,
+            "stackMode": "NONE",
+            "stackSpacing": 0,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 0,
+            "stackPaddingRight": 0,
+            "stackVerticalPadding": 0,
+            "stackPaddingBottom": 0,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "FIXED",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 220,
+              "y": 60
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:5",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L64 0 L64 40 L0 40 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L0 -6 L-6 -6 L-6 0 L0 0 Z M64 0 L70 0 L70 -6 L64 -6 L64 0 Z M64 40 L64 46 L70 46 L70 40 L64 40 Z M0 40 L-6 40 L-6 46 L0 46 L0 40 Z M0 0 L0 6 L64 6 L64 0 L64 -6 L0 -6 L0 0 Z M64 0 L58 0 L58 40 L64 40 L70 40 L70 0 L64 0 Z M64 40 L64 34 L0 34 L0 40 L0 46 L64 46 L64 40 Z M0 40 L6 40 L6 0 L0 0 L-6 0 L-6 40 L0 40 Z"
+                  }
+                ],
+                "absoluteBoundingBox": {
+                  "x": 188,
+                  "y": 10,
+                  "width": 64,
+                  "height": 40
+                },
+                "absoluteRenderBounds": {
+                  "x": 188,
+                  "y": 10,
+                  "width": 64,
+                  "height": 40
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 64,
+                  "y": 40
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 6,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 1,
+                      "g": 1,
+                      "b": 1
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.8999999761581421,
+                      "g": 0.20000000298023224,
+                      "b": 0.20000000298023224
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 0,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 10
+                },
+                "componentPropRefs": null
+              },
+              {
+                "id": "22:6",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "CENTER",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L64 0 L64 40 L0 40 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L0 -3 L-3 -3 L-3 0 L0 0 Z M64 0 L67 0 L67 -3 L64 -3 L64 0 Z M64 40 L64 43 L67 43 L67 40 L64 40 Z M0 40 L-3 40 L-3 43 L0 43 L0 40 Z M0 0 L0 3 L64 3 L64 0 L64 -3 L0 -3 L0 0 Z M64 0 L61 0 L61 40 L64 40 L67 40 L67 0 L64 0 Z M64 40 L64 37 L0 37 L0 40 L0 43 L64 43 L64 40 Z M0 40 L3 40 L3 0 L0 0 L-3 0 L-3 40 L0 40 Z"
+                  }
+                ],
+                "absoluteBoundingBox": {
+                  "x": 264,
+                  "y": 10,
+                  "width": 64,
+                  "height": 40
+                },
+                "absoluteRenderBounds": {
+                  "x": 261,
+                  "y": 7,
+                  "width": 70,
+                  "height": 46
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 64,
+                  "y": 40
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 6,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 1,
+                      "g": 1,
+                      "b": 1
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.8999999761581421,
+                      "g": 0.20000000298023224,
+                      "b": 0.20000000298023224
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 76,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 10
+                },
+                "componentPropRefs": null
+              },
+              {
+                "id": "22:7",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "OUTSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L64 0 L64 40 L0 40 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L0 -6 L-6 -6 L-6 0 L0 0 Z M64 0 L70 0 L70 -6 L64 -6 L64 0 Z M64 40 L64 46 L70 46 L70 40 L64 40 Z M0 40 L-6 40 L-6 46 L0 46 L0 40 Z M0 0 L0 6 L64 6 L64 0 L64 -6 L0 -6 L0 0 Z M64 0 L58 0 L58 40 L64 40 L70 40 L70 0 L64 0 Z M64 40 L64 34 L0 34 L0 40 L0 46 L64 46 L64 40 Z M0 40 L6 40 L6 0 L0 0 L-6 0 L-6 40 L0 40 Z"
+                  }
+                ],
+                "absoluteBoundingBox": {
+                  "x": 340,
+                  "y": 10,
+                  "width": 64,
+                  "height": 40
+                },
+                "absoluteRenderBounds": {
+                  "x": 334,
+                  "y": 4,
+                  "width": 74,
+                  "height": 52
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 64,
+                  "y": 40
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 6,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 1,
+                      "g": 1,
+                      "b": 1
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.8999999761581421,
+                      "g": 0.20000000298023224,
+                      "b": 0.20000000298023224
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 152,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 10
+                },
+                "componentPropRefs": null
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 188,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          },
+          {
+            "id": "22:8",
+            "name": "fx-mask-alpha",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": false,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L120 0 L120 90 L0 90 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 456,
+              "y": 0,
+              "width": 120,
+              "height": 90
+            },
+            "absoluteRenderBounds": {
+              "x": 456,
+              "y": 0,
+              "width": 120,
+              "height": 90
+            },
+            "rotation": 0,
+            "stackMode": "NONE",
+            "stackSpacing": 0,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 0,
+            "stackPaddingRight": 0,
+            "stackVerticalPadding": 0,
+            "stackPaddingBottom": 0,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "FIXED",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 120,
+              "y": 90
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:10",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L60 0 L60 90 L0 90 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 511,
+                  "y": 0,
+                  "width": 60,
+                  "height": 90
+                },
+                "absoluteRenderBounds": null,
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 60,
+                  "y": 90
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": true,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 1,
+                      "g": 1,
+                      "b": 1
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 55,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                },
+                "componentPropRefs": null
+              },
+              {
+                "id": "22:9",
+                "name": "Ellipse",
+                "type": "ELLIPSE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M110 40 C110 62.0914 85.3757 80 55 80 C24.6243 80 0 62.0914 0 40 C0 17.9086 24.6243 0 55 0 C85.3757 0 110 17.9086 110 40 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 461,
+                  "y": 5,
+                  "width": 110,
+                  "height": 80
+                },
+                "absoluteRenderBounds": {
+                  "x": 511,
+                  "y": 5,
+                  "width": 60,
+                  "height": 80
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "arcData": {
+                  "startingAngle": 0,
+                  "endingAngle": 6.2831854820251465,
+                  "innerRadius": 0
+                },
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 110,
+                  "y": 80
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.20000000298023224,
+                      "g": 0.6000000238418579,
+                      "b": 0.949999988079071
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 5,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 5
+                },
+                "componentPropRefs": null
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 456,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          },
+          {
+            "id": "22:11",
+            "name": "fx-image",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": false,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L96 0 L96 96 L0 96 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 624,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            "absoluteRenderBounds": {
+              "x": 624,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            "rotation": 0,
+            "stackMode": "NONE",
+            "stackSpacing": 0,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 0,
+            "stackPaddingRight": 0,
+            "stackVerticalPadding": 0,
+            "stackPaddingBottom": 0,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "FIXED",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 96,
+              "y": 96
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:12",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L96 0 L96 96 L0 96 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 624,
+                  "y": 0,
+                  "width": 96,
+                  "height": 96
+                },
+                "absoluteRenderBounds": {
+                  "x": 624,
+                  "y": 0,
+                  "width": 96,
+                  "height": 96
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 96,
+                  "y": 96
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "IMAGE",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "scalingFactor": 1,
+                    "rotation": 0,
+                    "filters": {
+                      "exposure": 0,
+                      "contrast": 0,
+                      "saturation": 0,
+                      "temperature": 0,
+                      "tint": 0,
+                      "highlights": 0,
+                      "shadows": 0
+                    },
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "image": {
+                      "hash": "ed496539e7e4be5bca424511d703cd95893b5465"
+                    },
+                    "imageScaleMode": "FILL"
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 0,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                },
+                "componentPropRefs": null
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 624,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          },
+          {
+            "id": "22:13",
+            "name": "fx-text",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": false,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L200 0 L200 60 L0 60 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 768,
+              "y": 0,
+              "width": 200,
+              "height": 60
+            },
+            "absoluteRenderBounds": {
+              "x": 768,
+              "y": 0,
+              "width": 200,
+              "height": 60
+            },
+            "rotation": 0,
+            "stackMode": "NONE",
+            "stackSpacing": 0,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 0,
+            "stackPaddingRight": 0,
+            "stackVerticalPadding": 0,
+            "stackPaddingBottom": 0,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "FIXED",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 200,
+              "y": 60
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:14",
+                "name": "Fixture text",
+                "type": "TEXT",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "strokeAlign": "OUTSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M2.11364 23 L2.11364 5.54545 L12.5795 5.54545 L12.5795 7.42045 L4.22727 7.42045 L4.22727 13.3182 L11.7955 13.3182 L11.7955 15.1932 L4.22727 15.1932 L4.22727 23 L2.11364 23 Z M15.9268 23 L15.9268 9.90909 L17.9382 9.90909 L17.9382 23 L15.9268 23 Z M16.9496 7.72727 C16.5575 7.72727 16.2195 7.59375 15.9354 7.3267 C15.657 7.05966 15.5178 6.73864 15.5178 6.36364 C15.5178 5.98864 15.657 5.66761 15.9354 5.40057 C16.2195 5.13352 16.5575 5 16.9496 5 C17.3416 5 17.6768 5.13352 17.9553 5.40057 C18.2393 5.66761 18.3814 5.98864 18.3814 6.36364 C18.3814 6.73864 18.2393 7.05966 17.9553 7.3267 C17.6768 7.59375 17.3416 7.72727 16.9496 7.72727 Z M23.1222 9.90909 L26.2585 15.2614 L29.3949 9.90909 L31.7131 9.90909 L27.4858 16.4545 L31.7131 23 L29.3949 23 L26.2585 17.9205 L23.1222 23 L20.804 23 L24.9631 16.4545 L20.804 9.90909 L23.1222 9.90909 Z M40.2763 9.90909 L40.2763 11.6136 L33.4922 11.6136 L33.4922 9.90909 L40.2763 9.90909 Z M35.4695 6.77273 L37.4808 6.77273 L37.4808 19.25 C37.4808 19.8182 37.5632 20.2443 37.728 20.5284 C37.8984 20.8068 38.1143 20.9943 38.3757 21.0909 C38.6428 21.1818 38.924 21.2273 39.2195 21.2273 C39.4411 21.2273 39.6229 21.2159 39.7649 21.1932 C39.907 21.1648 40.0206 21.142 40.1058 21.125 L40.5149 22.9318 C40.3786 22.983 40.1882 23.0341 39.9439 23.0852 C39.6996 23.142 39.3899 23.1705 39.0149 23.1705 C38.4467 23.1705 37.8899 23.0483 37.3445 22.804 C36.8047 22.5597 36.3558 22.1875 35.9979 21.6875 C35.6456 21.1875 35.4695 20.5568 35.4695 19.7955 L35.4695 6.77273 Z M51.5518 17.6477 L51.5518 9.90909 L53.5632 9.90909 L53.5632 23 L51.5518 23 L51.5518 20.7841 L51.4155 20.7841 C51.1087 21.4489 50.6314 22.0142 49.9837 22.4801 C49.3359 22.9403 48.5178 23.1705 47.5291 23.1705 C46.7109 23.1705 45.9837 22.9915 45.3473 22.6335 C44.7109 22.2699 44.2109 21.7244 43.8473 20.9972 C43.4837 20.2642 43.3018 19.3409 43.3018 18.2273 L43.3018 9.90909 L45.3132 9.90909 L45.3132 18.0909 C45.3132 19.0455 45.5803 19.8068 46.1143 20.375 C46.6541 20.9432 47.3416 21.2273 48.1768 21.2273 C48.6768 21.2273 49.1854 21.0994 49.7024 20.8438 C50.2251 20.5881 50.6626 20.196 51.0149 19.6676 C51.3729 19.1392 51.5518 18.4659 51.5518 17.6477 Z M57.2472 23 L57.2472 9.90909 L59.1903 9.90909 L59.1903 11.8864 L59.3267 11.8864 C59.5653 11.2386 59.9972 10.7131 60.6222 10.3097 C61.2472 9.90625 61.9517 9.70454 62.7358 9.70454 C62.8835 9.70454 63.0682 9.70739 63.2898 9.71307 C63.5114 9.71875 63.679 9.72727 63.7926 9.73864 L63.7926 11.7841 C63.7244 11.767 63.5682 11.7415 63.3239 11.7074 C63.0852 11.6676 62.8324 11.6477 62.5653 11.6477 C61.929 11.6477 61.3608 11.7812 60.8608 12.0483 C60.3665 12.3097 59.9744 12.6733 59.6847 13.1392 C59.4006 13.5994 59.2585 14.125 59.2585 14.7159 L59.2585 23 L57.2472 23 Z M71.267 23.2727 C70.0057 23.2727 68.9176 22.9943 68.0028 22.4375 C67.0938 21.875 66.392 21.0909 65.8977 20.0852 C65.4091 19.0739 65.1648 17.8977 65.1648 16.5568 C65.1648 15.2159 65.4091 14.0341 65.8977 13.0114 C66.392 11.983 67.0795 11.1818 67.9602 10.608 C68.8466 10.0284 69.8807 9.73864 71.0625 9.73864 C71.7443 9.73864 72.4176 9.85227 73.0824 10.0795 C73.7472 10.3068 74.3523 10.6761 74.8977 11.1875 C75.4432 11.6932 75.8778 12.3636 76.2017 13.1989 C76.5256 14.0341 76.6875 15.0625 76.6875 16.2841 L76.6875 17.1364 L66.5966 17.1364 L66.5966 15.3977 L74.642 15.3977 C74.642 14.6591 74.4943 14 74.1989 13.4205 C73.9091 12.8409 73.4943 12.3835 72.9545 12.0483 C72.4205 11.7131 71.7898 11.5455 71.0625 11.5455 C70.2614 11.5455 69.5682 11.7443 68.983 12.142 C68.4034 12.5341 67.9574 13.0455 67.6449 13.6761 C67.3324 14.3068 67.1761 14.983 67.1761 15.7045 L67.1761 16.8636 C67.1761 17.8523 67.3466 18.6903 67.6875 19.3778 C68.0341 20.0597 68.5142 20.5795 69.1278 20.9375 C69.7415 21.2898 70.4545 21.4659 71.267 21.4659 C71.7955 21.4659 72.2727 21.392 72.6989 21.2443 C73.1307 21.0909 73.5028 20.8636 73.8153 20.5625 C74.1278 20.2557 74.3693 19.875 74.5398 19.4205 L76.483 19.9659 C76.2784 20.625 75.9347 21.2045 75.4517 21.7045 C74.9688 22.1989 74.3722 22.5852 73.6619 22.8636 C72.9517 23.1364 72.1534 23.2727 71.267 23.2727 Z M92.1903 9.90909 L92.1903 11.6136 L85.4062 11.6136 L85.4062 9.90909 L92.1903 9.90909 Z M87.3835 6.77273 L89.3949 6.77273 L89.3949 19.25 C89.3949 19.8182 89.4773 20.2443 89.642 20.5284 C89.8125 20.8068 90.0284 20.9943 90.2898 21.0909 C90.5568 21.1818 90.8381 21.2273 91.1335 21.2273 C91.3551 21.2273 91.5369 21.2159 91.679 21.1932 C91.821 21.1648 91.9347 21.142 92.0199 21.125 L92.429 22.9318 C92.2926 22.983 92.1023 23.0341 91.858 23.0852 C91.6136 23.142 91.304 23.1705 90.929 23.1705 C90.3608 23.1705 89.804 23.0483 89.2585 22.804 C88.7188 22.5597 88.2699 22.1875 87.9119 21.6875 C87.5597 21.1875 87.3835 20.5568 87.3835 19.7955 L87.3835 6.77273 Z M100.564 23.2727 C99.3026 23.2727 98.2145 22.9943 97.2997 22.4375 C96.3906 21.875 95.6889 21.0909 95.1946 20.0852 C94.706 19.0739 94.4616 17.8977 94.4616 16.5568 C94.4616 15.2159 94.706 14.0341 95.1946 13.0114 C95.6889 11.983 96.3764 11.1818 97.2571 10.608 C98.1435 10.0284 99.1776 9.73864 100.359 9.73864 C101.041 9.73864 101.714 9.85227 102.379 10.0795 C103.044 10.3068 103.649 10.6761 104.195 11.1875 C104.74 11.6932 105.175 12.3636 105.499 13.1989 C105.822 14.0341 105.984 15.0625 105.984 16.2841 L105.984 17.1364 L95.8935 17.1364 L95.8935 15.3977 L103.939 15.3977 C103.939 14.6591 103.791 14 103.496 13.4205 C103.206 12.8409 102.791 12.3835 102.251 12.0483 C101.717 11.7131 101.087 11.5455 100.359 11.5455 C99.5582 11.5455 98.8651 11.7443 98.2798 12.142 C97.7003 12.5341 97.2543 13.0455 96.9418 13.6761 C96.6293 14.3068 96.473 14.983 96.473 15.7045 L96.473 16.8636 C96.473 17.8523 96.6435 18.6903 96.9844 19.3778 C97.331 20.0597 97.8111 20.5795 98.4247 20.9375 C99.0384 21.2898 99.7514 21.4659 100.564 21.4659 C101.092 21.4659 101.57 21.392 101.996 21.2443 C102.428 21.0909 102.8 20.8636 103.112 20.5625 C103.425 20.2557 103.666 19.875 103.837 19.4205 L105.78 19.9659 C105.575 20.625 105.232 21.2045 104.749 21.7045 C104.266 22.1989 103.669 22.5852 102.959 22.8636 C102.249 23.1364 101.45 23.2727 100.564 23.2727 Z M110.192 9.90909 L113.329 15.2614 L116.465 9.90909 L118.783 9.90909 L114.556 16.4545 L118.783 23 L116.465 23 L113.329 17.9205 L110.192 23 L107.874 23 L112.033 16.4545 L107.874 9.90909 L110.192 9.90909 Z M127.347 9.90909 L127.347 11.6136 L120.562 11.6136 L120.562 9.90909 L127.347 9.90909 Z M122.54 6.77273 L124.551 6.77273 L124.551 19.25 C124.551 19.8182 124.634 20.2443 124.798 20.5284 C124.969 20.8068 125.185 20.9943 125.446 21.0909 C125.713 21.1818 125.994 21.2273 126.29 21.2273 C126.511 21.2273 126.693 21.2159 126.835 21.1932 C126.977 21.1648 127.091 21.142 127.176 21.125 L127.585 22.9318 C127.449 22.983 127.259 23.0341 127.014 23.0852 C126.77 23.142 126.46 23.1705 126.085 23.1705 C125.517 23.1705 124.96 23.0483 124.415 22.804 C123.875 22.5597 123.426 22.1875 123.068 21.6875 C122.716 21.1875 122.54 20.5568 122.54 19.7955 L122.54 6.77273 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 776,
+                  "y": 16,
+                  "width": 129,
+                  "height": 29
+                },
+                "absoluteRenderBounds": {
+                  "x": 778.1136474609375,
+                  "y": 21,
+                  "width": 125.4715576171875,
+                  "height": 18.272727966308594
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 129,
+                  "y": 29
+                },
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.10000000149011612,
+                      "g": 0.10000000149011612,
+                      "b": 0.15000000596046448
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 8,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 16
+                },
+                "textData": {
+                  "characters": "Fixture text"
+                },
+                "componentPropRefs": null,
+                "fontName": {
+                  "family": "Inter",
+                  "style": "Regular"
+                },
+                "fontWeight": 400,
+                "fontSize": 24,
+                "letterSpacing": {
+                  "value": 0,
+                  "units": "PIXELS"
+                },
+                "lineHeight": {
+                  "value": 100,
+                  "units": "PERCENT"
+                },
+                "textAutoResize": "WIDTH_AND_HEIGHT",
+                "textAlignHorizontal": "LEFT",
+                "textAlignVertical": "TOP",
+                "textDecoration": "NONE",
+                "textCase": "ORIGINAL",
+                "paragraphSpacing": 0,
+                "paragraphIndent": 0,
+                "textTruncation": "DISABLED",
+                "maxLines": null,
+                "listSpacing": 0
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 768,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          },
+          {
+            "id": "22:15",
+            "name": "fx-layered",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": false,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 1016,
+              "y": 0,
+              "width": 80,
+              "height": 80
+            },
+            "absoluteRenderBounds": {
+              "x": 1016,
+              "y": 0,
+              "width": 80,
+              "height": 80
+            },
+            "rotation": 0,
+            "stackMode": "NONE",
+            "stackSpacing": 0,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 0,
+            "stackPaddingRight": 0,
+            "stackVerticalPadding": 0,
+            "stackPaddingBottom": 0,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "FIXED",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 80,
+              "y": 80
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:16",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1016,
+                  "y": 0,
+                  "width": 80,
+                  "height": 80
+                },
+                "absoluteRenderBounds": {
+                  "x": 1016,
+                  "y": 0,
+                  "width": 80,
+                  "height": 80
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 80,
+                  "y": 80
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 0.6000000238418579,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.8999999761581421,
+                      "g": 0.20000000298023224,
+                      "b": 0.4000000059604645
+                    },
+                    "boundVariables": {}
+                  },
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.10000000149011612,
+                      "g": 0.30000001192092896,
+                      "b": 0.800000011920929
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 0,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                },
+                "componentPropRefs": null
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 1016,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          },
+          {
+            "id": "22:17",
+            "name": "fx-angular",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": false,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L90 0 L90 90 L0 90 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 1144,
+              "y": 0,
+              "width": 90,
+              "height": 90
+            },
+            "absoluteRenderBounds": {
+              "x": 1144,
+              "y": 0,
+              "width": 90,
+              "height": 90
+            },
+            "rotation": 0,
+            "stackMode": "NONE",
+            "stackSpacing": 0,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 0,
+            "stackPaddingRight": 0,
+            "stackVerticalPadding": 0,
+            "stackPaddingBottom": 0,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "FIXED",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 90,
+              "y": 90
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:18",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L90 0 L90 90 L0 90 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1144,
+                  "y": 0,
+                  "width": 90,
+                  "height": 90
+                },
+                "absoluteRenderBounds": {
+                  "x": 1144,
+                  "y": 0,
+                  "width": 90,
+                  "height": 90
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 90,
+                  "y": 90
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "GRADIENT_ANGULAR",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "stops": [
+                      {
+                        "color": {
+                          "r": 0.949999988079071,
+                          "g": 0.30000001192092896,
+                          "b": 0.30000001192092896,
+                          "a": 1
+                        },
+                        "position": 0,
+                        "boundVariables": {}
+                      },
+                      {
+                        "color": {
+                          "r": 0.949999988079071,
+                          "g": 0.8500000238418579,
+                          "b": 0.30000001192092896,
+                          "a": 1
+                        },
+                        "position": 0.5,
+                        "boundVariables": {}
+                      },
+                      {
+                        "color": {
+                          "r": 0.30000001192092896,
+                          "g": 0.5,
+                          "b": 0.949999988079071,
+                          "a": 1
+                        },
+                        "position": 1,
+                        "boundVariables": {}
+                      }
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    }
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 0,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                },
+                "componentPropRefs": null
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 1144,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          },
+          {
+            "id": "22:19",
+            "name": "fx-diamond",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": false,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L90 0 L90 90 L0 90 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 1282,
+              "y": 0,
+              "width": 90,
+              "height": 90
+            },
+            "absoluteRenderBounds": {
+              "x": 1282,
+              "y": 0,
+              "width": 90,
+              "height": 90
+            },
+            "rotation": 0,
+            "stackMode": "NONE",
+            "stackSpacing": 0,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 0,
+            "stackPaddingRight": 0,
+            "stackVerticalPadding": 0,
+            "stackPaddingBottom": 0,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "FIXED",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 90,
+              "y": 90
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:20",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L90 0 L90 90 L0 90 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1282,
+                  "y": 0,
+                  "width": 90,
+                  "height": 90
+                },
+                "absoluteRenderBounds": {
+                  "x": 1282,
+                  "y": 0,
+                  "width": 90,
+                  "height": 90
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 90,
+                  "y": 90
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "GRADIENT_DIAMOND",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "stops": [
+                      {
+                        "color": {
+                          "r": 0.949999988079071,
+                          "g": 0.30000001192092896,
+                          "b": 0.30000001192092896,
+                          "a": 1
+                        },
+                        "position": 0,
+                        "boundVariables": {}
+                      },
+                      {
+                        "color": {
+                          "r": 0.949999988079071,
+                          "g": 0.8500000238418579,
+                          "b": 0.30000001192092896,
+                          "a": 1
+                        },
+                        "position": 0.5,
+                        "boundVariables": {}
+                      },
+                      {
+                        "color": {
+                          "r": 0.30000001192092896,
+                          "g": 0.5,
+                          "b": 0.949999988079071,
+                          "a": 1
+                        },
+                        "position": 1,
+                        "boundVariables": {}
+                      }
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    }
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 0,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                },
+                "componentPropRefs": null
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 1282,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          },
+          {
+            "id": "22:21",
+            "name": "fx-inner-shadow",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": false,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L90 0 L90 90 L0 90 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 1420,
+              "y": 0,
+              "width": 90,
+              "height": 90
+            },
+            "absoluteRenderBounds": {
+              "x": 1420,
+              "y": 0,
+              "width": 90,
+              "height": 90
+            },
+            "rotation": 0,
+            "stackMode": "NONE",
+            "stackSpacing": 0,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 0,
+            "stackPaddingRight": 0,
+            "stackVerticalPadding": 0,
+            "stackPaddingBottom": 0,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "FIXED",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 90,
+              "y": 90
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:22",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [
+                  {
+                    "type": "INNER_SHADOW",
+                    "visible": true,
+                    "radius": 8,
+                    "boundVariables": {},
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.5
+                    },
+                    "offset": {
+                      "x": 4,
+                      "y": 4
+                    },
+                    "spread": 0,
+                    "blendMode": "NORMAL"
+                  }
+                ],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1425,
+                  "y": 5,
+                  "width": 80,
+                  "height": 80
+                },
+                "absoluteRenderBounds": {
+                  "x": 1425,
+                  "y": 5,
+                  "width": 80,
+                  "height": 80
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 80,
+                  "y": 80
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.9200000166893005,
+                      "g": 0.9399999976158142,
+                      "b": 1
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 5,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 5
+                },
+                "componentPropRefs": null
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 1420,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          },
+          {
+            "id": "22:23",
+            "name": "fx-bg-blur",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": false,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 1558,
+              "y": 0,
+              "width": 100,
+              "height": 100
+            },
+            "absoluteRenderBounds": {
+              "x": 1558,
+              "y": 0,
+              "width": 100,
+              "height": 100
+            },
+            "rotation": 0,
+            "stackMode": "NONE",
+            "stackSpacing": 0,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 0,
+            "stackPaddingRight": 0,
+            "stackVerticalPadding": 0,
+            "stackPaddingBottom": 0,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "FIXED",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 100,
+              "y": 100
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:24",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L20 0 L20 100 L0 100 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1558,
+                  "y": 0,
+                  "width": 20,
+                  "height": 100
+                },
+                "absoluteRenderBounds": {
+                  "x": 1558,
+                  "y": 0,
+                  "width": 20,
+                  "height": 100
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 20,
+                  "y": 100
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.25,
+                      "g": 0.5,
+                      "b": 0.5
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 0,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                },
+                "componentPropRefs": null
+              },
+              {
+                "id": "22:25",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L20 0 L20 100 L0 100 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1578,
+                  "y": 0,
+                  "width": 20,
+                  "height": 100
+                },
+                "absoluteRenderBounds": {
+                  "x": 1578,
+                  "y": 0,
+                  "width": 20,
+                  "height": 100
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 20,
+                  "y": 100
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.8500000238418579,
+                      "g": 0.5,
+                      "b": 0.5
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 20,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                },
+                "componentPropRefs": null
+              },
+              {
+                "id": "22:26",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L20 0 L20 100 L0 100 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1598,
+                  "y": 0,
+                  "width": 20,
+                  "height": 100
+                },
+                "absoluteRenderBounds": {
+                  "x": 1598,
+                  "y": 0,
+                  "width": 20,
+                  "height": 100
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 20,
+                  "y": 100
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.25,
+                      "g": 0.5,
+                      "b": 0.5
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 40,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                },
+                "componentPropRefs": null
+              },
+              {
+                "id": "22:27",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L20 0 L20 100 L0 100 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1618,
+                  "y": 0,
+                  "width": 20,
+                  "height": 100
+                },
+                "absoluteRenderBounds": {
+                  "x": 1618,
+                  "y": 0,
+                  "width": 20,
+                  "height": 100
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 20,
+                  "y": 100
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.8500000238418579,
+                      "g": 0.5,
+                      "b": 0.5
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 60,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                },
+                "componentPropRefs": null
+              },
+              {
+                "id": "22:28",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L20 0 L20 100 L0 100 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1638,
+                  "y": 0,
+                  "width": 20,
+                  "height": 100
+                },
+                "absoluteRenderBounds": {
+                  "x": 1638,
+                  "y": 0,
+                  "width": 20,
+                  "height": 100
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 20,
+                  "y": 100
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.25,
+                      "g": 0.5,
+                      "b": 0.5
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 80,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                },
+                "componentPropRefs": null
+              },
+              {
+                "id": "22:29",
+                "name": "Frame",
+                "type": "FRAME",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [
+                  {
+                    "type": "BACKGROUND_BLUR",
+                    "visible": true,
+                    "radius": 6,
+                    "boundVariables": {},
+                    "blurType": "NORMAL"
+                  }
+                ],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "bordersTakeSpace": false,
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L60 0 L60 60 L0 60 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1578,
+                  "y": 20,
+                  "width": 60,
+                  "height": 60
+                },
+                "absoluteRenderBounds": {
+                  "x": 1578,
+                  "y": 20,
+                  "width": 60,
+                  "height": 60
+                },
+                "rotation": 0,
+                "stackMode": "NONE",
+                "stackSpacing": 0,
+                "stackReverseZIndex": false,
+                "stackCounterSpacing": 0,
+                "stackCounterAlignContent": "AUTO",
+                "stackHorizontalPadding": 0,
+                "stackPaddingRight": 0,
+                "stackVerticalPadding": 0,
+                "stackPaddingBottom": 0,
+                "stackPrimarySizing": "AUTO",
+                "stackCounterSizing": "FIXED",
+                "stackPrimaryAlignItems": "MIN",
+                "stackCounterAlignItems": "MIN",
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "stackWrap": "NO_WRAP",
+                "scrollDirection": "NONE",
+                "gridColumnCount": 0,
+                "gridRowCount": 0,
+                "gridColumnGap": 0,
+                "gridRowGap": 0,
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "layoutGrids": [],
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "devStatus": null,
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "children": [],
+                "mask": false,
+                "frameMaskDisabled": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 0.3499999940395355,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 1,
+                      "g": 1,
+                      "b": 1
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 20,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 20
+                },
+                "componentPropRefs": null
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 1558,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          },
+          {
+            "id": "22:30",
+            "name": "fx-autolayout",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": true,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L144 0 L144 112 L0 112 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 1706,
+              "y": 0,
+              "width": 144,
+              "height": 112
+            },
+            "absoluteRenderBounds": {
+              "x": 1706,
+              "y": 0,
+              "width": 144,
+              "height": 112
+            },
+            "rotation": 0,
+            "stackMode": "VERTICAL",
+            "stackSpacing": 8,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 12,
+            "stackPaddingRight": 12,
+            "stackVerticalPadding": 12,
+            "stackPaddingBottom": 12,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "AUTO",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 144,
+              "y": 112
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:31",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L60 0 L60 24 L0 24 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1718,
+                  "y": 12,
+                  "width": 60,
+                  "height": 24
+                },
+                "absoluteRenderBounds": {
+                  "x": 1718,
+                  "y": 12,
+                  "width": 60,
+                  "height": 24
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 60,
+                  "y": 24
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.30000001192092896,
+                      "g": 0.5,
+                      "b": 0.800000011920929
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 12,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 12
+                },
+                "componentPropRefs": null
+              },
+              {
+                "id": "22:32",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L90 0 L90 24 L0 24 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1718,
+                  "y": 44,
+                  "width": 90,
+                  "height": 24
+                },
+                "absoluteRenderBounds": {
+                  "x": 1718,
+                  "y": 44,
+                  "width": 90,
+                  "height": 24
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 90,
+                  "y": 24
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.5,
+                      "g": 0.5,
+                      "b": 0.800000011920929
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 12,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 44
+                },
+                "componentPropRefs": null
+              },
+              {
+                "id": "22:33",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L120 0 L120 24 L0 24 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1718,
+                  "y": 76,
+                  "width": 120,
+                  "height": 24
+                },
+                "absoluteRenderBounds": {
+                  "x": 1718,
+                  "y": 76,
+                  "width": 120,
+                  "height": 24
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 120,
+                  "y": 24
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.699999988079071,
+                      "g": 0.5,
+                      "b": 0.800000011920929
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 12,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 76
+                },
+                "componentPropRefs": null
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.949999988079071,
+                  "g": 0.949999988079071,
+                  "b": 0.949999988079071
+                },
+                "boundVariables": {}
+              }
+            ],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 1706,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          },
+          {
+            "id": "22:34",
+            "name": "fx-corner-smooth",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": false,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 1954,
+              "y": 0,
+              "width": 80,
+              "height": 80
+            },
+            "absoluteRenderBounds": {
+              "x": 1954,
+              "y": 0,
+              "width": 80,
+              "height": 80
+            },
+            "rotation": 0,
+            "stackMode": "NONE",
+            "stackSpacing": 0,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 0,
+            "stackPaddingRight": 0,
+            "stackVerticalPadding": 0,
+            "stackPaddingBottom": 0,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "FIXED",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 80,
+              "y": 80
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:35",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0.6000000238418579,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 32 C0 20.7989 0 15.1984 2.17987 10.9202 C4.09734 7.15695 7.15695 4.09734 10.9202 2.17987 C15.1984 0 20.799 0 32 0 L38 0 C49.201 0 54.8016 0 59.0798 2.17987 C62.8431 4.09734 65.9027 7.15695 67.8201 10.9202 C70 15.1984 70 20.799 70 32 L70 38 C70 49.201 70 54.8016 67.8201 59.0798 C65.9027 62.8431 62.8431 65.9027 59.0798 67.8201 C54.8016 70 49.201 70 38 70 L32 70 C20.7989 70 15.1984 70 10.9202 67.8201 C7.15695 65.9027 4.09734 62.8431 2.17987 59.0798 C0 54.8016 0 49.201 0 38 L0 32 Z"
+                  }
+                ],
+                "strokeGeometry": [],
+                "absoluteBoundingBox": {
+                  "x": 1959,
+                  "y": 5,
+                  "width": 70,
+                  "height": 70
+                },
+                "absoluteRenderBounds": {
+                  "x": 1959,
+                  "y": 5,
+                  "width": 70,
+                  "height": 70
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [],
+                "miterLimit": 4,
+                "size": {
+                  "x": 70,
+                  "y": 70
+                },
+                "cornerRadius": 20,
+                "strokeWeight": 1,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.550000011920929,
+                      "g": 0.3499999940395355,
+                      "b": 0.8500000238418579
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 5,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 5
+                },
+                "componentPropRefs": null
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 1954,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          },
+          {
+            "id": "22:36",
+            "name": "fx-dash",
+            "type": "FRAME",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "maskType": "ALPHA",
+            "locked": false,
+            "exportSettings": [],
+            "effects": [],
+            "cornerSmoothing": 0,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "bordersTakeSpace": false,
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L90 0 L90 40 L0 40 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "absoluteBoundingBox": {
+              "x": 2082,
+              "y": 0,
+              "width": 90,
+              "height": 40
+            },
+            "absoluteRenderBounds": {
+              "x": 2082,
+              "y": 0,
+              "width": 90,
+              "height": 40
+            },
+            "rotation": 0,
+            "stackMode": "NONE",
+            "stackSpacing": 0,
+            "stackReverseZIndex": false,
+            "stackCounterSpacing": 0,
+            "stackCounterAlignContent": "AUTO",
+            "stackHorizontalPadding": 0,
+            "stackPaddingRight": 0,
+            "stackVerticalPadding": 0,
+            "stackPaddingBottom": 0,
+            "stackPrimarySizing": "AUTO",
+            "stackCounterSizing": "FIXED",
+            "stackPrimaryAlignItems": "MIN",
+            "stackCounterAlignItems": "MIN",
+            "stackChildAlignSelf": "INHERIT",
+            "stackChildPrimaryGrow": 0,
+            "stackPositioning": "AUTO",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "stackWrap": "NO_WRAP",
+            "scrollDirection": "NONE",
+            "gridColumnCount": 0,
+            "gridRowCount": 0,
+            "gridColumnGap": 0,
+            "gridRowGap": 0,
+            "gridColumnAnchorIndex": -1,
+            "gridRowAnchorIndex": -1,
+            "gridColumnSpan": 1,
+            "gridRowSpan": 1,
+            "gridChildHorizontalAlign": "AUTO",
+            "gridChildVerticalAlign": "AUTO",
+            "layoutGrids": [],
+            "boundVariables": {},
+            "explicitVariableModes": {},
+            "devStatus": null,
+            "dashPattern": [],
+            "miterLimit": 4,
+            "size": {
+              "x": 90,
+              "y": 40
+            },
+            "cornerRadius": 0,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "22:37",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "PASS_THROUGH",
+                "maskType": "ALPHA",
+                "locked": false,
+                "exportSettings": [],
+                "effects": [],
+                "cornerSmoothing": 0,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L80 0 L80 20 L0 20 L0 0 Z"
+                  }
+                ],
+                "strokeGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L0 -1.5 L-1.5 -1.5 L-1.5 0 L0 0 Z M80 0 L81.5 0 L81.5 -1.5 L80 -1.5 L80 0 Z M80 20 L80 21.5 L81.5 21.5 L81.5 20 L80 20 Z M0 20 L-1.5 20 L-1.5 21.5 L0 21.5 L0 20 Z M0 0 L-1.5 0 L-1.5 3.33333 L0 3.33333 L1.5 3.33333 L1.5 0 L0 0 Z M0 6.66667 L-1.5 6.66667 L-1.5 13.3333 L0 13.3333 L1.5 13.3333 L1.5 6.66667 L0 6.66667 Z M0 16.6667 L-1.5 16.6667 L-1.5 20 L0 20 L1.5 20 L1.5 16.6667 L0 16.6667 Z M0 20 L0 21.5 L3.80952 21.5 L3.80952 20 L3.80952 18.5 L0 18.5 L0 20 Z M7.61905 20 L7.61905 21.5 L15.2381 21.5 L15.2381 20 L15.2381 18.5 L7.61905 18.5 L7.61905 20 Z M19.0476 20 L19.0476 21.5 L26.6667 21.5 L26.6667 20 L26.6667 18.5 L19.0476 18.5 L19.0476 20 Z M30.4762 20 L30.4762 21.5 L38.0952 21.5 L38.0952 20 L38.0952 18.5 L30.4762 18.5 L30.4762 20 Z M41.9048 20 L41.9048 21.5 L49.5238 21.5 L49.5238 20 L49.5238 18.5 L41.9048 18.5 L41.9048 20 Z M53.3333 20 L53.3333 21.5 L60.9524 21.5 L60.9524 20 L60.9524 18.5 L53.3333 18.5 L53.3333 20 Z M64.7619 20 L64.7619 21.5 L72.381 21.5 L72.381 20 L72.381 18.5 L64.7619 18.5 L64.7619 20 Z M76.1905 20 L76.1905 21.5 L80 21.5 L80 20 L80 18.5 L76.1905 18.5 L76.1905 20 Z M80 20 L81.5 20 L81.5 16.6667 L80 16.6667 L78.5 16.6667 L78.5 20 L80 20 Z M80 13.3333 L81.5 13.3333 L81.5 6.66667 L80 6.66667 L78.5 6.66667 L78.5 13.3333 L80 13.3333 Z M80 3.33333 L81.5 3.33333 L81.5 0 L80 0 L78.5 0 L78.5 3.33333 L80 3.33333 Z M80 0 L80 -1.5 L76.1905 -1.5 L76.1905 0 L76.1905 1.5 L80 1.5 L80 0 Z M72.381 0 L72.381 -1.5 L64.7619 -1.5 L64.7619 0 L64.7619 1.5 L72.381 1.5 L72.381 0 Z M60.9524 0 L60.9524 -1.5 L53.3333 -1.5 L53.3333 0 L53.3333 1.5 L60.9524 1.5 L60.9524 0 Z M49.5238 0 L49.5238 -1.5 L41.9048 -1.5 L41.9048 0 L41.9048 1.5 L49.5238 1.5 L49.5238 0 Z M38.0952 0 L38.0952 -1.5 L30.4762 -1.5 L30.4762 0 L30.4762 1.5 L38.0952 1.5 L38.0952 0 Z M26.6667 0 L26.6667 -1.5 L19.0476 -1.5 L19.0476 0 L19.0476 1.5 L26.6667 1.5 L26.6667 0 Z M15.2381 0 L15.2381 -1.5 L7.61904 -1.5 L7.61904 0 L7.61904 1.5 L15.2381 1.5 L15.2381 0 Z M3.80952 0 L3.80952 -1.5 L0 -1.5 L0 0 L0 1.5 L3.80952 1.5 L3.80952 0 Z M0 0 L0 -3 L-3 -3 L-3 0 L0 0 Z M80 0 L83 0 L83 -3 L80 -3 L80 0 Z M80 20 L80 23 L83 23 L83 20 L80 20 Z M0 20 L-3 20 L-3 23 L0 23 L0 20 Z M0 0 L-3 0 L-3 3.33333 L0 3.33333 L3 3.33333 L3 0 L0 0 Z M0 6.66667 L-3 6.66667 L-3 13.3333 L0 13.3333 L3 13.3333 L3 6.66667 L0 6.66667 Z M0 16.6667 L-3 16.6667 L-3 20 L0 20 L3 20 L3 16.6667 L0 16.6667 Z M0 20 L0 23 L3.80952 23 L3.80952 20 L3.80952 17 L0 17 L0 20 Z M7.61905 20 L7.61905 23 L15.2381 23 L15.2381 20 L15.2381 17 L7.61905 17 L7.61905 20 Z M19.0476 20 L19.0476 23 L26.6667 23 L26.6667 20 L26.6667 17 L19.0476 17 L19.0476 20 Z M30.4762 20 L30.4762 23 L38.0952 23 L38.0952 20 L38.0952 17 L30.4762 17 L30.4762 20 Z M41.9048 20 L41.9048 23 L49.5238 23 L49.5238 20 L49.5238 17 L41.9048 17 L41.9048 20 Z M53.3333 20 L53.3333 23 L60.9524 23 L60.9524 20 L60.9524 17 L53.3333 17 L53.3333 20 Z M64.7619 20 L64.7619 23 L72.381 23 L72.381 20 L72.381 17 L64.7619 17 L64.7619 20 Z M76.1905 20 L76.1905 23 L80 23 L80 20 L80 17 L76.1905 17 L76.1905 20 Z M80 20 L83 20 L83 16.6667 L80 16.6667 L77 16.6667 L77 20 L80 20 Z M80 13.3333 L83 13.3333 L83 6.66667 L80 6.66667 L77 6.66667 L77 13.3333 L80 13.3333 Z M80 3.33333 L83 3.33333 L83 0 L80 0 L77 0 L77 3.33333 L80 3.33333 Z M80 0 L80 -3 L76.1905 -3 L76.1905 0 L76.1905 3 L80 3 L80 0 Z M72.381 0 L72.381 -3 L64.7619 -3 L64.7619 0 L64.7619 3 L72.381 3 L72.381 0 Z M60.9524 0 L60.9524 -3 L53.3333 -3 L53.3333 0 L53.3333 3 L60.9524 3 L60.9524 0 Z M49.5238 0 L49.5238 -3 L41.9048 -3 L41.9048 0 L41.9048 3 L49.5238 3 L49.5238 0 Z M38.0952 0 L38.0952 -3 L30.4762 -3 L30.4762 0 L30.4762 3 L38.0952 3 L38.0952 0 Z M26.6667 0 L26.6667 -3 L19.0476 -3 L19.0476 0 L19.0476 3 L26.6667 3 L26.6667 0 Z M15.2381 0 L15.2381 -3 L7.61904 -3 L7.61904 0 L7.61904 3 L15.2381 3 L15.2381 0 Z M3.80952 0 L3.80952 -3 L0 -3 L0 0 L0 3 L3.80952 3 L3.80952 0 Z"
+                  }
+                ],
+                "absoluteBoundingBox": {
+                  "x": 2087,
+                  "y": 10,
+                  "width": 80,
+                  "height": 20
+                },
+                "absoluteRenderBounds": {
+                  "x": 2087,
+                  "y": 10,
+                  "width": 80,
+                  "height": 20
+                },
+                "rotation": 0,
+                "stackChildAlignSelf": "INHERIT",
+                "stackChildPrimaryGrow": 0,
+                "stackPositioning": "AUTO",
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED",
+                "gridColumnAnchorIndex": -1,
+                "gridRowAnchorIndex": -1,
+                "gridColumnSpan": 1,
+                "gridRowSpan": 1,
+                "gridChildHorizontalAlign": "AUTO",
+                "gridChildVerticalAlign": "AUTO",
+                "boundVariables": {},
+                "explicitVariableModes": {},
+                "dashPattern": [
+                  8,
+                  4
+                ],
+                "miterLimit": 4,
+                "size": {
+                  "x": 80,
+                  "y": 20
+                },
+                "cornerRadius": 0,
+                "strokeWeight": 3,
+                "mask": false,
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.8509804010391235,
+                      "g": 0.8509804010391235,
+                      "b": 0.8509804010391235
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "strokePaints": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.20000000298023224,
+                      "g": 0.20000000298023224,
+                      "b": 0.20000000298023224
+                    },
+                    "boundVariables": {}
+                  }
+                ],
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 5,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 10
+                },
+                "componentPropRefs": null
+              }
+            ],
+            "mask": false,
+            "frameMaskDisabled": false,
+            "fillPaints": [],
+            "strokePaints": [],
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 2082,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "componentPropRefs": null
+          }
+        ],
+        "backgroundColor": {
+          "r": 0.9599999785423279,
+          "g": 0.9599999785423279,
+          "b": 0.9599999785423279,
+          "a": 1
+        },
+        "prototypeBackgrounds": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "boundVariables": {}
+          }
+        ],
+        "exportSettings": []
+      }
+    ]
+  },
+  "components": {},
+  "componentSets": {},
+  "styles": {},
+  "images": {
+    "ed496539e7e4be5bca424511d703cd95893b5465": "images/ed496539e7e4be5bca424511d703cd95893b5465.png",
+    "22:8": "images/raster_22_8.png",
+    "22:12": "images/raster_22_12.png",
+    "22:16": "images/raster_22_16.png",
+    "22:18": "images/raster_22_18.png",
+    "22:20": "images/raster_22_20.png",
+    "22:29": "images/raster_22_29.png"
+  },
+  "documentColorProfile": "SRGB",
+  "fileKey": "hZa4wtOhSomJbvTO8FHiCW",
+  "files": {
+    "images/ed496539e7e4be5bca424511d703cd95893b5465.png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAKklEQVR4nGN4ZmPzHx+22ReFFzOMGjAsDLAJePYfH352wgYvHjVgWBgAAOYVgp85HBHjAAAAAElFTkSuQmCC",
+    "images/raster_22_8.png": "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAYAAABzAJLvAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAA71JREFUeAHt3UtO20Acx/H/306okHjeIDcopSy6hBvQE7RIFQ+xoSeAnqCwKWJFOEFzA8IOqS1xToB7AgKrtknm3xlLSCjKw0kce2b0+0hVJNss2i/ziBsMEQAAAABkjslj6xdP9+ZV/yUr/c4LUZycZ05eSXEsLLE+0QqEmiUqxbcH8zE5zOvAby+ehKbX0t8BEYtEQkEUdKj543AhIkcg8GRa+p+urv/Uyqp9c3uwGpOlEDgDoke4ntZrc6pzZVtsBM6YJNM5n9oyshF4loSqQTc4K3LNRuA8sF6vRc5+7S3VKGcInK+YFe/8PFisU04CgjxVJJBr/Y33/d35Q4VygMDF2G4H4f3GxePJ2uXDCs0QAhdIiI/Df2Fj4/xhk2YEgYunp+3w2oxmmgFssuwSl1V3K8v3zxjBdqm0zWjOcMpGYPskU/b6t8cjygACW4pD/prFuozAFjO77GkjI7Dlpo2MwA4wkSddkxHYEcmaPMHuGoEdonfXl+Pew0Zgt1TaYXg5zhcgsGuENsdZjxHYQXo9Pk47VSOwm1bSTtUI7Co9VafZVSOwwyQMj0ddg8AuSzGKEdhxo0YxArtOj+Jhn+tCYA8Ef0sfBp4jcB4Hsj3oHAL7YMg0jcCeKP2htX7HEdgTikuv+x1HYE8wCUawz4QR2HOMTZbPBj1JCIE9h8CeQ2DPIbAnnp/a1wuBPcGCwL5r9TuIwJ5InrbXBwJ7Qpjq/Y4jsCek3Gn2O47APhCqRzurWIO9xVQddAqBPdBV3ZtB5xDYcSJUjYY8dgmBHScBV4edR2CX6c1VY3fxZtglCOwwFfDJqGsQ2FFm7R01eg0EdpSS7pc01yGwg4TkJEr5wFIEdo3eWN3tLacavUaJwBl65MZK1M44X4MR7BDVUe+jMZ8ljcCOEJGj6HB17N+/hMAOMJuqu/3lM5oAAlsuiTvGpqoXAlts2rgGdtGWMmvupNPySwhsGT1qW8LBdmNvaeRtyDQwRVtEWCKl1Js095jTQmBL6JF7qspqK8r4dw5jii6YuTulp+SPjd2lzEbtSxjBBUpG7Vy2U3IvjOAi6P8w6Ha7nye5MzUuBM6TDms+hdHYm92I7YXAeSgg7DMEnhHzfla/76mZTz0WEfYZAmdNj1Ydt6ZeqatBP06SJwTOgonKUhcJa439hSZZBIEnYKZfNtMvSSSluVrj0/xvshQCj5CspcnzL7iuiCIOy3Wbg/byOrC5S2Rembgy7LzW0tfE+oC+0c+xMscDfYzLkUsxAQAAACAn/wGp+noqRPaIqQAAAABJRU5ErkJggg==",
+    "images/raster_22_12.png": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAQFJREFUeAHt00ENwkAUANEP4cSZM0qqYwUhp8Kw0cqYbPKehck8/sdxzcbW7zs7ew4pAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQOy1Pufs7Hyv2ZkDYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATIDYDaW0BjNCkrllAAAAAElFTkSuQmCC",
+    "images/raster_22_16.png": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAALVJREFUeAHt0EEBwCAAACG3FnYyup20g/eFCHxz7TN49g8SgZHASGAkMBIYCYwERgIjgZHASGAkMBIYCYwERgIjgZHASGAkMBIYCYwERgIjgZHASGAkMBIYCYwERgIjgZHASGAkMBIYCYwERgIjgZHASGAkMBIYCYwERgIjgZHASGAkMBIYCYwERgIjgZHASGAkMBIYCYwERgIjgZHASGAkMBIYCYwERgIjgZHASGAkMBIYCYwuM/QC0OQG7+MAAAAASUVORK5CYII=",
+    "images/raster_22_18.png": "iVBORw0KGgoAAAANSUhEUgAAAFoAAABaCAYAAAA4qEECAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAHg1JREFUeAF9XU22c0lOlNKuajjAkAFrYQtsh80xZMBhCUwZcmDUdENVfc8pfFOKUOj6FYZXtu9P/oRCIaXy+mv/13/+xzBzi3j/2fXKz9cr3p/tHJe/fV2Ca9x29HX5eeW9sd5/VvetbL/O87362uMcxrKyvejr8j2/b1x33X/1f12/87ihbZO2o/u1attGOxhTXXed9yX99nzx7o5rEztcMz9n28u9IPV3F16nPCHP41bfrxb3OGeczsHe1rJqw8912XZfa251zPtYfXN34+Xu1bbnSXlH7/3yHFrkx7VwLbs8JHB3wwkSyhqMC1T0i4E2yGMWRSx7G7bH1G1xRj3Wd1sLIPkANsHNc/HuqHjpuC+6ee8hRGAoW4AItu+FCNpuNBq+nOuuyerwnecjjGCce2lRz8kX8MmsAiOswQsBu1DEtc1OE6NOVpt47q574PmqDjDSYbRx0j15HzZRVleX0QYBq42GKOaWZyRwABMWDfvsVxgOZpFJoKzJ7JvG9IXCXC9Bnxeg0RST21cbLiYj4QUh3fMab2Dzs7VUantlnOUhzCRTt4mnCQN3MUhkA/e52r5froz279jeV3vT9SY7eNfPDW7od3F1BQANDkAK8GS6stwqdoj3MB4pNdoI6gm8VrxpJetO2GgWFtjLb836ne35eblorrLZ7noO/e52ZHqm0sXGwVhaPk4QojXcBOQEnUyUXvCd99brBLeY17cO+0egO9dCn8OkD5WNG9Pfn5/ewyv9q4GW9ZZHM+K8t6aJPxkD1+koCITqa5TktAs3PJ8+7wVrndsJQWYGOcZLysOc1+/QFm9+FSZq1KCgNypTiKzI/WzTWxpIwVCvEcN403FRBhxX9989w+C0AoFyD96UgzUjY5ckg+03hjsOdRshUBjGXtfo5NvGQQDdVbjiExBhbLp22J2NA9Dyc6aw1jJxZ3CotMS89vpbAySmeJYIBOTEOhORNHCVPjeIUTeLftNgCKLSR/XjlNs8dwKXCarILFxv5ElqLe6h2S4Xb8EWu/jhmLJPfbO9C51pvtwy08HPRd+h52IME43WLICfBahkKgBsdrY9W5cXjYJurC06gl1I/hw8zWOucNbY8BYCK1TNVgc2qJf1wiaGURokMxs581hYxRqztLhnGMJs8Qj3qdcLA72Dc8nCEvCSvBkkzzCov3qfAlggV7sA1wfYaK+9qNNBs5nSBRl5f+XlfjsvgMQUpHuQxGovYgKGa5hByCpRBVM/bwmWlLGUDmQHtLEE83Z/pHbXymsweBhH2oLsVDZjeI+4Aey8B3oNkGm01dj7EO92zQS1grJpTpSZRqdhagTkxIsoqPZugj8NR1C3iQfgujWkC2ni05FVVLaBCeVkrbQac7tu2jnw8j9cpi8vIDLLWOd9nXsTtGNhg36+W+ro+e7OOzOp9neNbX+wOQxcDtHNPttGUDZ/uDwBXKbaq2zVQMpg6HJtNGXtptml0dn9VadwEwmB3W6rwFz9bWG1sPkuQTzX7wleT98cbBeSjj6NLKW4lhHnSg7gxo253qlWTHDu7t8gS/CjrPRyG74PyfkEWeNCXvO8Pj7W5QZBJmkgAqn5PZpDecOu9/y8y1WvzzmR1c5RhtrVwsXq1y53P57lYpA43pM1BRhmgeJ1d2NvBBxsW/QKjHsut+0jkzCRAIANDdcsgvZmhbH7p1exL6v0ThhtorvDeUYGcV0Ljd0S/LbNCmDif1079NuHqtKT2tEbs1HRm4gJpj3xAXgFr3Zf5yowRunXyNYdKikiMyBPI2Ao47brLfah2Qu+P8EvXRFeL6RjUxc912XRIEB/z7FlxzNCuAUCwQG8WOpw/2Kzh1M2AGg6TDmftxafc8qmWiXazbUPG2+6qktqsvkMfJ47jNzW0mPatkjTbmMxyzgoidEhHVHsMS4UANHi3LN+sJtNkXqI2kFq5koWWxrIDfdlQIsyamYfuyQmyOgTaE+f2cdltLUK0E1fP/ft3XqmWYENNuUcJksLCBqojydg94CIcmgZ7q79pFSD2v208Z5qh3NqrUqT8r3kprW4rj+SHGAlAA2TeFUvSEeCGlL/8AJ/+cNe8ChrYh8SMP1Yoh71vQLRnKiZanWDiEmvynHXAdlMd16m1OhOzAycxn636jO4YHpPGva5Vg48AnJX9QlLYJf1zY4JH9yT3ekJK0EpLWvZuFw3agXd4NJg5SlI37y8hPzyqtzlzMxq5aeXjEBprcVdnwCYDXxrrei0WWcRJkHNZLtLDSFS0QUk7/HheL2edLhiaEqJMtXklZnFZf3lGFwGukXWdPZiV4C8XNNXTSelIQX1fezdyCqwXtXOyaOFD2W+snTMjMPavadOIjuYLr6L0Zp+YZ8TefS172g+axsE+RZER9DcBTYMGfOalA6HDpfukXX58aRk0e57FjmWmoxa9C4jXNdgMXIClicMe9PB6kOUdBQ0qB4iO6mFC+OGLJzyu5HMEcLomOwGEMwGCHyt4M6c4Alyz81IFrO9AGPFuPdVpErXYHRaPXqhUJoa1g4VR2par9MYybojA5fkXHnjFcR2BbxLhyuoXUZ7ZXSrTEIlJUqXwd7rmgerq1Rgz+XvcPUwslLTsvviYwLapc2t5U6w2mYA3B9Arlax8AmwiXSE5xKcbhhYPOTEd71n8Mvld+oyb+ggVUtrj2bsOguhjZPU/ktItiNN2wm1IwifKb3/HoyKmRZWzoPkpwBnsMtGMiWT4lDcmKxG2DSEfy8T9KA2FoGveYd10NsfbK5ygnkzunPjMCR5C4Gv/oNd8OCBRSBSgXfWNArQo8OeXZ9zl5RYLY4ij+XeQ9WhryFFsdiCcYLxwmxEeQvUEhuAj8XCeZ5jMeOYoOb3LUy++o5iYZgGRWRhmpngOjPEDRr95g3P3qrKy8Izk032RILG1ItUTmbXkvvUADeuWZ1H+zaTAHmCYQ3aBWSsRNc1aG441N4iFkRjHKQwAZ8AdOF9SIh1QNwMht5GMFk9mrQT2sbNe0S6ZjA0Mvs6zmDoytQC+6z6jpsfWK3rusWuCnQn7NGNd99/QE/dXoc56+xBgsnn3hUVLNMPrpx6l1RgbDmjCs4WHwHHbq7d72s80ZSLERxbBA9POoG9O3IH5oBa2cTWtmuuSIRpiJ3rBeh2xw7V6LIIUipWkqJKfGPBkpNclZ0wX4br1Pkd2CRA56XxgbLp5vuZmmead7wMGw4hkTDEpzq0SABKQLaCfIDFn0ta9/v6PLSczF3dzytj1qzapafOlWMS9Hq1dCxxx7r4pHGgOoOXF7mCFvPSZnNs3786zStuX4Z4eGYidjKQfVahvktCHLxCUGQSVfm15OcSVzpzaBCv1GgEOmtG7wL5DvRoQ/X4HiQxqhug9LBb/pz4iXTkuU7ZACR0kVv8NAYiag/IqO/tASf8RbB0igwCS5jloOsuCahrTsbTOu0VCZ301gkvysKQhmLy9f4ioLjuxuwPRveuC/YNNRDPVWQDO2OG8aHQzDqI7y5tCnaS9eMgMOLF1jtxflZ/uujhgFfWFhavTiAzwvs7p65C1QHr1fVqj9JzMbzwoCP9YolzM7VLsAHu6xSOHs3kOo97kyjdDlaGWRhbN9beA14nCUGQ8VrF6Es6VrlhaS9qHBaEmsvkLImmW+XiAg6eaVnm2pkWRpH66HJtLFwTuOTjAve6Zh9gcyJHt0/2siv7WBU0c9Hj0dNRVrW7Xn8PavQWBrc+r8FoAE+pGTl0pWcolSp7QwNxjuq1jRkRDODiBU/X0ifnAblI7mfh7b2EOPi/jMUeS7ZbBdLa7WVOvlcee5y6hh1ZuFaej1olWtVyr6zZ18Nyh8ZyFfl6VU5e03STl7rrZOkBda9i8GXUem7aGuS8BuycMmKi9fCauLGV9WkB+i4tI70z2Zxl8sSKXWkx97FCspI+30GwUptzWLagqjqHdA+5STL4cZbZmzbGYmYnu6/vO3d0Xi88V1Kvjckhs/AGGgBfDLd61yxkK7jf6LMExrtRpx63Acw7++AooRtvXJ4d2b1cGGkccusEFAGRmNeqcJd1H565BYA1LDSicuzMlqss2kvTU/mMBC6qnZN5H2e48u752EKTxqto3+CCxefvDe7rMPmqdXdgVPZHILYA3NW6qyneB1N9gP3/fi5DHKB9uaHIE41wfzfVcKsyaoL68Aqc0Zp92OuZ23C//LpuO5cql/CnES/WvVgrSfd41ZL8ZUj9roUM1PL6/ywqqWw8Dotf+wL7WZ876/japc3iAZQLpnSfTO6a8gR9BL6SzSJ0S2nCeF5V+JdqXMl1VPRhCdWQZdTOiIvblCbjOx+HKhniqmtlypbP2K3cAT/xVwQ4c79qa5+AeOXcL++fdXTU9wS4dPl1GP04oF7vkIzXXiIvCITr2+AXJsFPpALbYib1jga2Qafnl5cY8uisR9AMVSP21EhW65ArQ7et2W00ZjK0ouHGyumA/uLgz35fWXmd9O599PHIqI3sZtsJvPtsDKxjlOVPw258+NRjBfdrPw6rATpAPu83NmNM+/BsUYOZm5PJRilhpsHA2Oy1wPc15OM68bSIWfZcUuq0YDCEbREIc02/rX9+sJsJXtu6KLK4BJrr087Oty32d2n+lfb548kFC1z9AmxdAfLVqV2mchegT/t6Pc/7j+t9Pwk0mK6BsH/VZZYLEbPeRxSmRrtz/I4Gc/kkGUbweyUO1e5zaT3aAWXxe/UjBdmOd0DyLXt8Fdz8s+CTLO4l7rl2deD1i7FHIh4n4J0trZUOXDGVTAWr89gq9r6B3gnyBfj1+VVMvtqMe50DMvaRHzsZGQr2+Gw2JaPILUC3AVD5TOI9UcrMlKsEmkvtTvFcVdphcTQtnZfWE/C69uEIoshCkEpFLTIyBXy8v3/tyjKK2WYZ5H7zlyEsvw74T/vtdf399Ab6/ff+vhXo6KV57w12kGOMOechqJ0A3DMIzlG/i/MXRE0oIBZcgoOxYZ37dXrnwnSvgS4WnJzn1KV6geE0QBZZnIOJ2uZi9uBZbFpr5+qxtrziEWc5fYG6vnay+QD8s/369fP7/Q8H6K+SjY/VII16C3iDpUUuqSkrY3sufRAlUVwYW7y75goMK+solKrik3XoBEfr7N6eZHyyaZRZp8U/Uh0X1zpumkHyLMvJrIvVV036vVxfX+9zP73f99Hxr+fT/vzb683ah/3y9Qf73x9/ab+8/347IL//4klN/q70eS8EEVC+sD0lr7gxdzxf0nPN7y4VRqP0ORYsmVUUBAKWC6i5UjNDVW44kt7D/4YeMM1aKEoLGvl6g+tcNOz4cYpRP7819uvxw356s/enN+jXsT/99teHxX/89W/sT79en/+idPlZxaO50ru7f9xcvj3eOfaxvVFxKDeZMyPitFznpfO08bpOP7lP4A3P8r4tW83hjOPevcEQMIrLBExLqyc3X0qP4ZoyXuudjCxxvl7L/voPfz6h7F/+/e/tP/777w7gu1aDDW6PyW96C7ecjO23ftrKbRRXIudFY1QbgSdhwSbva4fxrub++G//EFiQ8GIZHG5KTJrHkA4IPra6eCfX/iNKdPt3q9+69qhHH64v58HV96ff3j395/vcP72//9f77ze7nKEbCB/9obgFC84+xOsEFoy5a+95njaw+7nP1zBwgft0DE4B4Fij9hNT6GPywzLHtNsMvI6HNBMc6EBWh4aG8EP2nWBfiUZ8xQHZ/vw+9gba/rZu+5/336/XebOTPPXvz7Ln3Q/o9JgbWEGjicJg3SwnEymDQeJ9AO42j9U9T7rY8FtppKw47+yKHx9QUOYW2JhYLrO77R4RjmU/XuneAey6/mLrYfL775cE2n68P//0fv+rauwqSv2wfPTsK/D8QfavbY6+BeSAT+J8MxY7SL5E34QwLLLd5m16fb2eDeRQ1n4u2WZKY1RBYBTSefQx6+2qrtD3PKmFA2TD8+0J8Bu4C7x4S4T/YiUVcdWhzH5+n385wT4g5/ZMGyrqlwzo8+qKxUn03WN2ZWzd4/KBmZe8yPiQG/C7yGg8n7GtFhACpqQehDXmowYDNBY78j/DCAdoDMiGW5NZxfZ4RUmAJ6AXkG9ZWD8KyJcEtHdu/V4oJrvTqukB5z4j4K6/zIjMdFQb1HOJqYuMmMqfN5gfrLYuKMFbi9kn68iOrIXeBIwaDa7pXwQEtY6OFz2BwJmYx1lN2iIvqHztO8h2GG1ffjT4gPwqYK79xCsxfcbZcB8ejAkXq4+nlEch1lDHw6yfAc9za03SiE1s5Csa08yGEo4Tnpc+VUs8Wiq4zC5rcj1zDpTlMMiaGH8+R8v1oJU1Onm48yn8X8DsaG0WwP1VAbnYf0pY1+N5TzE4yqivkpFXpHSsCow7H9JkeWf3vNNANVzlWVlw6TwG2kFY/abT/SxjpEbzSmt9Gu5kvb0Vt+vHtZQGG6yxMg4Yzut33VtAO/SZEpAB7gS6Vwz2+CM1/Oj1BeDDepIafL3HxFQPcucybivvKuAT7I5L/A6vKQpLxaKtVM/IuPQ9gXZkC7SNobjEor5h+RrsYGQeHLh/D3o0o+nKkIwCe0OrC2SvxwjozkADv664WPqoPh6mEzI+hlpjHplNqyPPh8rQPU0LiiKTgBEMr79VZvC+ZgJt3gMiq7sfjc6YZ49gDhjAsp+Qv11GO1KRlHB8LuYuZXDJRWzpE8w6j3VIwHu00THIpXud6kGP27hUPuL7IAmwg8AXVhiPuLskHAA67+ig1uD188qaU+MsImrQjWBtaNlZcMhEmHVgslFuisC1cy+wM4di+YfBgYrlxsGjD4cG4G0MzLELEDL59z4LQLsBHAsXHQ+sAAcy/BR7Jg5Phf5ctLMcfh3CE6Wa8DPY1n4fXJHL8yETXZc2SoVRny2mdITkvwb3DpGNEaXqIx4t9mLjuknWag/Np3sE2HUD9g4gz8/lOLUdeh1em9Gm8dNYdu5g2HuCfptLp2dS94BSC7lCgsxIozAB/tUkN8CUfuWzLl4cTL2DjHnjERKT0myBTEBN5jHy6/JM79iXBPsG+btuFxJ4kpbrD72u3FGCoTSwpSXRHQc7o5ftd3nJn55AToIbBdRHsjl6FRelyUjzXiFLaes8GOyy3umxj78weVzKICGGH3IRZPGa6/Sjx28C8li81Htv4ZGijRUJ0NddWDzzAhdQfWrSzaicvGWQoiYb3Dy6QCQgWbHcCbS+h7Cr79XARu2rIbow+gwZA1GwC+CcvzBbAIY8aH7cIPZ/JwQxncvFA8BoMcHZYenSIlvJN611RINlIhneZJ/XSQ2j/xRkpxywxoHJ7zaAGsl6/I0wQLZaHi+twgXPXzk3MxsPefbCrAXeWrJCPAh4RHnCFtbWOEbRTZf8I+vYnyB/gPcBuDRm9nlMQA4O2Ju5O0ROMMEpScx36z40yXoDWGU+t9jMOhsx63WANwjEoYyDMYOU2MJjKuhG2bwynJPno8+bZk/AgXaUdIjuGs6HqVSNzEPzY9RBOr/2dkWAvI0N4kkllY3AcfS71VjBTQSuTs1YgUO5wFwmh5oyDSCZAlZtD++aizAsN/dl00A3hHD8IR6r7K6muszqNOiTckNAtd/4lsnMmyN6FwR13d2NxW53rB9b5bUS6Gi88qygx7cmcxUp8/E7yHYPkAIsfkkKAwOd/vkYNbt+mMA8+KRtexpjBL0aP+3lLSUHkvLeJ2sP0Bqs980lQynLhAmwZlPHmoElnFlcik6XkiktB21E8XsYfEvKZLIwYtZxK9t6MgcP8pjIyRnODjKUXqTuL8D5guGKULJimuVes7kv2VmYLDHPpZ/pHdhYI4mh4c4YM+saAhIGESYsl2sH42OmejzPaZnqHOXIb2xWVgu4sMD5hdejY8SoSVdlj4ys35xoCicmMK1Tk5zscODLoV/HnkPPb5ubyFvh2hHt3gAhhNWDoSncNwPon3N4MYztJFeI8ZPNps/rmD5WzNmxUc6dk4eOczk+Ak6xd0XXY4Tl8HmOM5fFPRYzVdxaADntWYxGNS1MA6NmHGwOUTyg1ejMhwF+H+D627OP9JZaBGFFKOdZa4kGjZxwBcNkGe4N5O1BH0UI/6DsSQ+xnBYQCWR5EycxydxaXwFXbr+2sgTM0hdiRwDFkgUKg4cweaRkkBCiEDZ2W6LBY94cHEn+NuY7tzQ1kJx3z5+mv+I2eYBbH5ZJQAz+vDoJLIWjGkeIa6j/mBr5SlNv9Q9dSV7vKxtUBtyYGlKdkz/xKmHbdH0wVx8DiH1DIdgIgVMj44tKjK4Wu6MKj17nl9tYtDjAbo1vQfXkRkkL69x4GP987zZP7wvstl7eo1wKQqwW7JWTFyBizFnYiT8xggQ5PrFTW0a9L6j3YQxhH6vHwfyWQODYC1oIbwOuh8+8lw+372uDAPqSOrXLxuswhNxb153zq6HJgYrBRcaiPOl6e7LhLdRXiYgYDOMqztgSH67RJWuXXF3mq8v0EGMq+AJuTFdlzNDaAhgUzWC4P25fWHjw2ZIcKFm+lVnGxYaNDKPuG89sRL9pHcXaWSB1lUdb69gA4HPBonUParPpq4wTs7jE5bb5B4AcYMjA49YmQC3ANX8NTsxNq2kZGK3zXjjDquBnMY7bTYqsBX6eP8A6a/I9lxjhQF1S/wEKbi3lOf9dt4ZEbBbmjfKgOypjzByLyI0sVDIO+OwP4/jQZFyWdHZxXadOemun2TieUhBynw1t7e/4zAFbG1zzeFjQkQ1LbPDWaO2HfQH8iAFeb1vhegU3JMUzu+vz+KygW0gW4TYCsCAxvpq1heO2eDEXkKp9tbxw6Xxe3oZYxqB2RoPnPFYHOpfPs80ocHscwWB4A4V7fdYyEmBr6a7q6ZSrvsfl/xoqp5KQzZyxerGcY9sSDJV5Zh28xg3ejPqmyTYA7qg4c/1fZRSObTB0WW11cBTvUQ+i0gRRfxJgsonzErcXdvNcDGD1umS2nJPtfjWoiSfAOL0J7H1OtNkUbIcXh+A+LJ/wgeDe8kOIl/TvdVzkaxhx6Dm+t6zitnVPLixM/6W+CRrBS+10cXuWRndMRsetLXV/3G82ON6DkVcJXf/7SfZxXcMlEgFmqYSY9b/JhHx5sF8b9KmhBNlbZrzHQVkRyVhLFj2r7dCFfwLy/fe4Acl5fAvw7fP9JTKTMiInZMdn3H71JXuZ/Pf54rNx2oQ705KuoS0rQ2rRzLAEl879zgLLMeIn1jCwxDQT/KdGmzBHR1JmHFobuiTP79+tHGXskpWUx8ikJ8ddWCu898/PzvF9vobHqEazG6/hQF5kuG6DkckqmdRYSSmru6W4D8aRdXDp7J+7GyYSIZLgspEa95Zj9Nu75zivXhSUMeNYpB+z6U1R1+hKbsrF/bt20Mc0DcsatjGbcGQeHQXFeipV1tmSyBPa0ymvUDe+uSNXjAIKgAzVYAlmZxLDAzC++KROjSJuHjCWtHiXGvDnC0bBddKg22S19XeX/+WdDnph6vvKkU7rfLZftRDKldgHr2ezScYcACC+ASooB+Pe0qMYbPQe+D04WpBseojXutOb2D8uch8ZCJUo9DobkyJ80F/va/sc9vqk7ZocEoBZ3I6+KmzuWVrwssuI6xMEuKta1m36ppGzoSaP+rE9gAm7BdGYx6k+Mdl+vbDyvBEUHWFbK6UreoIfQ3bKQ5+wwbZUiRzokgpfO4IUmVQPIR/aX41Pz6UNJLAhqAHEO2MToRKgkH08Ae+eH6uc6Az53w+Mqw+ZqL74rymYTfZysG53dZmcCdNyaU+0CFYg8ZlD15Kq9tXkStBCAG5jIpakRt8CIHY5YmQGAqpg0haeEA7PCDP+j4ORvU6G92o5Z90y6x8Z4tjDTLSsV2w1Tp9bXH7T5gmYhAXHPDz1GHVoDMjlQtaqb4Ytg7P/mtxqcHwEOP5eJbCD7QN4BLyWzikZDJDD08QIKhcO97SWlaL6uhlOP7lIB35cCja2Ukwm8vfrLnUIn0t4LMdNjqh7j8qpEE0G1llNnVtjdgDIpN1qnKXJgFsZj/l3lT7zubIzkRW4OCmlW/gxtG4UgwAkxsR+xjcB1G0IU1R7NYaP5bjqurW0cKO1QNRNAV6noxw7M3nPsm8YY6GyIcze91qHXnuThogRKGc1DgAo8DYAMd4lk5aj3YbpjAlap2rWwONS2jdusuM3mTAGxbHLcksXOU33MU6ZEP9pLAGo7goBcYDxIUjSm00wIz5O55doiYDmfZd5CKMjpmtDiz86Dz3i8j3GowrUmQJQMw8CGO1P7uIpOlAawdsQt3uu1/8BxrF5rkYu20EAAAAASUVORK5CYII=",
+    "images/raster_22_20.png": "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",
+    "images/raster_22_29.png": "iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAB/RJREFUeAGdWu2uLDUOtHvvrnYXhMT7vwOvxV8EQiAQ1/ScE2fK5XJmRKRWp9OJ48+yOzP+4w8//Bpfv/7fHi3CzN1aH9saj0f3vv64r9/v69f7+uV+99N9//nxfM/57b7/eV9/rblPEnGT8Pps9jH277v/3/v+zf387d3//r5/9+jfY/+7n/9z3//1mCt4+ribbb4d9/2cE9d+yIkRhZAQeb97MJrzfa33dfXpT7rq/cfa9c55Ht/X/uUO+xeyQOvRv6zt+9ywWJuJ21NIfJ+W33wB3c8pYWpPbEFCtIbe97gDD7g28nnx9Zh3GTONG+VEtfnDrWHTmELAztadFBDkaY23vqjwvdehQu7rUgKGIOK8MVudvQHmcbweFYDjaK1JAac+CJq0v5TdfIzY7RKtvQI5cOUpvst0sTbDLL3IydNaH0EL3n/G8BSnJ5eijVrMoQX38BnIyrh4RmTXq6xYc5p37UmMgKw5VsAJdTMGhUAB4JKxGm9mhsCMgLwgnyK0MByfoJWDFOTNQqAMHxgqcQsCopVQSeyiSlkO8xqQ5nxcB/tjONa0JOIhIOBT2GaB1DwLswqUHEP0ZQVsxnK98Bq1Z3nH8S1wZQs8CdEQejHmgwZLdQPjBsJIAANFFiXb0yXH/AyCyVCCsN0CF+LG8yleo+bnKeYMGEXLMs18Ri9iuvEGwpeQ/GS23ksexooEJ1G/FBirvxk1K30TMZuW5eLiYwxCBuuBQCyhuxRMtfXuyw76U47l5xROABAzkO5fmAe3Dox/ACW3ntICwmms7FSKhHlfphd7MWqP4trf2cye1sK4feme9vSWgD1RiY3H3BcbypYx7Pji1BCYAr6WglIB0Hol4Kn6cth3KlLe5nvxeZkAC2Sm5UN0J7yQeN459s2sFRpmWhiM78QCdw2Q7wi92oWC7I0QwBaxnRoGplplA2OqyEDBuUjZyk9QJMUV+gMP7TkLjw0muBFaB5E4hYd4Ui3YxXncBhfn+VOcI/3Bo2wAtctPAZ9jIk5bgidQCwKsz+GeouJNV0QhggVL+m+QuN5awPG4xlqMs2uu/geii3g2E6EEY674SHow5sgXL6HnUktvtwZmS1zxfaiKppjN+5iSDi4c5D2h3lnnq8wzPgDITYcYLGMcb9R3AJ263DtYWbdOqDhdjDO+7H7Ox/3MSh6vp5aonSmBJ7NGVjPRBuFYsHZsm/PRU6IWPdlvPDL950Yf/QvRV8YgEwRXKeBjc1O5l2trmNz75CktNWIaY+MB7x8WdiaorAtEhigr83gOfyxMALb3TwVBGpRzmV/ui9ZPPAaimXfbW2G9KEs1s4p5id7urysxGxri0Wr181BZN1/jPBxDl5w8w7pV8Ysp5051t3PBQ3vJ7DLMu5hoW8CNtTa4cdss9Lcxzi1ID7wE0NrC4YV7YTwnaXvK+KUQQksxIRJkJ39cD8Q5b05VVcnZudYgfaFV0SOEu+5x4JGVeL2DioUhKhm5xAwURLkm3ePgVS3+3bthEJ0HLMFR/cvDoKWyGTE1tb12QGg8ek2FboBkYyiM8KEwGYzWK62B4UJwMeQ8hi2taFpIPITfz/ZU6nhCKfZoaXWowLwJPAGA2sSsHvgNGmVBs/+5TIdNxrDjGNAvtcMUhkPWmQ/iUZDK+dPt4HkUloTjykoVHqPa2OpoIEL8CdTaD+LFujFXNsHE89HODa17Qu/kYaq1bSpGJhBcz/Mx7QswQpdC4QtIDTSOn4gUj6544tDjdQYIT+8uufCgcdw80bR9AFgtDc103CqhW6o7AOKJz1C82MPCr6B/2Minygjn2dPSrwTFWGer+okX9Zye5z2P91o6+0MM5MJQDAgwYuHGj4hMS1hSZpFDFsv37XnyCnDv9h8PnFCIsdsL5nOtyr1T418jtufwuAkvGgRU52RJ7wpitvUBnJC4M+GndKOAL1F5rXdaU8pVmFfu4GGjTI9aemJaLgDCYbXwOGI6WArvKPh2XwV+yl1TQAol3LOFkxn8tsTEhjiYkLHAP7kzs6NyK1dVEiMqkXrlGLwPq7K5rXPp9psvbzBY3M1awT8CBoyrNNbWMkgyX3jnMWjohWaqtFSaVC1dEIgpTW/LidhFFEYg3AohJW3aLzBA9hfty04NXZQ3cm+ffi2mlltxiuJnp3VsldbYokoJIgT9uj6/lnYqYNdlpMZGcI+njCaA5+vBKkG0ju3AR3sv+L/KhjkJJvq0iXC7HA/ABS+8Hn78PsXfsuCU94+N8Okqm6WLIfO8GAhg/OKRDgqWLs2lZYj4DERWRPdFu+XhVwArFPRpYSQQ9YfwshjiuaUa7BNo+YDUIZhzoCUP/dZcd8KWKWTIxa8mDFpZBH4ubDEvLPaP2ot4TmOMYagMBf3xD+JodWcAw424z8n/oIjmyr5+7I5eTDT7CWW8VLNzLc2LOU1E9HxIjBXlHUBqKkQwbts5FvBh/KxATcT8hYWBZIgs964rBeIBjJ2Oc4x4QSWUtf5mfk4anJYKY8pSLJxR5WMU82kxkZZUHy2Jigpa6wyYAnu4hdUsVI54CiED7fAGS9spZPvtF2gE3ZUntS+25Ee5Ls/F0FLzreLRxZub2lzEBh7xyE9MevdWwUGxnIwGCotpk63L+IIAuPjVRzyLSAAjskX/D3PGmw2YcPz4p7muhGGhmHex92bPpiMeM42KwpJbwDXOsafOoV+1VokxH8gL8q7ekyL+BoD+t6PAN3T5AAAAAElFTkSuQmCC"
+  }
+}
