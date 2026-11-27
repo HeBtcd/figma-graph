@@ -1,0 +1,17 @@
+{
+  "name": "com.roundtrip.live-graph",
+  "version": "0.1.0",
+  "displayName": "Live Graph",
+  "description": "Deterministic Figma document semantics: path flattening, fill/stroke meshing, layout predicates, paints, effects. Pure C#, no Unity references, no I/O.",
+  "unity": "2021.3",
+  "author": {
+    "name": "roundtrip contributors"
+  },
+  "keywords": [
+    "figma",
+    "geometry",
+    "ugui"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/HeBtcd/live-graph"
+}

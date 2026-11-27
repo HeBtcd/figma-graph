@@ -1,0 +1,280 @@
+{
+  "name": "Document",
+  "schemaVersion": 0,
+  "editorType": "figma",
+  "document": {
+    "id": "0:0",
+    "type": "DOCUMENT",
+    "name": "Document",
+    "children": [
+      {
+        "id": "0:1",
+        "type": "CANVAS",
+        "name": "Page 1",
+        "visible": true,
+        "opacity": 1,
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 0,
+          "m10": 0,
+          "m11": 1,
+          "m12": 0
+        },
+        "strokeWeight": 0,
+        "strokeAlign": "CENTER",
+        "strokeJoin": "BEVEL",
+        "children": [
+          {
+            "id": "1:2",
+            "type": "FRAME",
+            "name": "Example",
+            "visible": true,
+            "opacity": 1,
+            "locked": false,
+            "blendMode": "NORMAL",
+            "size": {
+              "x": 300,
+              "y": 200
+            },
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 40,
+              "m10": 0,
+              "m11": 1,
+              "m12": 40
+            },
+            "fillPaints": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                },
+                "opacity": 1,
+                "visible": true,
+                "blendMode": "NORMAL"
+              }
+            ],
+            "strokeWeight": 1,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "cornerSmoothing": 0,
+            "frameMaskDisabled": false,
+            "horizontalConstraint": "MIN",
+            "verticalConstraint": "MIN",
+            "children": [
+              {
+                "id": "1:3",
+                "type": "ROUNDED_RECTANGLE",
+                "name": "Card",
+                "visible": true,
+                "opacity": 1,
+                "locked": false,
+                "blendMode": "NORMAL",
+                "size": {
+                  "x": 160,
+                  "y": 90
+                },
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 16,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 16
+                },
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.20000000298023224,
+                      "g": 0.4000000059604645,
+                      "b": 0.8999999761581421,
+                      "a": 1
+                    },
+                    "opacity": 0.5,
+                    "visible": true,
+                    "blendMode": "NORMAL"
+                  }
+                ],
+                "effects": [
+                  {
+                    "type": "DROP_SHADOW",
+                    "offset": {
+                      "x": 0,
+                      "y": 4
+                    },
+                    "radius": 8,
+                    "visible": true,
+                    "blendMode": "NORMAL",
+                    "spread": 0,
+                    "showShadowBehindNode": true,
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.30000001192092896
+                    }
+                  }
+                ],
+                "strokeWeight": 1,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "cornerRadius": 8,
+                "cornerSmoothing": 0,
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN"
+              },
+              {
+                "id": "1:4",
+                "type": "ELLIPSE",
+                "name": "Dot",
+                "visible": true,
+                "opacity": 1,
+                "locked": false,
+                "blendMode": "NORMAL",
+                "size": {
+                  "x": 40,
+                  "y": 40
+                },
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 200,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 60
+                },
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.8999999761581421,
+                      "g": 0.30000001192092896,
+                      "b": 0.20000000298023224,
+                      "a": 1
+                    },
+                    "opacity": 1,
+                    "visible": true,
+                    "blendMode": "NORMAL"
+                  }
+                ],
+                "strokeWeight": 1,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "arcData": {
+                  "startingAngle": 0,
+                  "endingAngle": 6.2831854820251465,
+                  "innerRadius": 0
+                },
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN"
+              },
+              {
+                "id": "1:5",
+                "type": "SYMBOL",
+                "name": "Button",
+                "visible": true,
+                "opacity": 1,
+                "locked": false,
+                "blendMode": "NORMAL",
+                "size": {
+                  "x": 100,
+                  "y": 36
+                },
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 16,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 140
+                },
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.10000000149011612,
+                      "g": 0.6000000238418579,
+                      "b": 0.30000001192092896,
+                      "a": 1
+                    },
+                    "opacity": 1,
+                    "visible": true,
+                    "blendMode": "NORMAL"
+                  }
+                ],
+                "strokeWeight": 1,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "cornerRadius": 6,
+                "cornerSmoothing": 0,
+                "frameMaskDisabled": false,
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN"
+              },
+              {
+                "id": "1:6",
+                "type": "INSTANCE",
+                "name": "Button",
+                "visible": true,
+                "opacity": 1,
+                "locked": false,
+                "blendMode": "NORMAL",
+                "size": {
+                  "x": 100,
+                  "y": 36
+                },
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 140,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 140
+                },
+                "fillPaints": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.10000000149011612,
+                      "g": 0.6000000238418579,
+                      "b": 0.30000001192092896,
+                      "a": 1
+                    },
+                    "opacity": 1,
+                    "visible": true,
+                    "blendMode": "NORMAL"
+                  }
+                ],
+                "strokeWeight": 1,
+                "strokeAlign": "INSIDE",
+                "strokeCap": "NONE",
+                "strokeJoin": "MITER",
+                "cornerRadius": 6,
+                "cornerSmoothing": 0,
+                "frameMaskDisabled": false,
+                "horizontalConstraint": "MIN",
+                "verticalConstraint": "MIN",
+                "componentId": "example-button-0001",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "components": {},
+  "componentSets": {},
+  "styles": {},
+  "images": {}
+}
