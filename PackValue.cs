@@ -4,7 +4,6 @@ using System.Text;
 
 namespace LiveGraph
 {
-    /// <summary>The kind of value stored in a <see cref="PackValue"/>.</summary>
     public enum PackValueKind
     {
         Null = 0,
@@ -17,7 +16,6 @@ namespace LiveGraph
         Integer = 7
     }
 
-    /// <summary>Thrown when LGV1 data or a value graph cannot be encoded or decoded.</summary>
     public sealed class PackFormatException : Exception
     {
         public int Position { get; private set; }
@@ -38,10 +36,6 @@ namespace LiveGraph
         }
     }
 
-    /// <summary>
-    /// A small immutable-by-convention DOM for LGV1 values. Array and object order are preserved;
-    /// canonical ordering is applied only by the encoder.
-    /// </summary>
     public sealed class PackValue
     {
         public static readonly PackValue Null = new PackValue(PackValueKind.Null, 0, 0.0, null, null, null);
@@ -193,17 +187,16 @@ namespace LiveGraph
         {
             if (Kind != PackValueKind.Array)
                 throw InvalidKind("array");
-            return _array;
+            return _array.AsReadOnly();
         }
 
         public IReadOnlyList<KeyValuePair<string, PackValue>> AsObject()
         {
             if (Kind != PackValueKind.Object)
                 throw InvalidKind("object");
-            return _object;
+            return _object.AsReadOnly();
         }
 
-        /// <summary>Returns the value for an object key, or null when the key is absent.</summary>
         public PackValue Get(string key)
         {
             PackValue value;
@@ -244,7 +237,6 @@ namespace LiveGraph
         }
     }
 
-    /// <summary>Encoder and decoder for the deterministic LGV1 binary value format.</summary>
     public static class PackCodec
     {
         public const int MaxDepth = 128;

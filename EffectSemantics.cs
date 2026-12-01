@@ -75,10 +75,10 @@ namespace LiveGraph
             Func<T, float?> noiseSizeX, Func<T, float?> noiseSize, float devicePixelRatio)
         {
             foreach (var spec in specs)
-                if (TypeIs(typeOf(spec), Effects.Effect.Noise) && NoiseSizeFine(noiseSizeX(spec), noiseSize(spec)))
+                if (TypeIs(typeOf(spec), PackedEffects.EffectType.Noise) && NoiseSizeFine(noiseSizeX(spec), noiseSize(spec)))
                     return NoiseSampleCount(devicePixelRatio);
             foreach (var spec in specs)
-                if (TypeIs(typeOf(spec), Effects.Effect.InnerShadow)) return InnerShadowSamples;
+                if (TypeIs(typeOf(spec), PackedEffects.EffectType.InnerShadow)) return InnerShadowSamples;
             return 1;
         }
 
@@ -98,7 +98,7 @@ namespace LiveGraph
         public static bool NoiseHasSecondaryColor(int noiseTypeId) { return noiseTypeId == 2; }
 
         public static bool TypeIs(string rawType, string canonical)
-        { return Effects.NormalizeType(rawType) == canonical; }
+        { return PackedEffects.NormalizeType(rawType) == canonical; }
 
         public static void ChainStrata<T>(IEnumerable<T> specs, Func<T, string> typeOf,
             out List<T> innerShadows, out List<T> repaints)
@@ -107,19 +107,19 @@ namespace LiveGraph
             repaints = new List<T>();
             foreach (var spec in specs)
             {
-                string type = Effects.NormalizeType(typeOf(spec));
-                if (type == Effects.Effect.InnerShadow) innerShadows.Add(spec);
-                else if (type == Effects.Effect.LayerBlur || type == Effects.Effect.Texture
-                    || type == Effects.Effect.Noise)
+                string type = PackedEffects.NormalizeType(typeOf(spec));
+                if (type == PackedEffects.EffectType.InnerShadow) innerShadows.Add(spec);
+                else if (type == PackedEffects.EffectType.LayerBlur || type == PackedEffects.EffectType.Texture
+                    || type == PackedEffects.EffectType.Noise)
                     repaints.Add(spec);
             }
         }
 
         public static bool PostPaint(string rawType)
         {
-            string type = Effects.NormalizeType(rawType);
-            return type == Effects.Effect.InnerShadow || type == Effects.Effect.LayerBlur
-                || type == Effects.Effect.Texture || type == Effects.Effect.Noise;
+            string type = PackedEffects.NormalizeType(rawType);
+            return type == PackedEffects.EffectType.InnerShadow || type == PackedEffects.EffectType.LayerBlur
+                || type == PackedEffects.EffectType.Texture || type == PackedEffects.EffectType.Noise;
         }
 
         public static bool NeedsChain<T>(IEnumerable<T> specs, Func<T, string> typeOf)
@@ -127,10 +127,10 @@ namespace LiveGraph
             int innerCount = 0; bool repaints = false;
             foreach (var spec in specs)
             {
-                string type = Effects.NormalizeType(typeOf(spec));
+                string type = PackedEffects.NormalizeType(typeOf(spec));
                 if (!PostPaint(type)) continue;
                 ++innerCount;
-                if (type == Effects.Effect.LayerBlur || type == Effects.Effect.Noise) repaints = true;
+                if (type == PackedEffects.EffectType.LayerBlur || type == PackedEffects.EffectType.Noise) repaints = true;
             }
             return innerCount > 1 && repaints;
         }
@@ -144,26 +144,16 @@ namespace LiveGraph
             ScissorStencil,
         }
 
-        public static TransformClip.Mechanism ClipMechanism(ClipDispatchKind kind)
-        {
-            string id;
-            switch (kind)
-            {
-                case ClipDispatchKind.MaskMode: id = "mask-mode"; break;
-                case ClipDispatchKind.CornerRadius: id = "corner-radius"; break;
-                case ClipDispatchKind.Scissor: id = "scissor"; break;
-                case ClipDispatchKind.ScissorStencil: id = "mask-texture"; break;
-                default: return default(TransformClip.Mechanism);
-            }
-            foreach (var mechanism in TransformClip.ClipMechanisms())
-                if (mechanism.Id == id) return mechanism;
-            throw new InvalidOperationException(
-                "transform-clip: recovered clip vocabulary no longer declares '" + id + "'");
-        }
-
         public static string ClipMechanismId(ClipDispatchKind kind)
         {
-            return ClipMechanism(kind).Id;
+            switch (kind)
+            {
+                case ClipDispatchKind.MaskMode: return "mask-mode";
+                case ClipDispatchKind.CornerRadius: return "corner-radius";
+                case ClipDispatchKind.Scissor: return "scissor";
+                case ClipDispatchKind.ScissorStencil: return "mask-texture";
+                default: return null;
+            }
         }
 
         public static ClipDispatchKind DispatchClip(bool clip, bool alphaMask,

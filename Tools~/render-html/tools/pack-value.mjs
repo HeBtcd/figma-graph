@@ -1,5 +1,5 @@
-const LGV1_MAGIC = [0x4c, 0x47, 0x56, 0x31]; // "LGV1"
-const LGPK_MAGIC = [0x4c, 0x47, 0x50, 0x4b]; // "LGPK"
+const LGV1_MAGIC = [0x4c, 0x47, 0x56, 0x31];
+const LGPK_MAGIC = [0x4c, 0x47, 0x50, 0x4b];
 const MAX_DEPTH = 4096;
 const MAX_SAFE_VARINT = Number.MAX_SAFE_INTEGER;
 
@@ -92,7 +92,6 @@ function unsupported(type, path) {
 
 const surrogatePattern = /[\ud800-\udfff]/;
 function requireWellFormedUtf16(text, path) {
-  // Fast path: almost all JSON strings contain no surrogate code units.
   if (!surrogatePattern.test(text)) return;
   for (let i = 0; i < text.length; i++) {
     const code = text.charCodeAt(i);
@@ -208,14 +207,6 @@ function writeTaggedValue(value, writer, stringIndex) {
   throw new LGValueError(`internal error: unsupported value type ${type}`);
 }
 
-/**
- * Encode a JSON-like value in the deterministic canonical LGV1 binary form.
- * Accepted values are null, booleans, finite numbers, strings, arrays, and
- * objects with string keys. Object keys are emitted in sorted order.
- *
- * @param {*} value
- * @returns {Uint8Array}
- */
 function encode(value) {
   const strings = [];
   const stringIndex = new Map();
@@ -313,13 +304,7 @@ class Reader {
   }
 }
 
-/**
- * Decode an LGV1 payload. The decoder is strict: it rejects bad magic,
- * malformed/non-canonical varints, invalid UTF-8, duplicate string-table
- * entries, unsorted or duplicate object keys, truncation, and trailing bytes.
- *
- * @param {Uint8Array|Buffer|ArrayBuffer} input
- */
+
 function decode(input) {
   const bytes = asBytes(input);
   const reader = new Reader(bytes);
@@ -327,7 +312,6 @@ function decode(input) {
   for (let i = 0; i < 4; i++) {
     if (reader.bytes[reader.offset++] !== LGV1_MAGIC[i]) throw new LGValueError("LGV1 bad magic");
   }
-
   const stringCount = reader.uvarint("string table count");
   if (stringCount > reader.remaining()) throw new LGValueError("LGV1 truncated string table");
   const strings = new Array(stringCount);
@@ -409,11 +393,11 @@ function decode(input) {
 }
 
 function sameNumber(a, b) {
-  // JSON numeric semantics do not distinguish +0 and -0.
+  
   return a === b || (a === 0 && b === 0);
 }
 
-/** Semantic equality for JSON-like values, ignoring object key insertion order. */
+
 function canonicalEquals(a, b) {
   if (a === b) return true;
   if (typeof a === "number" && typeof b === "number") return sameNumber(a, b);
@@ -436,7 +420,7 @@ function canonicalEquals(a, b) {
   return true;
 }
 
-/** Return a validated, canonically ordered deep copy of a JSON-like value. */
+
 function canonicalize(value) {
   return decode(encode(value));
 }
@@ -470,7 +454,7 @@ function normalizeContainerInput(sections) {
   return entries;
 }
 
-/** Encode a canonical LGPK section container. Payloads are opaque bytes; section meaning belongs to the compiler. */
+
 function encodeContainer(sections) {
   const entries = normalizeContainerInput(sections);
   if (entries.length > 0xffff) throw new LGPackContainerError("LGPK cannot contain more than 65535 sections");
@@ -482,7 +466,7 @@ function encodeContainer(sections) {
 
   const writer = new Writer(total);
   for (const byte of LGPK_MAGIC) writer.byte(byte);
-  writer.byte(1); // container version
+  writer.byte(1); 
   writer.byte(entries.length & 0xff);
   writer.byte((entries.length >>> 8) & 0xff);
   for (const entry of entries) {
@@ -506,7 +490,7 @@ function containerBytes(input) {
   }
 }
 
-/** Decode and strictly validate an LGPK section container, returning opaque section payloads in canonical order. */
+
 function decodeContainer(input) {
   const bytes = containerBytes(input);
   if (bytes.length < 7) throw new LGPackContainerError("LGPK truncated header");

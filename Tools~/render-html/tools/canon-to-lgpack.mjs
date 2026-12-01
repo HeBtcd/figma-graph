@@ -17,7 +17,6 @@ export const EFFECT_KINDS = Object.freeze({
   GLASS: 8,
   UNKNOWN: 255,
 });
-// GRADIENT_* values 1..4 are the existing live-graph Paint.cs discriminants.
 export const PAINT_KINDS = Object.freeze({
   SOLID: 0,
   GRADIENT_LINEAR: 1,
