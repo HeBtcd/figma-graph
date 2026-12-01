@@ -45,3 +45,30 @@ Noise semantics distinguish `MULTITONE` id 0, `MONOTONE` id 1, and `DUOTONE` id 
 `tools/render.mjs` accepts design JSON or `.fig` input. `.fig` is converted through `fig-to-canon.mjs` using `openfig-core` resolved from the harness or `OPENFIG_DIR`; the conversion maps ids, transforms, paints, effects, text data, masks, constraints, and vector fill/stroke paths into the canonical JSON shape. The CLI writes markdown, SVG, and optional PNG screenshots through a local Chromium-class browser.
 
 `tools/compare-csharp.mjs` is a visual comparison harness: it renders every page child once through the JavaScript renderer and once through an external `LiveGraphSvg.dll`, screenshots both with Chromium, decodes PNGs itself, and writes side-by-side diff sheets. Fixtures under `fixtures/` include canonical design JSON, `.fig` input, expected reports, and reference PNGs for paint/effect/mask/stroke/text cases; they are test/reference data, not runtime package code.
+
+## Packed deterministic effect compiler
+
+`Tools~/render-html/tools/canon-to-lgpack.mjs` is a deterministic source-first compiler, not a lossless archive format. Canonical design JSON is the input program; the output artifact contains only the data needed to evaluate or render effects for one selected node. If more source data is needed later, the compiler is rerun from the source with different target/options rather than carrying unknown static data in the artifact.
+
+The emitted `LGPK` container currently has one semantic section:
+
+- `HOTB`: a columnar `live-graph-hot/1` effect graph with deduplicated type-specific payload tables, a selected target index, and an explicit sorted `requires` diagnostic list. `effect-local` also carries preorder node/child, paint, geometry, and render-state columns; `effect-values` intentionally omits them.
+
+There is no `SRCB`, no `_fig` fidelity ledger, and no unknown-source payload in the compiled artifact. Unknown effects or paints are represented only as explicit typed unknown rows; data the effect compiler cannot use is not preserved.
+
+Two profiles exist:
+
+- `--profile effect-values --root <node-id>` compiles the owner/addressing chain plus the target node's typed effect rows. Its node table contains only count/id/type/parent; paints, geometry, text, images, siblings, masks, component data, and render-state columns are absent rather than defaulted.
+- `--profile effect-local --root <node-id>` compiles the local appearance closure: target subtree silhouette data, fill/stroke paints, effect rows, ancestor transform/opacity/clip state, and the nearest preceding run of mask siblings. Ordinary siblings are excluded.
+
+`effect-local` is an isolated local-appearance artifact, not a promise of final document compositing. If correct evaluation needs data outside the artifact, `hot.requires` names the missing input instead of pretending completeness. Current requirement vocabulary includes `backdrop`, `image-assets`, `font-glyphs`, `component-expansion`, `group-compositing`, `unsupported-effects`, `unsupported-paints`, `stroke-fidelity`, `corner-fidelity`, `shape-fidelity`, `shape-geometry`, and `text-shaping`.
+
+The report distinguishes two different numbers: `wholeInputRatio` measures how much source was not needed for the selected target; `encodingRatio` compares the binary output with minified JSON for the same selected slice. The former is a slicing measurement, not evidence that the binary encoding itself is smaller.
+
+The pure C# counterpart is:
+
+- `PackValue.cs` / `PackContainer.cs`: strict LGV1/LGPK codecs and malformed-input rejection. LGPK sections are generic opaque canonical sections; archive policy is not part of the container mechanism.
+- `PackedEffects.cs`: type-specific effect structs, allocation-free enum/collection APIs, draw-order and identity semantics matching `Effects.cs`;
+- `PackedGraph.cs`: typed access to `HOTB`, including profile/target/requires inspection, node lookup, and conversion of effect columns into `PackedEffectSet`.
+
+Validation harnesses live in `Tools~/packed-test` and `Tools~/packed-effects-test`; Node coverage and the compact-fixture benchmark are in `Tools~/render-html/tools/test-pack.mjs`.
