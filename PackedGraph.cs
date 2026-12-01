@@ -1,0 +1,396 @@
+using System;
+using System.Collections.Generic;
+
+namespace LiveGraph
+{
+    /// <summary>
+    /// Typed reader for the live-graph-hot/1 columnar payload stored in an LGPK container.
+    /// This type is engine-independent and does not construct Unity objects.
+    /// </summary>
+    public sealed class PackedGraph
+    {
+        public const string HotFormat = "live-graph-hot/1";
+
+        private readonly PackValue _hot;
+        private readonly PackValue _nodes;
+        private readonly PackValue _effects;
+        private readonly Dictionary<string, int> _nodeById;
+        private readonly string _profile;
+        private PackedEffectSet _effectSet;
+        private string[] _requires;
+
+        private PackedGraph(PackValue hot)
+        {
+            _hot = hot ?? throw new ArgumentNullException("hot");
+            if (hot.Get("format").AsString() != HotFormat)
+                throw new PackFormatException("hot payload format is not " + HotFormat);
+            _nodes = RequireObject(hot, "nodes");
+            _effects = RequireObject(hot, "effects");
+            PackValue profile = hot.Get("profile");
+            _profile = profile != null && profile.Kind == PackValueKind.String ? profile.AsString() : "";
+            ValidateNodeColumns();
+            _nodeById = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int i = 0; i < NodeCount; i++)
+            {
+                string id = StringColumn(_nodes, "id")[i];
+                if (!_nodeById.ContainsKey(id)) _nodeById.Add(id, i);
+            }
+        }
+
+        public static PackedGraph FromHotPayload(byte[] hotPayload)
+        {
+            return new PackedGraph(PackCodec.Decode(hotPayload));
+        }
+
+        public static PackedGraph FromContainer(byte[] containerBytes)
+        {
+            PackContainer container = PackContainer.Read(containerBytes);
+            byte[] hot;
+            if (!container.TryGetSection("HOTB", out hot))
+                throw new PackContainerException("LGPK container has no HOTB section");
+            return FromHotPayload(hot);
+        }
+
+        public int NodeCount { get { return IntColumn(_nodes, "parent").Count; } }
+        public string Profile { get { return _profile; } }
+        public int Target
+        {
+            get
+            {
+                PackValue value = _hot.Get("target");
+                if (value == null || (value.Kind != PackValueKind.Integer && value.Kind != PackValueKind.Double))
+                    throw new PackFormatException("hot payload has no numeric target index");
+                int target = NumberAsInt(value);
+                if (target < 0 || target >= NodeCount) throw new PackFormatException("hot target index is outside the node table");
+                return target;
+            }
+        }
+        public PackedEffectSet Effects
+        {
+            get
+            {
+                if (_effectSet == null) _effectSet = BuildEffectSet();
+                return _effectSet;
+            }
+        }
+
+        /// <summary>
+        /// Sorted compiler diagnostics naming inputs missing from this local artifact.
+        /// An empty list means the compiler found no missing input for the isolated artifact.
+        /// </summary>
+        public IReadOnlyList<string> Requires
+        {
+            get
+            {
+                if (_requires != null) return _requires;
+                PackValue value = _hot.Get("requires");
+                if (value == null)
+                {
+                    _requires = new string[0];
+                    return _requires;
+                }
+                if (value.Kind != PackValueKind.Array)
+                    throw new PackFormatException("hot requires must be an array");
+                IReadOnlyList<PackValue> items = value.AsArray();
+                string[] result = new string[items.Count];
+                for (int i = 0; i < items.Count; i++)
+                {
+                    if (items[i].Kind != PackValueKind.String)
+                        throw new PackFormatException("hot requires entries must be strings");
+                    result[i] = items[i].AsString();
+                }
+                _requires = result;
+                return _requires;
+            }
+        }
+
+        public bool TryFindNode(string id, out int index)
+        {
+            if (id == null) throw new ArgumentNullException("id");
+            return _nodeById.TryGetValue(id, out index);
+        }
+
+        public string NodeId(int node) { return StringColumn(_nodes, "id")[node]; }
+        public string NodeType(int node) { return StringColumn(_nodes, "type")[node]; }
+        public int Parent(int node) { return IntColumn(_nodes, "parent")[node]; }
+        public int ChildOffset(int node) { return IntColumn(_nodes, "childOffset")[node]; }
+        public int ChildCount(int node) { return IntColumn(_nodes, "childCount")[node]; }
+        public int ChildAt(int node, int childOrder)
+        {
+            if (childOrder < 0 || childOrder >= ChildCount(node)) throw new ArgumentOutOfRangeException("childOrder");
+            return IntColumn(_nodes, "childIndices")[ChildOffset(node) + childOrder];
+        }
+        public bool Visible(int node) { return BoolColumn(_nodes, "visible")[node]; }
+        public bool ClipsContent(int node) { return BoolColumn(_nodes, "clipsContent")[node]; }
+        public string MaskType(int node) { return StringColumn(_nodes, "maskType")[node]; }
+        public string BlendMode(int node) { return StringColumn(_nodes, "blendMode")[node]; }
+        public double Opacity(int node) { return NumberColumn(_nodes, "opacity")[node]; }
+        public double SizeX(int node) { return NumberColumn(RequireObject(_nodes, "size"), "x")[node]; }
+        public double SizeY(int node) { return NumberColumn(RequireObject(_nodes, "size"), "y")[node]; }
+
+        public double[] Transform(int node)
+        {
+            PackValue t = RequireObject(_nodes, "transform");
+            return new[]
+            {
+                NumberColumn(t, "m00")[node], NumberColumn(t, "m01")[node], NumberColumn(t, "m02")[node],
+                NumberColumn(t, "m10")[node], NumberColumn(t, "m11")[node], NumberColumn(t, "m12")[node],
+            };
+        }
+
+        public int EffectCount(int node) { return IntColumn(_nodes, "effectCount")[node]; }
+
+        public int CopyDropShadows(int node, DropShadowData[] destination)
+        {
+            return Effects.CopyDropShadows(node, destination);
+        }
+
+        public int CopyVisibleDropShadows(int node, DropShadowData[] destination)
+        {
+            return Effects.CopyVisibleDropShadows(node, destination);
+        }
+
+        private PackedEffectSet BuildEffectSet()
+        {
+            PackValue refs = RequireObject(_effects, "refs");
+            IReadOnlyList<PackValue> nodes = ValueColumn(refs, "node");
+            IReadOnlyList<PackValue> kinds = ValueColumn(refs, "kind");
+            IReadOnlyList<PackValue> data = ValueColumn(refs, "data");
+            IReadOnlyList<PackValue> orders = ValueColumn(refs, "order");
+            int count = nodes.Count;
+            if (kinds.Count != count || data.Count != count || orders.Count != count)
+                throw new PackFormatException("effects.refs columns have different lengths");
+
+            PackedEffectSet set = new PackedEffectSet();
+            List<int> outNodes = new List<int>(count);
+            List<int> outKinds = new List<int>(count);
+            List<int> outData = new List<int>(count);
+            List<int> outOrders = new List<int>(count);
+            List<InnerShadowData> inner = new List<InnerShadowData>();
+            List<DropShadowData> drop = new List<DropShadowData>();
+            List<BlurData> blurs = new List<BlurData>();
+            List<TextureData> textures = new List<TextureData>();
+            List<NoiseData> noises = new List<NoiseData>();
+            List<GlassData> glasses = new List<GlassData>();
+            List<UnknownEffectData> unknown = new List<UnknownEffectData>();
+
+            PackValue dropTable = RequireObject(_effects, "dropShadows");
+            PackValue innerTable = RequireObject(_effects, "innerShadows");
+            PackValue blurTable = RequireObject(_effects, "blurs");
+            PackValue textureTable = RequireObject(_effects, "textures");
+            PackValue noiseTable = RequireObject(_effects, "noises");
+            PackValue glassTable = RequireObject(_effects, "glasses");
+            PackValue unknownTable = RequireObject(_effects, "unknownEffects");
+
+            for (int i = 0; i < count; i++)
+            {
+                int kind = NumberAsInt(kinds[i]);
+                int sourceIndex = NumberAsInt(data[i]);
+                int mappedIndex;
+                switch (kind)
+                {
+                    case PackedEffects.Discriminant.DropShadow:
+                        mappedIndex = drop.Count;
+                        drop.Add(new DropShadowData
+                        {
+                            Enabled = BoolAt(dropTable, "enabled", sourceIndex),
+                            ColorAlpha = NumAt(dropTable, "colorA", sourceIndex),
+                            BlurRadius = NumAt(dropTable, "radius", sourceIndex),
+                            BlurOffsetX = NumAt(dropTable, "offsetX", sourceIndex),
+                            BlurOffsetY = NumAt(dropTable, "offsetY", sourceIndex),
+                            Spread = NumAt(dropTable, "spread", sourceIndex),
+                            BlendMode = StringAt(dropTable, "blendMode", sourceIndex),
+                            ShowShadowBehindNode = BoolAt(dropTable, "showShadowBehindNode", sourceIndex),
+                        });
+                        break;
+                    case PackedEffects.Discriminant.InnerShadow:
+                        mappedIndex = inner.Count;
+                        inner.Add(new InnerShadowData
+                        {
+                            Enabled = BoolAt(innerTable, "enabled", sourceIndex),
+                            ColorAlpha = NumAt(innerTable, "colorA", sourceIndex),
+                            BlurRadius = NumAt(innerTable, "radius", sourceIndex),
+                            BlurOffsetX = NumAt(innerTable, "offsetX", sourceIndex),
+                            BlurOffsetY = NumAt(innerTable, "offsetY", sourceIndex),
+                            Spread = NumAt(innerTable, "spread", sourceIndex),
+                            BlendMode = StringAt(innerTable, "blendMode", sourceIndex),
+                        });
+                        break;
+                    case PackedEffects.Discriminant.BackgroundBlur:
+                    case PackedEffects.Discriminant.LayerBlur:
+                    {
+                        BlurData b = new BlurData
+                        {
+                            Enabled = BoolAt(blurTable, "enabled", sourceIndex),
+                            BlurRadius = NumAt(blurTable, "radius", sourceIndex),
+                            BlurStartRadius = NumAt(blurTable, "startRadius", sourceIndex),
+                            BlurOffsetX = NumAt(blurTable, "offsetX", sourceIndex),
+                            BlurOffsetY = NumAt(blurTable, "offsetY", sourceIndex),
+                            BlurOpType = StringAt(blurTable, "blurType", sourceIndex),
+                        };
+                        mappedIndex = blurs.Count;
+                        blurs.Add(b);
+                        break;
+                    }
+                    case PackedEffects.Discriminant.Texture:
+                        mappedIndex = textures.Count;
+                        textures.Add(new TextureData
+                        {
+                            Enabled = BoolAt(textureTable, "enabled", sourceIndex),
+                            BlurRadius = NumAt(textureTable, "radius", sourceIndex),
+                            ClipToShape = BoolAt(textureTable, "clipToShape", sourceIndex),
+                            Seed = NumberAsInt(ColumnAt(textureTable, "seed", sourceIndex)),
+                            NoiseSizeX = NumAt(textureTable, "noiseSizeX", sourceIndex),
+                        });
+                        break;
+                    case PackedEffects.Discriminant.Noise:
+                        mappedIndex = noises.Count;
+                        noises.Add(new NoiseData
+                        {
+                            Enabled = BoolAt(noiseTable, "enabled", sourceIndex),
+                            BlendMode = StringAt(noiseTable, "blendMode", sourceIndex),
+                            Density = NumAt(noiseTable, "density", sourceIndex),
+                            NoiseSizeX = NumAt(noiseTable, "noiseSizeX", sourceIndex),
+                            NoiseType = StringAt(noiseTable, "noiseType", sourceIndex),
+                            SecondaryColorAlpha = NumAt(noiseTable, "secondaryColorAlpha", sourceIndex),
+                            Seed = NumberAsInt(ColumnAt(noiseTable, "seed", sourceIndex)),
+                        });
+                        break;
+                    case PackedEffects.Discriminant.Glass:
+                        mappedIndex = glasses.Count;
+                        glasses.Add(new GlassData
+                        {
+                            Enabled = BoolAt(glassTable, "enabled", sourceIndex),
+                            BlurRadius = NumAt(glassTable, "radius", sourceIndex),
+                            SecondaryColorAlpha = NumAt(glassTable, "secondaryColorAlpha", sourceIndex),
+                            Splay = NumAt(glassTable, "splay", sourceIndex),
+                            RefractionIntensity = NumAt(glassTable, "refractionIntensity", sourceIndex),
+                            RefractionDistance = NumAt(glassTable, "refractionDistance", sourceIndex),
+                            SpecularIntensity = NumAt(glassTable, "specularIntensity", sourceIndex),
+                            SpecularAngle = NumAt(glassTable, "specularAngle", sourceIndex),
+                            BevelSize = NumAt(glassTable, "bevelSize", sourceIndex),
+                            ChromaticAberration = NumAt(glassTable, "chromaticAberration", sourceIndex),
+                        });
+                        break;
+                    case PackedEffects.Discriminant.Unknown:
+                        mappedIndex = unknown.Count;
+                        unknown.Add(new UnknownEffectData
+                        {
+                            Enabled = BoolAt(unknownTable, "enabled", sourceIndex),
+                            TypeName = StringAt(unknownTable, "type", sourceIndex),
+                        });
+                        break;
+                    default:
+                        throw new PackFormatException("unknown packed effect kind " + kind);
+                }
+                outNodes.Add(NumberAsInt(nodes[i]));
+                outKinds.Add(kind);
+                outData.Add(mappedIndex);
+                outOrders.Add(NumberAsInt(orders[i]));
+            }
+
+            set.Nodes = outNodes.ToArray();
+            set.Kinds = outKinds.ToArray();
+            set.DataIndices = outData.ToArray();
+            set.Orders = outOrders.ToArray();
+            set.InnerShadows = inner.ToArray();
+            set.DropShadows = drop.ToArray();
+            set.Blurs = blurs.ToArray();
+            set.Textures = textures.ToArray();
+            set.Noises = noises.ToArray();
+            set.Glasses = glasses.ToArray();
+            set.UnknownEffects = unknown.ToArray();
+            string error;
+            if (!set.Validate(out error)) throw new PackFormatException("invalid packed effect set: " + error);
+            return set;
+        }
+
+        private void ValidateNodeColumns()
+        {
+            int count = IntColumn(_nodes, "parent").Count;
+            string[] names = _profile == "effect-values"
+                ? new[] { "id", "type", "parent" }
+                : new[] { "id", "type", "childOffset", "childCount", "visible", "opacity", "effectOffset", "effectCount" };
+            for (int i = 0; i < names.Length; i++)
+                if (ValueColumn(_nodes, names[i]).Count != count)
+                    throw new PackFormatException("nodes." + names[i] + " length does not match node count");
+        }
+
+        private static PackValue RequireObject(PackValue owner, string key)
+        {
+            PackValue value = owner.Get(key);
+            if (value == null || value.Kind != PackValueKind.Object)
+                throw new PackFormatException("missing object column table " + key);
+            return value;
+        }
+
+        private static IReadOnlyList<PackValue> ValueColumn(PackValue owner, string key)
+        {
+            PackValue value = owner.Get(key);
+            if (value == null || value.Kind != PackValueKind.Array)
+                throw new PackFormatException("missing array column " + key);
+            return value.AsArray();
+        }
+
+        private static int NumberAsInt(PackValue value)
+        {
+            if (value.Kind == PackValueKind.Integer) return value.AsInt();
+            if (value.Kind == PackValueKind.Double)
+            {
+                double x = value.AsDouble();
+                if (x == Math.Floor(x) && x >= int.MinValue && x <= int.MaxValue) return (int)x;
+            }
+            throw new PackFormatException("expected integer value");
+        }
+
+        private static IReadOnlyList<int> IntColumn(PackValue owner, string key)
+        {
+            IReadOnlyList<PackValue> values = ValueColumn(owner, key);
+            int[] output = new int[values.Count];
+            for (int i = 0; i < values.Count; i++) output[i] = NumberAsInt(values[i]);
+            return output;
+        }
+
+        private static IReadOnlyList<double> NumberColumn(PackValue owner, string key)
+        {
+            IReadOnlyList<PackValue> values = ValueColumn(owner, key);
+            double[] output = new double[values.Count];
+            for (int i = 0; i < values.Count; i++) output[i] = Number(values[i]);
+            return output;
+        }
+
+        private static IReadOnlyList<bool> BoolColumn(PackValue owner, string key)
+        {
+            IReadOnlyList<PackValue> values = ValueColumn(owner, key);
+            bool[] output = new bool[values.Count];
+            for (int i = 0; i < values.Count; i++) output[i] = values[i].AsBool();
+            return output;
+        }
+
+        private static IReadOnlyList<string> StringColumn(PackValue owner, string key)
+        {
+            IReadOnlyList<PackValue> values = ValueColumn(owner, key);
+            string[] output = new string[values.Count];
+            for (int i = 0; i < values.Count; i++) output[i] = values[i].AsString();
+            return output;
+        }
+
+        private static double Number(PackValue value)
+        {
+            if (value.Kind == PackValueKind.Integer) return value.AsInt();
+            if (value.Kind == PackValueKind.Double) return value.AsDouble();
+            throw new PackFormatException("expected numeric value");
+        }
+
+        private static PackValue ColumnAt(PackValue table, string name, int row)
+        {
+            IReadOnlyList<PackValue> column = ValueColumn(table, name);
+            if (row < 0 || row >= column.Count) throw new PackFormatException("row out of range in column " + name);
+            return column[row];
+        }
+
+        private static double NumAt(PackValue table, string name, int row) { return Number(ColumnAt(table, name, row)); }
+        private static bool BoolAt(PackValue table, string name, int row) { return ColumnAt(table, name, row).AsBool(); }
+        private static string StringAt(PackValue table, string name, int row) { return ColumnAt(table, name, row).AsString(); }
+    }
+}
