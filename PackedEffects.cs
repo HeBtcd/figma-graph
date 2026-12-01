@@ -304,7 +304,6 @@ namespace LiveGraph
     public struct UnknownEffectData
     {
         public bool Enabled;
-        // Raw effect type. Only exactly "CUSTOM" is visible; other unknown names are inert.
         public string TypeName;
 
         public bool IsEnabled
@@ -346,10 +345,6 @@ namespace LiveGraph
         }
     }
 
-    /// <summary>
-    /// Flat effect storage. Node values are caller-assigned integer node keys; an external
-    /// node table owns any string-id interning. Ref rows must be sorted by node then order.
-    /// </summary>
     [Serializable]
     public sealed class PackedEffectSet
     {
@@ -360,7 +355,6 @@ namespace LiveGraph
 
         public InnerShadowData[] InnerShadows = new InnerShadowData[0];
         public DropShadowData[] DropShadows = new DropShadowData[0];
-        // Background and layer blurs share one table; the ref kind carries the semantic type.
         public BlurData[] Blurs = new BlurData[0];
         public TextureData[] Textures = new TextureData[0];
         public NoiseData[] Noises = new NoiseData[0];
@@ -437,8 +431,6 @@ namespace LiveGraph
             return count;
         }
 
-        // Returns the total number of matching effects. If destination is smaller than that
-        // total, only the first destination.Length entries are copied.
         public int CopyStageEffects(int node, int stage, PackedEffectRef[] destination)
         {
             if (destination == null) throw new ArgumentNullException("destination");
@@ -452,8 +444,6 @@ namespace LiveGraph
             return total;
         }
 
-        // Concatenates visible effects in fixed stage order and writes per-stage totals.
-        // Both buffers are caller-owned, so repeated calls do not allocate.
         public int CopyDrawOrder(int node, PackedEffectRef[] destination, int[] stageCounts)
         {
             if (destination == null) throw new ArgumentNullException("destination");
@@ -571,7 +561,6 @@ namespace LiveGraph
             return seen > 0 ? seen - 1 : 0;
         }
 
-        // Returns the total ignored count, copying at most destination.Length refs.
         public int CopyIgnoredBackdropEffects(int node, PackedEffectRef[] destination)
         {
             if (destination == null) throw new ArgumentNullException("destination");
@@ -619,7 +608,6 @@ namespace LiveGraph
             return total;
         }
 
-        // These two drop-shadow copies inspect only the ref columns and DropShadows.
         public int CopyDropShadows(int node, DropShadowData[] destination)
         {
             if (destination == null) throw new ArgumentNullException("destination");
@@ -834,8 +822,6 @@ namespace LiveGraph
             return EffectIdentity(RefAt(refIndex));
         }
 
-        // Validates serialized shape and ordering. Lookup and enumeration assume this shape
-        // and intentionally do not pay validation cost on every call.
         public bool Validate(out string error)
         {
             if (Nodes == null || Kinds == null || DataIndices == null || Orders == null)

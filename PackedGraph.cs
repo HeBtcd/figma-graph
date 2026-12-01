@@ -3,10 +3,6 @@ using System.Collections.Generic;
 
 namespace LiveGraph
 {
-    /// <summary>
-    /// Typed reader for the live-graph-hot/1 columnar payload stored in an LGPK container.
-    /// This type is engine-independent and does not construct Unity objects.
-    /// </summary>
     public sealed class PackedGraph
     {
         public const string HotFormat = "live-graph-hot/1";
@@ -74,10 +70,6 @@ namespace LiveGraph
             }
         }
 
-        /// <summary>
-        /// Sorted compiler diagnostics naming inputs missing from this local artifact.
-        /// An empty list means the compiler found no missing input for the isolated artifact.
-        /// </summary>
         public IReadOnlyList<string> Requires
         {
             get

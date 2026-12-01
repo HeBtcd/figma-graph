@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 namespace LiveGraph
 {
-    /// <summary>Thrown when an LGPK container is malformed or cannot be written canonically.</summary>
     public sealed class PackContainerException : Exception
     {
         public int Position { get; private set; }
@@ -19,9 +18,6 @@ namespace LiveGraph
         }
     }
 
-    /// <summary>
-    /// One LGPK section. The payload array is retained rather than copied; callers should treat it as immutable.
-    /// </summary>
     public sealed class PackContainerSection
     {
         public string Id { get; private set; }
@@ -33,16 +29,10 @@ namespace LiveGraph
             if (payload == null)
                 throw new ArgumentNullException("payload");
             Id = id;
-            Payload = payload;
+            Payload = (byte[])payload.Clone();
         }
     }
 
-    /// <summary>
-    /// Structured representation of an LGPK version-1 container.
-    ///
-    /// Sections are canonicalized in ordinal ID order. The container is a generic transport;
-    /// section meaning and artifact policy belong to the producer, not this type.
-    /// </summary>
     public sealed class PackContainer
     {
         public const int Version = 1;
@@ -100,7 +90,6 @@ namespace LiveGraph
             return false;
         }
 
-        /// <summary>Returns the payload for a section, or null when the section is absent.</summary>
         public byte[] GetSection(string id)
         {
             byte[] payload;

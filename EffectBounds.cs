@@ -38,20 +38,7 @@ namespace LiveGraph
         }
         public static Vec2 ExpansionFactors(double radius, double m00, double m01, double m10, double m11)
         {
-            Vec2 bx = new Vec2(m00, m10);
-            Vec2 by = new Vec2(m01, m11);
-            ClampAnisotropy(ref bx, ref by);
-            double lx = Len(bx), ly = Len(by);
-            if (lx > DegenerateLength && ly > DegenerateLength)
-            {
-                double max = Math.Max(lx, ly);
-                bool scalesMatch = Math.Abs(lx - ly) <= IsotropyTolerance * max;
-                bool perpendicular = Math.Abs(Dot(bx, by)) <= lx * ly * IsotropyTolerance;
-                if (scalesMatch && perpendicular) return new Vec2(max * radius, max * radius);
-            }
-            return new Vec2(
-                (Math.Abs(bx.X) + Math.Abs(by.X)) * radius,
-                (Math.Abs(bx.Y) + Math.Abs(by.Y)) * radius);
+            return ReachThroughBasis(radius, new Vec2(m00, m10), new Vec2(m01, m11));
         }
         public static Box EffectBoundsFor(Box b, double radius, double m00, double m01, double m10, double m11)
         {

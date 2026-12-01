@@ -41,6 +41,11 @@ namespace LiveGraph
         }
         public static double[] ComposePaintTransform(double[] transform, Vec2 paintSize)
         {
+            if (transform == null || transform.Length < 9)
+                throw new ArgumentException("transform must contain at least 9 elements", "transform");
+            if (double.IsNaN(paintSize.X) || double.IsInfinity(paintSize.X) || paintSize.X == 0.0 ||
+                double.IsNaN(paintSize.Y) || double.IsInfinity(paintSize.Y) || paintSize.Y == 0.0)
+                throw new ArgumentException("paintSize components must be finite and non-zero", "paintSize");
             double sx = 1 / paintSize.X;
             double sy = 1 / paintSize.Y;
             double[] m = new double[9];
