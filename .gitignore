@@ -1,0 +1,7 @@
+node_modules/
+bin/
+obj/
+Library/
+*.tmp
+.DS_Store
+Thumbs.db

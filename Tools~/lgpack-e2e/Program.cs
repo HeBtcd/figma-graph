@@ -1,0 +1,123 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using LiveGraph;
+
+namespace LiveGraphLgpackE2E
+{
+    internal static class Program
+    {
+        private static int Main(string[] args)
+        {
+            if (args.Length < 1)
+            {
+                Console.Error.WriteLine("usage: lgpack-e2e <file.lgpk> [<file.lgpk> ...]");
+                return 2;
+            }
+
+            try
+            {
+                foreach (string path in args)
+                {
+                    VerifyContainer(path);
+                }
+                VerifyGeometryPipeline();
+                Console.WriteLine("lgpack-e2e: PASS (" + args.Length + " containers + geometry pipeline)");
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine("lgpack-e2e FAIL: " + ex.Message);
+                return 1;
+            }
+        }
+
+        private static void VerifyContainer(string path)
+        {
+            byte[] raw = File.ReadAllBytes(path);
+            PackContainer container = PackContainer.Read(raw);
+            byte[] hotBytes;
+            if (!container.TryGetSection("HOTB", out hotBytes))
+                throw new InvalidDataException("Missing HOTB section in " + path);
+
+            PackValue decodedHot = PackCodec.Decode(hotBytes);
+            byte[] reencodedHot = PackCodec.Encode(decodedHot);
+            if (!BytesEqual(hotBytes, reencodedHot))
+                throw new InvalidDataException("LGV1 roundtrip mismatch in " + path);
+
+            byte[] reencodedContainer = new PackContainer(new[] { new PackContainerSection("HOTB", reencodedHot) }).Encode();
+            if (!BytesEqual(raw, reencodedContainer))
+                throw new InvalidDataException("LGPK roundtrip mismatch in " + path);
+
+            PackedGraph graph = PackedGraph.FromContainer(raw);
+            string err;
+            if (!graph.Effects.Validate(out err))
+                throw new InvalidDataException("PackedEffectSet invalid in " + path + ": " + err);
+
+            int target = graph.Target;
+            if (target < 0 || target >= graph.NodeCount)
+                throw new InvalidDataException("Invalid target index in " + path);
+
+            int total = 0;
+            for (int n = 0; n < graph.NodeCount; n++)
+            {
+                int count = graph.Profile == "effect-values"
+                    ? graph.Effects.EffectsForNode(n).Count
+                    : graph.EffectCount(n);
+                PackedEffectRef[] dest = new PackedEffectRef[count];
+                int[] stageCounts = new int[PackedEffects.StageCount];
+                int drawn = graph.Effects.CopyDrawOrder(n, dest, stageCounts);
+                total += drawn;
+
+                for (int i = 0; i < drawn; i++)
+                {
+                    SortedDictionary<string, object> id = PackedEffects.EffectIdentity(graph.Effects, dest[i]);
+                    if (id == null)
+                        throw new InvalidDataException("Null EffectIdentity");
+                }
+            }
+
+            DropShadowData[] drops = new DropShadowData[graph.Effects.DropShadows.Length];
+            int dropCount = graph.CopyVisibleDropShadows(target, drops);
+            if (dropCount < 0)
+                throw new InvalidDataException("Negative drop shadow count");
+
+            if (graph.Requires == null)
+                throw new InvalidDataException("Null Requires list");
+
+            Console.WriteLine("OK " + System.IO.Path.GetFileName(path) + " profile=" + graph.Profile + " nodes=" + graph.NodeCount + " drawnEffects=" + total + " requires=" + graph.Requires.Count);
+        }
+
+        private static void VerifyGeometryPipeline()
+        {
+            double[] bounds;
+            List<LiveGraph.Path.Subpath> subpaths = LiveGraph.Path.Flatten("M 0 0 L 20 0 L 20 20 L 0 20 Z", 0.25, out bounds);
+            var meshInputs = new List<VectorMesh.Subpath>(subpaths.Count);
+            for (int i = 0; i < subpaths.Count; i++)
+                meshInputs.Add(new VectorMesh.Subpath { Points = subpaths[i].Points, Closed = subpaths[i].Closed });
+            VectorMesh.Mesh mesh = VectorMesh.FillMesh(meshInputs, "nonzero");
+            if (mesh.Indices.Length != 6)
+                throw new InvalidDataException("Expected 2 triangles for unit square");
+
+            double[] xf = Paint.ComposePaintTransform(new double[] { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, new Paint.Vec2(20, 20));
+            if (Math.Abs(xf[0] - 0.05) > 1e-9)
+                throw new InvalidDataException("Unexpected ComposePaintTransform");
+
+            EffectBounds.Vec2 reach = EffectBounds.ExpansionFactors(4.0, 1, 0, 0, 1);
+            if (Math.Abs(reach.X - 4.0) > 1e-9 || Math.Abs(reach.Y - 4.0) > 1e-9)
+                throw new InvalidDataException("Unexpected EffectBounds.ExpansionFactors");
+
+            string clipId = EffectSemantics.ClipMechanismId(EffectSemantics.ClipDispatchKind.Scissor);
+            if (clipId != "scissor")
+                throw new InvalidDataException("Unexpected ClipMechanismId: " + clipId);
+        }
+
+        private static bool BytesEqual(byte[] a, byte[] b)
+        {
+            if (a.Length != b.Length) return false;
+            for (int i = 0; i < a.Length; i++)
+                if (a[i] != b[i]) return false;
+            return true;
+        }
+    }
+}
