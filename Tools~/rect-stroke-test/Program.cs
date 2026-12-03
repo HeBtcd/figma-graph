@@ -3,8 +3,6 @@ using LiveGraph;
 
 namespace LiveGraphRectStrokeTest
 {
-    // RectStroke against areas computed independently from its equations: a contour's area is its
-    // offset box minus, per corner, the square an arc or bevel cuts away plus what it puts back.
     internal static class Program
     {
         private static int _passed;
@@ -37,7 +35,6 @@ namespace LiveGraphRectStrokeTest
 
         private static double Quarter(double rho) => N * 0.5 * rho * rho * Math.Sin(Math.PI / (2 * N));
 
-        // Area enclosed by the outline offset by t: corners are 'arc', 'bevel' or 'point'.
         private static double Contour(double w, double h, double[] rho, string[] kind, double t)
         {
             double a = (w + 2 * t) * (h + 2 * t);
@@ -87,7 +84,6 @@ namespace LiveGraphRectStrokeTest
             Near(bevel, Area(RectStroke.Build(100, 50, R(0), 4, RectStroke.Align.Outside, RectStroke.Join.Bevel)), "bevel");
             var round = Contour(100, 50, R(4), A4, 4) - 100 * 50;
             Near(round, Area(RectStroke.Build(100, 50, R(0), 4, RectStroke.Align.Outside, RectStroke.Join.Round)), "round");
-            // inside and centre joins on a sharp rectangle do not depend on the join
             Near(100 * 50 - 92 * 42, Area(RectStroke.Build(100, 50, R(0), 4, RectStroke.Align.Inside, RectStroke.Join.Round)), "inside round");
         }
 

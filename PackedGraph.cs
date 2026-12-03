@@ -26,11 +26,9 @@ namespace LiveGraph
             _profile = profile != null && profile.Kind == PackValueKind.String ? profile.AsString() : "";
             ValidateNodeColumns();
             _nodeById = new Dictionary<string, int>(StringComparer.Ordinal);
-            for (int i = 0; i < NodeCount; i++)
-            {
-                string id = StringColumn(_nodes, "id")[i];
-                if (!_nodeById.ContainsKey(id)) _nodeById.Add(id, i);
-            }
+            IReadOnlyList<string> ids = Strings(_nodes, "id");
+            for (int i = 0; i < ids.Count; i++)
+                if (!_nodeById.ContainsKey(ids[i])) _nodeById.Add(ids[i], i);
         }
 
         public static PackedGraph FromHotPayload(byte[] hotPayload)
@@ -47,7 +45,7 @@ namespace LiveGraph
             return FromHotPayload(hot);
         }
 
-        public int NodeCount { get { return IntColumn(_nodes, "parent").Count; } }
+        public int NodeCount { get { return Ints(_nodes, "parent").Count; } }
         public string Profile { get { return _profile; } }
         public int Target
         {
@@ -102,35 +100,56 @@ namespace LiveGraph
             return _nodeById.TryGetValue(id, out index);
         }
 
-        public string NodeId(int node) { return StringColumn(_nodes, "id")[node]; }
-        public string NodeType(int node) { return StringColumn(_nodes, "type")[node]; }
-        public int Parent(int node) { return IntColumn(_nodes, "parent")[node]; }
-        public int ChildOffset(int node) { return IntColumn(_nodes, "childOffset")[node]; }
-        public int ChildCount(int node) { return IntColumn(_nodes, "childCount")[node]; }
+        public string NodeId(int node) { return Strings(_nodes, "id")[node]; }
+        public string NodeType(int node) { return Strings(_nodes, "type")[node]; }
+        public int Parent(int node) { return Ints(_nodes, "parent")[node]; }
+        public int ChildOffset(int node) { return Ints(_nodes, "childOffset")[node]; }
+        public int ChildCount(int node) { return Ints(_nodes, "childCount")[node]; }
         public int ChildAt(int node, int childOrder)
         {
             if (childOrder < 0 || childOrder >= ChildCount(node)) throw new ArgumentOutOfRangeException("childOrder");
-            return IntColumn(_nodes, "childIndices")[ChildOffset(node) + childOrder];
+            return Ints(_nodes, "childIndices")[ChildOffset(node) + childOrder];
         }
-        public bool Visible(int node) { return BoolColumn(_nodes, "visible")[node]; }
-        public bool ClipsContent(int node) { return BoolColumn(_nodes, "clipsContent")[node]; }
-        public string MaskType(int node) { return StringColumn(_nodes, "maskType")[node]; }
-        public string BlendMode(int node) { return StringColumn(_nodes, "blendMode")[node]; }
-        public double Opacity(int node) { return NumberColumn(_nodes, "opacity")[node]; }
-        public double SizeX(int node) { return NumberColumn(RequireObject(_nodes, "size"), "x")[node]; }
-        public double SizeY(int node) { return NumberColumn(RequireObject(_nodes, "size"), "y")[node]; }
+        public bool Visible(int node) { return Bools(_nodes, "visible")[node]; }
+        public bool ClipsContent(int node) { return Bools(_nodes, "clipsContent")[node]; }
+        public string MaskType(int node) { return Strings(_nodes, "maskType")[node]; }
+        public string BlendMode(int node) { return Strings(_nodes, "blendMode")[node]; }
+        public double Opacity(int node) { return Numbers(_nodes, "opacity")[node]; }
+        public double SizeX(int node) { return Numbers(RequireObject(_nodes, "size"), "x")[node]; }
+        public double SizeY(int node) { return Numbers(RequireObject(_nodes, "size"), "y")[node]; }
 
         public double[] Transform(int node)
         {
             PackValue t = RequireObject(_nodes, "transform");
             return new[]
             {
-                NumberColumn(t, "m00")[node], NumberColumn(t, "m01")[node], NumberColumn(t, "m02")[node],
-                NumberColumn(t, "m10")[node], NumberColumn(t, "m11")[node], NumberColumn(t, "m12")[node],
+                Numbers(t, "m00")[node], Numbers(t, "m01")[node], Numbers(t, "m02")[node],
+                Numbers(t, "m10")[node], Numbers(t, "m11")[node], Numbers(t, "m12")[node],
             };
         }
 
-        public int EffectCount(int node) { return IntColumn(_nodes, "effectCount")[node]; }
+        public int EffectCount(int node) { return Ints(_nodes, "effectCount")[node]; }
+
+        private readonly Dictionary<PackValue, Dictionary<string, Array>> _columns = new Dictionary<PackValue, Dictionary<string, Array>>();
+
+        private T[] Column<T>(PackValue owner, string key, Func<PackValue, string, IReadOnlyList<T>> decode)
+        {
+            lock (_columns)
+            {
+                Dictionary<string, Array> byKey;
+                if (!_columns.TryGetValue(owner, out byKey)) _columns.Add(owner, byKey = new Dictionary<string, Array>(StringComparer.Ordinal));
+                Array cached;
+                if (byKey.TryGetValue(key, out cached)) return (T[])cached;
+                T[] column = (T[])decode(owner, key);
+                byKey.Add(key, column);
+                return column;
+            }
+        }
+
+        private IReadOnlyList<int> Ints(PackValue owner, string key) { return Column<int>(owner, key, IntColumn); }
+        private IReadOnlyList<double> Numbers(PackValue owner, string key) { return Column<double>(owner, key, NumberColumn); }
+        private IReadOnlyList<bool> Bools(PackValue owner, string key) { return Column<bool>(owner, key, BoolColumn); }
+        private IReadOnlyList<string> Strings(PackValue owner, string key) { return Column<string>(owner, key, StringColumn); }
 
         public int CopyDropShadows(int node, DropShadowData[] destination)
         {
@@ -299,7 +318,7 @@ namespace LiveGraph
 
         private void ValidateNodeColumns()
         {
-            int count = IntColumn(_nodes, "parent").Count;
+            int count = Ints(_nodes, "parent").Count;
             string[] names = _profile == "effect-values"
                 ? new[] { "id", "type", "parent" }
                 : new[] { "id", "type", "childOffset", "childCount", "visible", "opacity", "effectOffset", "effectCount" };

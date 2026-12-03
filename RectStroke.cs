@@ -2,22 +2,6 @@ using System;
 
 namespace LiveGraph
 {
-    // The stroke of a rectangle with per-corner radii, as the region between two offset contours of
-    // its outline. Coordinates are the node's own: origin at the top-left corner, y down.
-    //
-    // Equations (all exact except arc tessellation, which is fixed at ArcSegments per corner):
-    //   radius      r_i = clamp(r_i, 0, min(w, h) / 2)
-    //   offsets     CENTER: (-W/2, +W/2)   INSIDE: (-W, 0)   OUTSIDE: (0, +W)     (inner, outer)
-    //               the inner offset is clamped to -min(w, h) / 2, where the shape is filled
-    //   contour(t)  per corner, with arc centre C, outward edge normals n0 (incoming) and n1
-    //               (outgoing), and rho = r + t:
-    //                 rho > 0 and r > 0           arc of radius rho around C
-    //                 rho > 0, r = 0, ROUND       arc of radius rho around C
-    //                 rho > 0, r = 0, BEVEL       the chord between C + rho n0 and C + rho n1
-    //                 otherwise (MITER, rho <= 0) the point C + rho (n0 + n1)
-    //   region      quads between corresponding points of contour(inner) and contour(outer)
-    // A 90-degree miter is 1.414 weights long, under every miter limit Figma allows, so a
-    // rectangle's miter never falls back to a bevel.
     public static class RectStroke
     {
         public const int ArcSegments = 8;
@@ -31,7 +15,6 @@ namespace LiveGraph
             public StrokeError(string reason, string detail) : base(reason + ": " + detail) { Reason = reason; }
         }
 
-        // radii: top-left, top-right, bottom-right, bottom-left.
         public static VectorMesh.Mesh Build(double width, double height, double[] radii, double weight, Align align, Join join)
         {
             if (!Finite(width) || !Finite(height) || width < 0 || height < 0)
@@ -75,8 +58,6 @@ namespace LiveGraph
             return new VectorMesh.Mesh { Vertices = verts, Indices = tris };
         }
 
-        // Clockwise on screen (y down): top-left, top-right, bottom-right, bottom-left, each corner
-        // contributing ArcSegments + 1 points from its incoming edge to its outgoing edge.
         static double[] Contour(double w, double h, double[] r, double t, Join join)
         {
             const int k = ArcSegments + 1;
@@ -85,7 +66,6 @@ namespace LiveGraph
             {
                 double cx = c == 0 || c == 3 ? r[c] : w - r[c];
                 double cy = c == 0 || c == 1 ? r[c] : h - r[c];
-                // incoming edge normal angle; the corner turns +90 degrees (y down) to the outgoing one
                 double a0 = c == 0 ? Math.PI : c == 1 ? 1.5 * Math.PI : c == 2 ? 0 : 0.5 * Math.PI;
                 double n0x = Math.Cos(a0), n0y = Math.Sin(a0);
                 double n1x = Math.Cos(a0 + 0.5 * Math.PI), n1y = Math.Sin(a0 + 0.5 * Math.PI);
@@ -114,7 +94,6 @@ namespace LiveGraph
             return pts;
         }
 
-        // cos/sin of multiples of 90 degrees, exactly.
         static double Snap(double v) => Math.Abs(v) < 1e-12 ? 0 : Math.Abs(v - 1) < 1e-12 ? 1 : Math.Abs(v + 1) < 1e-12 ? -1 : v;
 
         static bool Finite(double v) => !double.IsNaN(v) && !double.IsInfinity(v);
