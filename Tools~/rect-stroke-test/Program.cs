@@ -1,7 +1,7 @@
 using System;
-using LiveGraph;
+using FigmaGraph;
 
-namespace LiveGraphRectStrokeTest
+namespace FigmaGraphRectStrokeTest
 {
     internal static class Program
     {

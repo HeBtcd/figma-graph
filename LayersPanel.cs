@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-namespace LiveGraph
+namespace FigmaGraph
 {
     public static class LayersPanel
     {

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace LiveGraph
+namespace FigmaGraph
 {
 
     public static class Path

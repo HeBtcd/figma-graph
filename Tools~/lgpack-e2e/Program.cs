@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using LiveGraph;
+using FigmaGraph;
 
-namespace LiveGraphLgpackE2E
+namespace FigmaGraphLgpackE2E
 {
     internal static class Program
     {
@@ -91,7 +91,7 @@ namespace LiveGraphLgpackE2E
         private static void VerifyGeometryPipeline()
         {
             double[] bounds;
-            List<LiveGraph.Path.Subpath> subpaths = LiveGraph.Path.Flatten("M 0 0 L 20 0 L 20 20 L 0 20 Z", 0.25, out bounds);
+            List<FigmaGraph.Path.Subpath> subpaths = FigmaGraph.Path.Flatten("M 0 0 L 20 0 L 20 20 L 0 20 Z", 0.25, out bounds);
             var meshInputs = new List<VectorMesh.Subpath>(subpaths.Count);
             for (int i = 0; i < subpaths.Count; i++)
                 meshInputs.Add(new VectorMesh.Subpath { Points = subpaths[i].Points, Closed = subpaths[i].Closed });

@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 
-namespace LiveGraph
+namespace FigmaGraph
 {
     public sealed class PackedGraph
     {
-        public const string HotFormat = "live-graph-hot/1";
+        public const string HotFormat = "figma-graph-hot/1";
 
         private readonly PackValue _hot;
         private readonly PackValue _nodes;

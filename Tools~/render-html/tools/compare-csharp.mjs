@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+﻿import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -12,18 +12,18 @@ const flag = (name, fallback) => {
 };
 const input = argv[0] && !argv[0].startsWith("--") ? argv[0] : null;
 if (!input) {
-  console.log("usage: node tools/compare-csharp.mjs <design.json> [--out dir] [--dll LiveGraphSvg.dll] [--panel 1200]");
-  console.log("  renders every page child with LiveGraph (C#) and with src/render.js, screenshots both, writes side-by-side diff sheets");
-  console.log("  --dll or LIVEGRAPH_SVG_DLL must point at an externally built LiveGraphSvg.dll");
+  console.log("usage: node tools/compare-csharp.mjs <design.json> [--out dir] [--dll FigmaGraphSvg.dll] [--panel 1200]");
+  console.log("  renders every page child with FigmaGraph (C#) and with src/render.js, screenshots both, writes side-by-side diff sheets");
+  console.log("  --dll or FIGMAGRAPH_SVG_DLL must point at an externally built FigmaGraphSvg.dll");
   process.exit(2);
 }
 
 const source = resolve(input);
 const outDir = resolve(flag("--out", join(dirname(source), "cmp")));
 const work = join(outDir, "work");
-const dllArg = flag("--dll", process.env.LIVEGRAPH_SVG_DLL);
+const dllArg = flag("--dll", process.env.FIGMAGRAPH_SVG_DLL);
 if (!dllArg) {
-  console.error("pass --dll or set LIVEGRAPH_SVG_DLL to an externally built LiveGraphSvg.dll");
+  console.error("pass --dll or set FIGMAGRAPH_SVG_DLL to an externally built FigmaGraphSvg.dll");
   process.exit(2);
 }
 const dll = resolve(dllArg);
@@ -59,7 +59,7 @@ if (!browser) {
   process.exit(2);
 }
 if (!existsSync(dll)) {
-  console.error(`no LiveGraph SVG dumper at ${dll}; pass --dll or set LIVEGRAPH_SVG_DLL`);
+  console.error(`no FigmaGraph SVG dumper at ${dll}; pass --dll or set FIGMAGRAPH_SVG_DLL`);
   process.exit(2);
 }
 
@@ -272,7 +272,7 @@ for (let pi = 0; pi < pages.length; pi++) {
     if (!node || node.visible === false) continue;
     const jsNode = jsPage?.nodes.find((x) => x.id === node.id);
     if (!jsNode) {
-      console.log(`  skip ${node.type} ${node.name} · js render skipped`);
+      console.log(`  skip ${node.type} ${node.name} 路 js render skipped`);
       continue;
     }
     const w = Math.round(jsNode.w);
@@ -294,19 +294,19 @@ for (let pi = 0; pi < pages.length; pi++) {
     const k = Math.min(1, panel / Math.max(other.w, 1));
     rows.push({ panels: [other, mine, { w: other.w, h: other.h, rgba: s.diff }], pw: Math.max(1, Math.round(other.w * k)), ph: Math.max(1, Math.round(other.h * k)) });
     console.log(
-      `  ${String(ni).padStart(2)} ${String(node.type).padEnd(9)} ${JSON.stringify(node.name).padEnd(26)} ${w}x${h} · diff ${s.differing} px (${((s.differing / px) * 100).toFixed(2)}%) · >8 ${s.over8} · max ${s.maxD}`,
+      `  ${String(ni).padStart(2)} ${String(node.type).padEnd(9)} ${JSON.stringify(node.name).padEnd(26)} ${w}x${h} 路 diff ${s.differing} px (${((s.differing / px) * 100).toFixed(2)}%) 路 >8 ${s.over8} 路 max ${s.maxD}`,
     );
   }
   if (!rows.length) continue;
   const file = join(outDir, `p${pi}-${slug}.png`);
   sheet(rows, file);
   totals.push({ page: page.name, px: pagePx, diff: pageDiff, over8: pageOver8, file });
-  console.log(`  page total ${pageDiff}/${pagePx} px = ${((pageDiff / pagePx) * 100).toFixed(3)}% · >8 ${pageOver8} · sheet ${file}`);
+  console.log(`  page total ${pageDiff}/${pagePx} px = ${((pageDiff / pagePx) * 100).toFixed(3)}% 路 >8 ${pageOver8} 路 sheet ${file}`);
 }
 
 const px = totals.reduce((k, t) => k + t.px, 0);
 const diff = totals.reduce((k, t) => k + t.diff, 0);
 console.log(`\nTOTAL ${diff}/${px} px = ${((diff / px) * 100).toFixed(3)}%`);
-for (const row of js.report.approx) console.error(`  approx ${row.key} ×${row.count}  ${row.nodes.join(", ")}`);
-for (const row of js.report.gaps) console.error(`  gap    ${row.key} ×${row.count}  ${row.nodes.join(", ")}`);
+for (const row of js.report.approx) console.error(`  approx ${row.key} 脳${row.count}  ${row.nodes.join(", ")}`);
+for (const row of js.report.gaps) console.error(`  gap    ${row.key} 脳${row.count}  ${row.nodes.join(", ")}`);
 console.log(`sheets + per-node shots: ${outDir}`);

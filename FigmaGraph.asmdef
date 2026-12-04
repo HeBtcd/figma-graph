@@ -1,6 +1,6 @@
 {
-  "name": "LiveGraph",
-  "rootNamespace": "LiveGraph",
+  "name": "FigmaGraph",
+  "rootNamespace": "FigmaGraph",
   "references": [],
   "includePlatforms": [],
   "excludePlatforms": [],

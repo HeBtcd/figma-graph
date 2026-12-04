@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "provenance ledger — every ported semantic is a row: live-graph member → input field → implementing function → fixture → status. ported only when the pixel-diff fixture passes; approx/gap must be named. mirrors figma-derive's provenance discipline.",
+  "note": "provenance ledger — every ported semantic is a row: figma-graph member → input field → implementing function → fixture → status. ported only when the pixel-diff fixture passes; approx/gap must be named. mirrors figma-derive's provenance discipline.",
   "fixtures": {
     "example": {
       "canon": "fixtures/example.design.json",
@@ -150,7 +150,7 @@
       "fn": null,
       "fixture": "example",
       "status": "native",
-      "note": "not needed for SVG output — path data is emitted verbatim with its declared fill-rule. LiveGraph parses because it tessellates; identical coverage is obtained by the native fill rule"
+      "note": "not needed for SVG output — path data is emitted verbatim with its declared fill-rule. FigmaGraph parses because it tessellates; identical coverage is obtained by the native fill rule"
     },
     {
       "member": "VectorMesh.FillMesh / StrokeMesh",

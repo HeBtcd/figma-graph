@@ -6,7 +6,7 @@
     <Nullable>disable</Nullable>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AssemblyName>lgpack-e2e</AssemblyName>
-    <RootNamespace>LiveGraphLgpackE2E</RootNamespace>
+    <RootNamespace>FigmaGraphLgpackE2E</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />

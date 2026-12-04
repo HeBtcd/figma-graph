@@ -6,7 +6,7 @@
     <Nullable>disable</Nullable>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AssemblyName>rect-stroke-test</AssemblyName>
-    <RootNamespace>LiveGraphRectStrokeTest</RootNamespace>
+    <RootNamespace>FigmaGraphRectStrokeTest</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />

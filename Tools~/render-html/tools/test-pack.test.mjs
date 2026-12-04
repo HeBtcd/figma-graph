@@ -13,7 +13,7 @@ const examplePath = join(here, "../fixtures/example.design.json");
 const richPath = join(here, "../fixtures/rich.design.json");
 const csproj = join(repoRoot, "Tools~/lgpack-e2e/lgpack-e2e.csproj");
 
-test("CLI canon-to-lgpack emits deterministic LGPK across profiles and passes C# LiveGraph E2E", () => {
+test("CLI canon-to-lgpack emits deterministic LGPK across profiles and passes C# FigmaGraph E2E", () => {
   const dir = mkdtempSync(join(tmpdir(), "lgpack-e2e-"));
   try {
     const outEx = join(dir, "example.lgpk");
@@ -31,7 +31,7 @@ test("CLI canon-to-lgpack emits deterministic LGPK across profiles and passes C#
 
     const report = JSON.parse(readFileSync(outReport, "utf8"));
     assert.equal(report.format, "LGPK");
-    assert.equal(report.hotFormat, "live-graph-hot/1");
+    assert.equal(report.hotFormat, "figma-graph-hot/1");
     assert.equal(report.profile, "effect-local");
     assert.equal(report.outputBytes, readFileSync(outRich1).byteLength);
 

@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { encode as encodeValue, decode as decodeValue, encodeContainer, decodeContainer } from "./pack-value.mjs";
 
-export const HOT_FORMAT = "live-graph-hot/1";
+export const HOT_FORMAT = "figma-graph-hot/1";
 export const HOT_VERSION = 1;
 export const EFFECT_KINDS = Object.freeze({
   INNER_SHADOW: 0,

@@ -1,5 +1,5 @@
 using System;
-namespace LiveGraph
+namespace FigmaGraph
 {
     public static class Paint
     {

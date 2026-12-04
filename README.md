@@ -1,8 +1,8 @@
-# live-graph
+# figma-graph
 
-`com.roundtrip.live-graph` is a pure C# semantic kernel for Unity and headless .NET that evaluates deterministic Figma geometry, paints, masks, effects, layer rows, and the `LGPK`/`HOTB` binary effect graph without Unity engine references or hidden I/O.
+`com.roundtrip.figma-graph` is a pure C# semantic kernel for Unity and headless .NET that evaluates deterministic Figma geometry, paints, masks, effects, layer rows, and the `LGPK`/`HOTB` binary effect graph without Unity engine references or hidden I/O.
 
-## C# Modules (`LiveGraph`)
+## C# Modules (`FigmaGraph`)
 
 - `LayersPanel.cs`: reverse-z `Rows(page, collapsed)` view-model reducer and chrome-suffix formatter.
 - `Path.cs`: bounded SVG path parser (`M/L/H/V/C/S/Q/T/Z`, explicit `PathError` on `A` or malformed data) and adaptive cubic flattener.
@@ -12,7 +12,7 @@
 - `EffectBounds.cs`: 4:1 anisotropy-clamped blur reach (`ReachThroughBasis`, `ExpansionFactors`, `ProgressiveReach`) and 2×2 matrix inverse.
 - `EffectSemantics.cs`: stencil/knockout/repaint-chain predicates, raster scale, blur/noise tap counts, and clip dispatch (`ClipMechanismId`).
 - `PackValue.cs` / `PackContainer.cs`: strict `LGV1` binary DOM and canonical `LGPK` section container codecs.
-- `PackedEffects.cs` / `PackedGraph.cs`: canonical effect normalization, visibility, draw-order stages, `EffectIdentity`, and typed `live-graph-hot/1` (`HOTB`) reader with `Requires` diagnostics.
+- `PackedEffects.cs` / `PackedGraph.cs`: canonical effect normalization, visibility, draw-order stages, `EffectIdentity`, and typed `figma-graph-hot/1` (`HOTB`) reader with `Requires` diagnostics.
 
 ## Requirements
 
@@ -23,7 +23,7 @@
 
 - `Tools~/render-html/tools/canon-to-lgpack.mjs`: deterministic compiler lowering canonical `design.json` into `LGPK` (`HOTB` section) under `effect-values` or `effect-local` profiles.
 - `Tools~/render-html/src/render.js` and `tools/render.mjs`: dependency-free SVG/PNG reference renderer.
-- `Tools~/render-html/tools/compare-csharp.mjs`: host-gated Chromium visual diff harness against an explicit external `LiveGraphSvg.dll`.
+- `Tools~/render-html/tools/compare-csharp.mjs`: host-gated Chromium visual diff harness against an explicit external `FigmaGraphSvg.dll`.
 
 ## Verification
 
