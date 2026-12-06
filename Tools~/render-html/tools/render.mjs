@@ -3,7 +3,6 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderCanon } from "../src/render.js";
-import { figToCanon } from "./fig-to-canon.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -31,10 +30,10 @@ const scale = Number(flag("--scale", "1")) || 1;
 const toStdout = argv.includes("--stdout");
 const want = (f) => format === "all" || format === f;
 
-const figNotes = [];
-const doc = src.toLowerCase().endsWith(".fig")
-  ? figToCanon(new Uint8Array(readFileSync(src)), { report: (k, n) => figNotes.push(`${k} — ${n}`) })
-  : JSON.parse(readFileSync(src, "utf8"));
+if (src.toLowerCase().endsWith(".fig")) {
+  throw new Error(`${src}: bare .fig input is not supported; convert to canonical design.json with figma-adapter first`);
+}
+const doc = JSON.parse(readFileSync(src, "utf8"));
 const result = renderCanon(doc);
 const safe = (name) => name.replace(/[^\w.-]+/g, "_");
 const img = (node) => `<img src="data:image/svg+xml;base64,${Buffer.from(node.svg, "utf8").toString("base64")}" width="${node.w}" height="${node.h}" alt="${node.name}">`;

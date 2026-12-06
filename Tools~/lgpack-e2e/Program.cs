@@ -74,7 +74,26 @@ namespace FigmaGraphLgpackE2E
                     SortedDictionary<string, object> id = PackedEffects.EffectIdentity(graph.Effects, dest[i]);
                     if (id == null)
                         throw new InvalidDataException("Null EffectIdentity");
+                    if (dest[i].Kind == PackedEffects.Discriminant.DropShadow || dest[i].Kind == PackedEffects.Discriminant.InnerShadow)
+                    {
+                        if (!id.ContainsKey("colorR") || !id.ContainsKey("colorG") || !id.ContainsKey("colorB"))
+                            throw new InvalidDataException("Shadow EffectIdentity missing RGB channels");
+                    }
                 }
+            }
+
+            if (graph.Effects.DropShadows.Length > graph.Effects.Kinds.Length && graph.Effects.Kinds.Length > 0)
+                throw new InvalidDataException("DropShadows exceeded ref count");
+
+            int dropRefCount = 0;
+            for (int r = 0; r < graph.Effects.Kinds.Length; r++)
+                if (graph.Effects.Kinds[r] == PackedEffects.Discriminant.DropShadow) dropRefCount++;
+
+            string clips = "";
+            if (graph.Profile != "effect-values")
+            {
+                for (int n = 0; n < graph.NodeCount; n++)
+                    clips += (n > 0 ? "," : "") + graph.NodeId(n) + "=" + (graph.ClipsContent(n) ? "1" : "0");
             }
 
             DropShadowData[] drops = new DropShadowData[graph.Effects.DropShadows.Length];
@@ -85,7 +104,11 @@ namespace FigmaGraphLgpackE2E
             if (graph.Requires == null)
                 throw new InvalidDataException("Null Requires list");
 
-            Console.WriteLine("OK " + System.IO.Path.GetFileName(path) + " profile=" + graph.Profile + " nodes=" + graph.NodeCount + " drawnEffects=" + total + " requires=" + graph.Requires.Count);
+            string dropRgb = graph.Effects.DropShadows.Length > 0
+                ? string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:0.###},{1:0.###},{2:0.###}", graph.Effects.DropShadows[0].ColorR, graph.Effects.DropShadows[0].ColorG, graph.Effects.DropShadows[0].ColorB)
+                : "none";
+
+            Console.WriteLine("OK " + System.IO.Path.GetFileName(path) + " profile=" + graph.Profile + " nodes=" + graph.NodeCount + " drawnEffects=" + total + " dropTable=" + graph.Effects.DropShadows.Length + " dropRefs=" + dropRefCount + " dropRgb=" + dropRgb + " clips=[" + clips + "] requires=" + graph.Requires.Count);
         }
 
         private static void VerifyGeometryPipeline()

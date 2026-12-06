@@ -112,6 +112,9 @@ namespace FigmaGraph
     public struct DropShadowData
     {
         public bool Enabled;
+        public double ColorR;
+        public double ColorG;
+        public double ColorB;
         public double ColorAlpha;
         public double BlurRadius;
         public double BlurOffsetX;
@@ -145,6 +148,9 @@ namespace FigmaGraph
     public struct InnerShadowData
     {
         public bool Enabled;
+        public double ColorR;
+        public double ColorG;
+        public double ColorB;
         public double ColorAlpha;
         public double BlurRadius;
         public double BlurOffsetX;
@@ -749,6 +755,9 @@ namespace FigmaGraph
                     id["blurOffsetX"] = data.BlurOffsetX;
                     id["blurOffsetY"] = data.BlurOffsetY;
                     id["blurRadius"] = data.BlurRadius;
+                    id["colorR"] = data.ColorR;
+                    id["colorG"] = data.ColorG;
+                    id["colorB"] = data.ColorB;
                     id["colorAlpha"] = data.ColorAlpha;
                     id["spread"] = data.Spread;
                     break;
@@ -760,6 +769,9 @@ namespace FigmaGraph
                     id["blurOffsetX"] = data.BlurOffsetX;
                     id["blurOffsetY"] = data.BlurOffsetY;
                     id["blurRadius"] = data.BlurRadius;
+                    id["colorR"] = data.ColorR;
+                    id["colorG"] = data.ColorG;
+                    id["colorB"] = data.ColorB;
                     id["colorAlpha"] = data.ColorAlpha;
                     id["spread"] = data.Spread;
                     id["showShadowBehindNode"] = data.ShowShadowBehindNode;

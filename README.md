@@ -1,34 +1,31 @@
-# figma-graph
+# Figma Graph
 
-`com.roundtrip.figma-graph` is a pure C# semantic kernel for Unity and headless .NET that evaluates deterministic Figma geometry, paints, masks, effects, layer rows, and the `LGPK`/`HOTB` binary effect graph without Unity engine references or hidden I/O.
+`com.roundtrip.figma-graph` is a pure C# library (`FigmaGraph.asmdef`, `noEngineReferences: true`, Unity `2021.3+`, `MIT` license) and companion Node.js/.NET tooling for deterministic Figma document geometry, paints, masks, effects, and `LGPK` binary containers.
 
-## C# Modules (`FigmaGraph`)
+## C# Library (`FigmaGraph`)
 
-- `LayersPanel.cs`: reverse-z `Rows(page, collapsed)` view-model reducer and chrome-suffix formatter.
-- `Path.cs`: bounded SVG path parser (`M/L/H/V/C/S/Q/T/Z`, explicit `PathError` on `A` or malformed data) and adaptive cubic flattener.
-- `VectorMesh.cs`: closed fill ear-clipping (`evenodd` / `nonzero`, hole bridging) and `StrokeMesh` joins/caps.
-- `Paint.cs`: linear/radial/angular/diamond gradient UV parameterization and zero-guarded `ComposePaintTransform`.
-- `Mask.cs`: alpha, outline, and luminance mask coverage and compositing.
-- `EffectBounds.cs`: 4:1 anisotropy-clamped blur reach (`ReachThroughBasis`, `ExpansionFactors`, `ProgressiveReach`) and 2×2 matrix inverse.
-- `EffectSemantics.cs`: stencil/knockout/repaint-chain predicates, raster scale, blur/noise tap counts, and clip dispatch (`ClipMechanismId`).
-- `PackValue.cs` / `PackContainer.cs`: strict `LGV1` binary DOM and canonical `LGPK` section container codecs.
-- `PackedEffects.cs` / `PackedGraph.cs`: canonical effect normalization, visibility, draw-order stages, `EffectIdentity`, and typed `figma-graph-hot/1` (`HOTB`) reader with `Requires` diagnostics.
+| File | Public Types |
+| --- | --- |
+| `PackedGraph.cs` | `PackedGraph` (`HotFormat = "figma-graph-hot/1"`, `FromHotPayload`, `FromContainer`) |
+| `PackContainer.cs` | `PackContainer`, `PackContainerSection`, `PackContainerException` (`LGPK` container / `HOTB` section) |
+| `PackValue.cs` | `PackValue`, `PackValueKind`, `PackCodec`, `PackFormatException` (`LGV1` value codec) |
+| `PackedEffects.cs` | `PackedEffects`, `PackedEffectSet`, `PackedEffectSetBuilder`, effect data structs |
+| `EffectBounds.cs`, `EffectSemantics.cs` | `EffectBounds`, `EffectSemantics` (`ClipDispatchKind`) |
+| `Path.cs`, `VectorMesh.cs`, `RectStroke.cs` | `Path`, `VectorMesh`, `RectStroke` (`Align`, `Join`, `StrokeError`) |
+| `Paint.cs`, `Mask.cs` | `Paint`, `Mask` |
 
-## Requirements
+## Tooling (`Tools~/`)
 
-- Unity 2021.3 or newer when consumed as a Unity package; the core assembly itself remains engine-independent.
-- Node.js 18 or newer and the .NET 8 SDK for the headless verification path.
+- `Tools~/render-html/tools/canon-to-lgpack.mjs`: compiles canonical design JSON to deterministic `LGPK` containers (`--profile effect-local|effect-values`, `--root <id>`, `--report <path>`).
+- `Tools~/render-html/tools/render.mjs`: renders canonical `design.json` via `Tools~/render-html/src/render.js` to `.md`, `.svg`, and optional `.png` (set `CHROME_PATH` for Chromium-backed PNG output).
+- `Tools~/lgpack-e2e/lgpack-e2e.csproj` and `Tools~/rect-stroke-test/rect-stroke-test.csproj`: .NET verification harnesses for `LGPK`/`PackedGraph` and `RectStroke`.
 
-## Tools (`Tools~/`)
+## Test
 
-- `Tools~/render-html/tools/canon-to-lgpack.mjs`: deterministic compiler lowering canonical `design.json` into `LGPK` (`HOTB` section) under `effect-values` or `effect-local` profiles.
-- `Tools~/render-html/src/render.js` and `tools/render.mjs`: dependency-free SVG/PNG reference renderer.
-- `Tools~/render-html/tools/compare-csharp.mjs`: host-gated Chromium visual diff harness against an explicit external `FigmaGraphSvg.dll`.
+Requires Node.js 22+ and the .NET SDK.
 
-## Verification
+```sh
+npm test
+```
 
-`npm test` runs `canon-to-lgpack.mjs` on `fixtures/*.design.json`, verifies deterministic `LGPK` emission and invalid-input rejection, then executes `Tools~/lgpack-e2e` through `dotnet run` to verify JavaScript-to-C# container roundtrips and geometry pipeline invariants.
-
-## Rectangle strokes
-
-`RectStroke.Build(width, height, radii, weight, align, join)` meshes the stroke of a rectangle with per-corner radii (top-left, top-right, bottom-right, bottom-left) in node coordinates (origin top-left, y down). The stroke is the region between two offset contours of the outline: `CENTER` offsets by `(-W/2, +W/2)`, `INSIDE` by `(-W, 0)`, `OUTSIDE` by `(0, +W)`. Radii clamp to `[0, min(w, h)/2]`; the inner offset clamps to `-min(w, h)/2`, where the stroke fills the shape. Per corner, with `rho = r + t`: an arc of radius `rho` when `rho > 0` and the corner is rounded (or the join is `ROUND`), the chord between the two edge normals for `BEVEL`, and otherwise the single point `C + rho (n0 + n1)` (a miter, or a corner the inner offset has made sharp). A right-angle miter is √2 weights long, below every miter limit, so it never falls back to a bevel. Arcs use `ArcSegments` (8) per corner; everything else is exact. Unknown align or join values, non-finite or negative sizes and weights, and a radius array that is not four long are `StrokeError`s. `Tools~/rect-stroke-test` checks the mesh area against areas computed from these equations for every align and join.
+Runs `node --test Tools~/render-html/tools/test-pack.test.mjs` and `dotnet run -c Release --project Tools~/rect-stroke-test`.

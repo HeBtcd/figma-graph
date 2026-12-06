@@ -173,17 +173,10 @@ namespace FigmaGraph
                 throw new PackFormatException("effects.refs columns have different lengths");
 
             PackedEffectSet set = new PackedEffectSet();
-            List<int> outNodes = new List<int>(count);
-            List<int> outKinds = new List<int>(count);
-            List<int> outData = new List<int>(count);
-            List<int> outOrders = new List<int>(count);
-            List<InnerShadowData> inner = new List<InnerShadowData>();
-            List<DropShadowData> drop = new List<DropShadowData>();
-            List<BlurData> blurs = new List<BlurData>();
-            List<TextureData> textures = new List<TextureData>();
-            List<NoiseData> noises = new List<NoiseData>();
-            List<GlassData> glasses = new List<GlassData>();
-            List<UnknownEffectData> unknown = new List<UnknownEffectData>();
+            int[] outNodes = new int[count];
+            int[] outKinds = new int[count];
+            int[] outData = new int[count];
+            int[] outOrders = new int[count];
 
             PackValue dropTable = RequireObject(_effects, "dropShadows");
             PackValue innerTable = RequireObject(_effects, "innerShadows");
@@ -193,124 +186,156 @@ namespace FigmaGraph
             PackValue glassTable = RequireObject(_effects, "glasses");
             PackValue unknownTable = RequireObject(_effects, "unknownEffects");
 
+            int dropCount = ValueColumn(dropTable, "enabled").Count;
+            DropShadowData[] drop = new DropShadowData[dropCount];
+            for (int i = 0; i < dropCount; i++)
+            {
+                drop[i] = new DropShadowData
+                {
+                    Enabled = BoolAt(dropTable, "enabled", i),
+                    ColorR = NumAt(dropTable, "colorR", i),
+                    ColorG = NumAt(dropTable, "colorG", i),
+                    ColorB = NumAt(dropTable, "colorB", i),
+                    ColorAlpha = NumAt(dropTable, "colorA", i),
+                    BlurRadius = NumAt(dropTable, "radius", i),
+                    BlurOffsetX = NumAt(dropTable, "offsetX", i),
+                    BlurOffsetY = NumAt(dropTable, "offsetY", i),
+                    Spread = NumAt(dropTable, "spread", i),
+                    BlendMode = StringAt(dropTable, "blendMode", i),
+                    ShowShadowBehindNode = BoolAt(dropTable, "showShadowBehindNode", i),
+                };
+            }
+
+            int innerCount = ValueColumn(innerTable, "enabled").Count;
+            InnerShadowData[] inner = new InnerShadowData[innerCount];
+            for (int i = 0; i < innerCount; i++)
+            {
+                inner[i] = new InnerShadowData
+                {
+                    Enabled = BoolAt(innerTable, "enabled", i),
+                    ColorR = NumAt(innerTable, "colorR", i),
+                    ColorG = NumAt(innerTable, "colorG", i),
+                    ColorB = NumAt(innerTable, "colorB", i),
+                    ColorAlpha = NumAt(innerTable, "colorA", i),
+                    BlurRadius = NumAt(innerTable, "radius", i),
+                    BlurOffsetX = NumAt(innerTable, "offsetX", i),
+                    BlurOffsetY = NumAt(innerTable, "offsetY", i),
+                    Spread = NumAt(innerTable, "spread", i),
+                    BlendMode = StringAt(innerTable, "blendMode", i),
+                };
+            }
+
+            int blurCount = ValueColumn(blurTable, "enabled").Count;
+            BlurData[] blurs = new BlurData[blurCount];
+            for (int i = 0; i < blurCount; i++)
+            {
+                blurs[i] = new BlurData
+                {
+                    Enabled = BoolAt(blurTable, "enabled", i),
+                    BlurRadius = NumAt(blurTable, "radius", i),
+                    BlurStartRadius = NumAt(blurTable, "startRadius", i),
+                    BlurOffsetX = NumAt(blurTable, "offsetX", i),
+                    BlurOffsetY = NumAt(blurTable, "offsetY", i),
+                    BlurOpType = StringAt(blurTable, "blurType", i),
+                };
+            }
+
+            int textureCount = ValueColumn(textureTable, "enabled").Count;
+            TextureData[] textures = new TextureData[textureCount];
+            for (int i = 0; i < textureCount; i++)
+            {
+                textures[i] = new TextureData
+                {
+                    Enabled = BoolAt(textureTable, "enabled", i),
+                    BlurRadius = NumAt(textureTable, "radius", i),
+                    ClipToShape = BoolAt(textureTable, "clipToShape", i),
+                    Seed = NumberAsInt(ColumnAt(textureTable, "seed", i)),
+                    NoiseSizeX = NumAt(textureTable, "noiseSizeX", i),
+                };
+            }
+
+            int noiseCount = ValueColumn(noiseTable, "enabled").Count;
+            NoiseData[] noises = new NoiseData[noiseCount];
+            for (int i = 0; i < noiseCount; i++)
+            {
+                noises[i] = new NoiseData
+                {
+                    Enabled = BoolAt(noiseTable, "enabled", i),
+                    BlendMode = StringAt(noiseTable, "blendMode", i),
+                    Density = NumAt(noiseTable, "density", i),
+                    NoiseSizeX = NumAt(noiseTable, "noiseSizeX", i),
+                    NoiseType = StringAt(noiseTable, "noiseType", i),
+                    SecondaryColorAlpha = NumAt(noiseTable, "secondaryColorAlpha", i),
+                    Seed = NumberAsInt(ColumnAt(noiseTable, "seed", i)),
+                };
+            }
+
+            int glassCount = ValueColumn(glassTable, "enabled").Count;
+            GlassData[] glasses = new GlassData[glassCount];
+            for (int i = 0; i < glassCount; i++)
+            {
+                glasses[i] = new GlassData
+                {
+                    Enabled = BoolAt(glassTable, "enabled", i),
+                    BlurRadius = NumAt(glassTable, "radius", i),
+                    SecondaryColorAlpha = NumAt(glassTable, "secondaryColorAlpha", i),
+                    Splay = NumAt(glassTable, "splay", i),
+                    RefractionIntensity = NumAt(glassTable, "refractionIntensity", i),
+                    RefractionDistance = NumAt(glassTable, "refractionDistance", i),
+                    SpecularIntensity = NumAt(glassTable, "specularIntensity", i),
+                    SpecularAngle = NumAt(glassTable, "specularAngle", i),
+                    BevelSize = NumAt(glassTable, "bevelSize", i),
+                    ChromaticAberration = NumAt(glassTable, "chromaticAberration", i),
+                };
+            }
+
+            int unknownCount = ValueColumn(unknownTable, "enabled").Count;
+            UnknownEffectData[] unknown = new UnknownEffectData[unknownCount];
+            for (int i = 0; i < unknownCount; i++)
+            {
+                unknown[i] = new UnknownEffectData
+                {
+                    Enabled = BoolAt(unknownTable, "enabled", i),
+                    TypeName = StringAt(unknownTable, "type", i),
+                };
+            }
+
             for (int i = 0; i < count; i++)
             {
                 int kind = NumberAsInt(kinds[i]);
                 int sourceIndex = NumberAsInt(data[i]);
-                int mappedIndex;
+                int tableLength;
                 switch (kind)
                 {
-                    case PackedEffects.Discriminant.DropShadow:
-                        mappedIndex = drop.Count;
-                        drop.Add(new DropShadowData
-                        {
-                            Enabled = BoolAt(dropTable, "enabled", sourceIndex),
-                            ColorAlpha = NumAt(dropTable, "colorA", sourceIndex),
-                            BlurRadius = NumAt(dropTable, "radius", sourceIndex),
-                            BlurOffsetX = NumAt(dropTable, "offsetX", sourceIndex),
-                            BlurOffsetY = NumAt(dropTable, "offsetY", sourceIndex),
-                            Spread = NumAt(dropTable, "spread", sourceIndex),
-                            BlendMode = StringAt(dropTable, "blendMode", sourceIndex),
-                            ShowShadowBehindNode = BoolAt(dropTable, "showShadowBehindNode", sourceIndex),
-                        });
-                        break;
-                    case PackedEffects.Discriminant.InnerShadow:
-                        mappedIndex = inner.Count;
-                        inner.Add(new InnerShadowData
-                        {
-                            Enabled = BoolAt(innerTable, "enabled", sourceIndex),
-                            ColorAlpha = NumAt(innerTable, "colorA", sourceIndex),
-                            BlurRadius = NumAt(innerTable, "radius", sourceIndex),
-                            BlurOffsetX = NumAt(innerTable, "offsetX", sourceIndex),
-                            BlurOffsetY = NumAt(innerTable, "offsetY", sourceIndex),
-                            Spread = NumAt(innerTable, "spread", sourceIndex),
-                            BlendMode = StringAt(innerTable, "blendMode", sourceIndex),
-                        });
-                        break;
+                    case PackedEffects.Discriminant.DropShadow: tableLength = dropCount; break;
+                    case PackedEffects.Discriminant.InnerShadow: tableLength = innerCount; break;
                     case PackedEffects.Discriminant.BackgroundBlur:
-                    case PackedEffects.Discriminant.LayerBlur:
-                    {
-                        BlurData b = new BlurData
-                        {
-                            Enabled = BoolAt(blurTable, "enabled", sourceIndex),
-                            BlurRadius = NumAt(blurTable, "radius", sourceIndex),
-                            BlurStartRadius = NumAt(blurTable, "startRadius", sourceIndex),
-                            BlurOffsetX = NumAt(blurTable, "offsetX", sourceIndex),
-                            BlurOffsetY = NumAt(blurTable, "offsetY", sourceIndex),
-                            BlurOpType = StringAt(blurTable, "blurType", sourceIndex),
-                        };
-                        mappedIndex = blurs.Count;
-                        blurs.Add(b);
-                        break;
-                    }
-                    case PackedEffects.Discriminant.Texture:
-                        mappedIndex = textures.Count;
-                        textures.Add(new TextureData
-                        {
-                            Enabled = BoolAt(textureTable, "enabled", sourceIndex),
-                            BlurRadius = NumAt(textureTable, "radius", sourceIndex),
-                            ClipToShape = BoolAt(textureTable, "clipToShape", sourceIndex),
-                            Seed = NumberAsInt(ColumnAt(textureTable, "seed", sourceIndex)),
-                            NoiseSizeX = NumAt(textureTable, "noiseSizeX", sourceIndex),
-                        });
-                        break;
-                    case PackedEffects.Discriminant.Noise:
-                        mappedIndex = noises.Count;
-                        noises.Add(new NoiseData
-                        {
-                            Enabled = BoolAt(noiseTable, "enabled", sourceIndex),
-                            BlendMode = StringAt(noiseTable, "blendMode", sourceIndex),
-                            Density = NumAt(noiseTable, "density", sourceIndex),
-                            NoiseSizeX = NumAt(noiseTable, "noiseSizeX", sourceIndex),
-                            NoiseType = StringAt(noiseTable, "noiseType", sourceIndex),
-                            SecondaryColorAlpha = NumAt(noiseTable, "secondaryColorAlpha", sourceIndex),
-                            Seed = NumberAsInt(ColumnAt(noiseTable, "seed", sourceIndex)),
-                        });
-                        break;
-                    case PackedEffects.Discriminant.Glass:
-                        mappedIndex = glasses.Count;
-                        glasses.Add(new GlassData
-                        {
-                            Enabled = BoolAt(glassTable, "enabled", sourceIndex),
-                            BlurRadius = NumAt(glassTable, "radius", sourceIndex),
-                            SecondaryColorAlpha = NumAt(glassTable, "secondaryColorAlpha", sourceIndex),
-                            Splay = NumAt(glassTable, "splay", sourceIndex),
-                            RefractionIntensity = NumAt(glassTable, "refractionIntensity", sourceIndex),
-                            RefractionDistance = NumAt(glassTable, "refractionDistance", sourceIndex),
-                            SpecularIntensity = NumAt(glassTable, "specularIntensity", sourceIndex),
-                            SpecularAngle = NumAt(glassTable, "specularAngle", sourceIndex),
-                            BevelSize = NumAt(glassTable, "bevelSize", sourceIndex),
-                            ChromaticAberration = NumAt(glassTable, "chromaticAberration", sourceIndex),
-                        });
-                        break;
-                    case PackedEffects.Discriminant.Unknown:
-                        mappedIndex = unknown.Count;
-                        unknown.Add(new UnknownEffectData
-                        {
-                            Enabled = BoolAt(unknownTable, "enabled", sourceIndex),
-                            TypeName = StringAt(unknownTable, "type", sourceIndex),
-                        });
-                        break;
-                    default:
-                        throw new PackFormatException("unknown packed effect kind " + kind);
+                    case PackedEffects.Discriminant.LayerBlur: tableLength = blurCount; break;
+                    case PackedEffects.Discriminant.Texture: tableLength = textureCount; break;
+                    case PackedEffects.Discriminant.Noise: tableLength = noiseCount; break;
+                    case PackedEffects.Discriminant.Glass: tableLength = glassCount; break;
+                    case PackedEffects.Discriminant.Unknown: tableLength = unknownCount; break;
+                    default: throw new PackFormatException("unknown packed effect kind " + kind);
                 }
-                outNodes.Add(NumberAsInt(nodes[i]));
-                outKinds.Add(kind);
-                outData.Add(mappedIndex);
-                outOrders.Add(NumberAsInt(orders[i]));
+                if (sourceIndex < 0 || sourceIndex >= tableLength)
+                    throw new PackFormatException("effect ref data index out of range: " + sourceIndex);
+                outNodes[i] = NumberAsInt(nodes[i]);
+                outKinds[i] = kind;
+                outData[i] = sourceIndex;
+                outOrders[i] = NumberAsInt(orders[i]);
             }
 
-            set.Nodes = outNodes.ToArray();
-            set.Kinds = outKinds.ToArray();
-            set.DataIndices = outData.ToArray();
-            set.Orders = outOrders.ToArray();
-            set.InnerShadows = inner.ToArray();
-            set.DropShadows = drop.ToArray();
-            set.Blurs = blurs.ToArray();
-            set.Textures = textures.ToArray();
-            set.Noises = noises.ToArray();
-            set.Glasses = glasses.ToArray();
-            set.UnknownEffects = unknown.ToArray();
+            set.Nodes = outNodes;
+            set.Kinds = outKinds;
+            set.DataIndices = outData;
+            set.Orders = outOrders;
+            set.InnerShadows = inner;
+            set.DropShadows = drop;
+            set.Blurs = blurs;
+            set.Textures = textures;
+            set.Noises = noises;
+            set.Glasses = glasses;
+            set.UnknownEffects = unknown;
             string error;
             if (!set.Validate(out error)) throw new PackFormatException("invalid packed effect set: " + error);
             return set;

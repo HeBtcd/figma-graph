@@ -451,6 +451,7 @@ export function buildHotGraph(input, options = {}) {
     return { start, count: list.length };
   };
 
+  const CLIP_BY_DEFAULT = new Set(["FRAME", "INSTANCE", "COMPONENT", "COMPONENT_SET", "SECTION", "SYMBOL"]);
   const seenIds = new Set();
   for (let nodeIndex = 0; nodeIndex < flat.length; nodeIndex++) {
     const { node, path: p } = flat[nodeIndex];
@@ -459,11 +460,16 @@ export function buildHotGraph(input, options = {}) {
     if (seenIds.has(nodeId)) fail(p, `duplicate node.id ${JSON.stringify(nodeId)}`);
     seenIds.add(nodeId);
     nodes.id.push(nodeId);
-    nodes.type.push(str(node, ["type"], "", p));
+    const nodeType = str(node, ["type"], "", p);
+    nodes.type.push(nodeType);
     nodes.visible.push(bool(node, ["visible"], true, p));
     nodes.mask.push(bool(node, ["mask", "isMask"], false, p));
     nodes.maskType.push(str(node, ["maskType"], "ALPHA", p));
-    nodes.clipsContent.push(has(node, "clipsContent") ? bool(node, ["clipsContent"], false, p) : !bool(node, ["frameMaskDisabled"], false, p));
+    nodes.clipsContent.push(
+      has(node, "clipsContent")
+        ? bool(node, ["clipsContent"], false, p)
+        : (CLIP_BY_DEFAULT.has(nodeType) ? !bool(node, ["frameMaskDisabled"], false, p) : false),
+    );
     nodes.opacity.push(num(node, ["opacity"], 1, p));
     nodes.blendMode.push(str(node, ["blendMode"], "", p));
     const m = matrixOf(node.transform, `${p}.transform`);

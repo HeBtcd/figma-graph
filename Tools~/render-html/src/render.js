@@ -1,7 +1,19 @@
+const CLIP_BY_DEFAULT = new Set(["FRAME", "INSTANCE", "COMPONENT", "COMPONENT_SET", "SECTION", "SYMBOL"]);
+
 const M = {
   id: { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 },
   of(t) {
-    if (t == null || typeof t !== 'object' || Array.isArray(t)) return null;
+    if (t == null || typeof t !== 'object') return null;
+    if (Array.isArray(t)) {
+      return {
+        a: Number(t[0]?.[0] ?? 1),
+        c: Number(t[0]?.[1] ?? 0),
+        e: Number(t[0]?.[2] ?? 0),
+        b: Number(t[1]?.[0] ?? 0),
+        d: Number(t[1]?.[1] ?? 1),
+        f: Number(t[1]?.[2] ?? 0),
+      };
+    }
     return { a: t.m00, c: t.m01, e: t.m02, b: t.m10, d: t.m11, f: t.m12 };
   },
   mul(p, c) {
@@ -198,32 +210,33 @@ const imagePaintDef = (paint, defs, id, ctx, node) => {
 };
 
 
-const paintAttr = (paint, node, ctx, ctm) => {
+const paintAttr = (paint, node, ctx, ctm, channel = "fill") => {
   const a = paint.opacity ?? 1;
+  const opAttr = channel === "stroke" ? "stroke-opacity" : "fill-opacity";
   if (paint.type === "SOLID") {
     const c = paint.color ?? { r: 0, g: 0, b: 0, a: 1 };
     const al = (c.a ?? 1) * a;
-    return `fill="${hex(c)}"${al < 1 ? ` fill-opacity="${n(al)}"` : ""}`;
+    return `${channel}="${hex(c)}"${al < 1 ? ` ${opAttr}="${n(al)}"` : ""}`;
   }
   if (paint.type === "GRADIENT_LINEAR" || paint.type === "GRADIENT_RADIAL") {
     const ref = gradientDef(paint, ctx.defs, `g${ctx.uid()}`, ctm);
-    if (ref) return `fill="${ref}"${a < 1 ? ` fill-opacity="${n(a)}"` : ""}`;
+    if (ref) return `${channel}="${ref}"${a < 1 ? ` ${opAttr}="${n(a)}"` : ""}`;
     ctx.report.gap(`paint ${paint.type}`, node);
     return null;
   }
   if (paint.type === "IMAGE") {
     const ref = imagePaintDef(paint, ctx.defs, `p${ctx.uid()}`, ctx, node);
-    if (ref) return `fill="${ref}"${a < 1 ? ` fill-opacity="${n(a)}"` : ""}`;
+    if (ref) return `${channel}="${ref}"${a < 1 ? ` ${opAttr}="${n(a)}"` : ""}`;
     return null;
   }
   if (paint.type === "GRADIENT_DIAMOND") {
     const ref = diamondDef(paint, ctx.defs, `d${ctx.uid()}`, ctm);
-    if (ref) return `fill="${ref}"${a < 1 ? ` fill-opacity="${n(a)}"` : ""}`;
+    if (ref) return `${channel}="${ref}"${a < 1 ? ` ${opAttr}="${n(a)}"` : ""}`;
     return null;
   }
   if (paint.type === "GRADIENT_ANGULAR") {
     const ref = angularDef(paint, ctx.defs, `a${ctx.uid()}`, ctm, ctx, node);
-    if (ref) return `fill="${ref}"${a < 1 ? ` fill-opacity="${n(a)}"` : ""}`;
+    if (ref) return `${channel}="${ref}"${a < 1 ? ` ${opAttr}="${n(a)}"` : ""}`;
     return null;
   }
   ctx.report.gap(`paint ${paint.type ?? "unknown"}`, node);
@@ -340,7 +353,13 @@ const renderNode = (node, ctx, outer) => {
         if (attr) inner += `<g${clipAttr}>${body.replaceAll("FILL", attr)}</g>`;
       }
     } else if (strokePaints.length) {
-      ctx.report.approx("strokeAlign via centered stroke", node);
+      const align = String(node.strokeAlign ?? "CENTER").toUpperCase();
+      if (align !== "CENTER") ctx.report.approx("strokeAlign via centered stroke", node);
+      const sw = node.strokeWeight ?? 1;
+      for (const p of strokePaints) {
+        const attr = paintAttr(p, node, ctx, ctm, "stroke");
+        if (attr) inner += draw(`fill="none" ${attr} stroke-width="${n(sw)}"`);
+      }
     }
 
 
@@ -383,7 +402,7 @@ const renderNode = (node, ctx, outer) => {
     content += `<g mask="url(#${mid})">${innerKids}</g>`;
   }
 
-  if (!node.frameMaskDisabled && kids.length) {
+  if (CLIP_BY_DEFAULT.has(node.type) && node.clipsContent !== false && !node.frameMaskDisabled && kids.length) {
     const { w, h, r } = rectOf(node);
     const cid = `c${ctx.uid()}`;
     ctx.defs.push(`<clipPath id="${cid}" clipPathUnits="userSpaceOnUse"><rect width="${n(w)}" height="${n(h)}"${r ? ` rx="${n(r)}"` : ""}/></clipPath>`);
@@ -405,13 +424,13 @@ const normalizeDoc = (doc) => {
     if (!node || typeof node !== "object") return;
     const size = node.size ?? { x: node.absoluteBoundingBox?.width ?? 0, y: node.absoluteBoundingBox?.height ?? 0 };
     const abs = node.absoluteBoundingBox ?? null;
-    if (!node.transform != null && (abs || typeof node.x === "number")) {
+    if (node.transform == null && (abs || typeof node.x === "number")) {
       const x = abs ? abs.x - parentAbs.x : node.x;
       const y = abs ? abs.y - parentAbs.y : node.y;
       node.transform = { m00: 1, m01: 0, m02: x, m10: 0, m11: 1, m12: y };
     }
-    const t = node.transform != null ? node.transform : [[1, 0, 0], [0, 1, 0]];
-    const here = abs ?? { x: parentAbs.x + t.m02, y: parentAbs.y + t.m12, width: size.x, height: size.y };
+    const t = M.of(node.transform) ?? M.id;
+    const here = abs ?? { x: parentAbs.x + (Number.isFinite(t.e) ? t.e : 0), y: parentAbs.y + (Number.isFinite(t.f) ? t.f : 0), width: size.x, height: size.y };
     if (!node.size) node.size = { x: size.x, y: size.y };
     for (const c of node.children ?? []) walk(c, { x: here.x, y: here.y });
   };
