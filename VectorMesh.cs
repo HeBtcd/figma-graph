@@ -90,12 +90,21 @@ namespace FigmaGraph
             return pts;
         }
 
+        private static bool SamePoint(double[] a, double[] b)
+            => Math.Abs(a[0] - b[0]) <= EPS && Math.Abs(a[1] - b[1]) <= EPS;
+
         private static bool InsideTri(double px, double py, double[] t0, double[] t1, double[] t2)
         {
             double c0 = Cross(t1[0] - t0[0], t1[1] - t0[1], px - t0[0], py - t0[1]);
             double c1 = Cross(t2[0] - t1[0], t2[1] - t1[1], px - t1[0], py - t1[1]);
             double c2 = Cross(t0[0] - t2[0], t0[1] - t2[1], px - t2[0], py - t2[1]);
-            return c0 > EPS && c1 > EPS && c2 > EPS;
+            if (c0 > EPS && c1 > EPS && c2 > EPS) return true;
+            if (c0 >= -EPS && c1 >= -EPS && c2 >= -EPS)
+            {
+                var p = new[] { px, py };
+                if (!SamePoint(p, t0) && !SamePoint(p, t1) && !SamePoint(p, t2)) return true;
+            }
+            return false;
         }
 
         private static int[] EarClip(List<double[]> ring, int[] stats)
@@ -191,12 +200,62 @@ namespace FigmaGraph
             return false;
         }
 
+        private static bool InsideTriUnoriented(double px, double py, double[] a, double[] b, double[] c)
+        {
+            double c0 = Cross(b[0] - a[0], b[1] - a[1], px - a[0], py - a[1]);
+            double c1 = Cross(c[0] - b[0], c[1] - b[1], px - b[0], py - b[1]);
+            double c2 = Cross(a[0] - c[0], a[1] - c[1], px - c[0], py - c[1]);
+            return (c0 >= -EPS && c1 >= -EPS && c2 >= -EPS) || (c0 <= EPS && c1 <= EPS && c2 <= EPS);
+        }
+
+        private static bool InInteriorCone(double[] prev, double[] cur, double[] next, double[] target, bool strict)
+        {
+            double tol = strict ? EPS : -EPS;
+            double d1x = prev[0] - cur[0], d1y = prev[1] - cur[1];
+            double d2x = next[0] - cur[0], d2y = next[1] - cur[1];
+            double dhx = target[0] - cur[0], dhy = target[1] - cur[1];
+            if (Cross(d2x, d2y, d1x, d1y) >= 0)
+                return Cross(d2x, d2y, dhx, dhy) >= tol && Cross(dhx, dhy, d1x, d1y) >= tol;
+            return Cross(d2x, d2y, dhx, dhy) >= tol || Cross(dhx, dhy, d1x, d1y) >= tol;
+        }
+
+        private static int PickBridgeIndex(List<double[]> outer, double[] target, double[] holeVertex)
+        {
+            int first = -1;
+            int soft = -1;
+            int n = outer.Count;
+            for (int k = 0; k < n; k++)
+            {
+                if (Math.Abs(outer[k][0] - target[0]) <= EPS && Math.Abs(outer[k][1] - target[1]) <= EPS)
+                {
+                    if (first < 0) first = k;
+                    var prev = outer[(k + n - 1) % n];
+                    var next = outer[(k + 1) % n];
+                    if (InInteriorCone(prev, outer[k], next, holeVertex, true)) return k;
+                    if (soft < 0 && InInteriorCone(prev, outer[k], next, holeVertex, false)) soft = k;
+                }
+            }
+            return soft >= 0 ? soft : first;
+        }
+
+        private static double MaxX(List<double[]> pts)
+        {
+            double m = pts[0][0];
+            for (int i = 1; i < pts.Count; i++) if (pts[i][0] > m) m = pts[i][0];
+            return m;
+        }
+
         private static List<double[]> BridgeHole(List<double[]> outer, List<double[]> hole)
         {
             int hi = 0;
-            for (int i = 1; i < hole.Count; i++) if (hole[i][0] > hole[hi][0]) hi = i;
+            for (int i = 1; i < hole.Count; i++)
+            {
+                if (hole[i][0] > hole[hi][0] || (hole[i][0] == hole[hi][0] && hole[i][1] > hole[hi][1]))
+                    hi = i;
+            }
             var H = hole[hi];
             double bestT = double.PositiveInfinity;
+            double bestIx = 0;
             int segIdx = -1;
             for (int i = 0; i < outer.Count; i++)
             {
@@ -206,11 +265,59 @@ namespace FigmaGraph
                 double t = (H[1] - a[1]) / ey;
                 if (t < -EPS || t > 1 + EPS) continue;
                 double ix = a[0] + ex * t;
-                if (ix > H[0] + EPS && ix - H[0] < bestT) { bestT = ix - H[0]; segIdx = i; }
+                if (ix > H[0] + EPS && ix - H[0] < bestT)
+                {
+                    bestT = ix - H[0];
+                    bestIx = ix;
+                    segIdx = i;
+                }
             }
             if (segIdx < 0) throw new MeshError("FillTriangulation", "no bridge edge for hole");
-            var pa = outer[segIdx]; var pb = outer[(segIdx + 1) % outer.Count];
-            int bi = pa[1] >= pb[1] ? segIdx : (segIdx + 1) % outer.Count;
+            int nextIdx = (segIdx + 1) % outer.Count;
+            var pa = outer[segIdx]; var pb = outer[nextIdx];
+            int bi;
+            if (Math.Abs(H[1] - pa[1]) <= EPS && Math.Abs(bestIx - pa[0]) <= EPS)
+                bi = segIdx;
+            else if (Math.Abs(H[1] - pb[1]) <= EPS && Math.Abs(bestIx - pb[0]) <= EPS)
+                bi = nextIdx;
+            else
+                bi = pa[0] >= pb[0] ? segIdx : nextIdx;
+
+            var P = outer[bi];
+            var I = new[] { bestIx, H[1] };
+            int n = outer.Count;
+            double bestCos = double.NegativeInfinity;
+            double bestDist2 = double.PositiveInfinity;
+            int reflexIdx = -1;
+            if (Math.Abs(P[1] - H[1]) > EPS)
+            {
+                for (int k = 0; k < n; k++)
+                {
+                    if (k == bi) continue;
+                    var R = outer[k];
+                    if (Math.Abs(R[0] - P[0]) <= EPS && Math.Abs(R[1] - P[1]) <= EPS) continue;
+                    if (Math.Abs(R[0] - H[0]) <= EPS && Math.Abs(R[1] - H[1]) <= EPS) continue;
+                    if (R[0] < H[0] - EPS) continue;
+                    var prev = outer[(k + n - 1) % n];
+                    var next = outer[(k + 1) % n];
+                    if (Cross(R[0] - prev[0], R[1] - prev[1], next[0] - R[0], next[1] - R[1]) > EPS) continue;
+                    if (!InsideTriUnoriented(R[0], R[1], H, I, P)) continue;
+                    double dx = R[0] - H[0], dy = R[1] - H[1];
+                    double d2 = dx * dx + dy * dy;
+                    if (d2 <= EPS * EPS) continue;
+                    double cos = dx / Math.Sqrt(d2);
+                    if (cos > bestCos + 1e-12 || (Math.Abs(cos - bestCos) <= 1e-12 && d2 < bestDist2))
+                    {
+                        bestCos = cos;
+                        bestDist2 = d2;
+                        reflexIdx = k;
+                    }
+                }
+            }
+            if (reflexIdx >= 0) bi = reflexIdx;
+            int resolvedBi = PickBridgeIndex(outer, outer[bi], H);
+            if (resolvedBi >= 0) bi = resolvedBi;
+
             var merged = new List<double[]>();
             for (int k = 0; k <= bi; k++) merged.Add(outer[k]);
             for (int k = 0; k <= hole.Count; k++) merged.Add(hole[(hi + k) % hole.Count]);
@@ -262,7 +369,13 @@ namespace FigmaGraph
                 var sorted = new List<double[]>(rings[i].pts);
                 sorted.Sort((a, b) => a[0] != b[0] ? a[0].CompareTo(b[0]) : a[1].CompareTo(b[1]));
                 var sb = new System.Text.StringBuilder();
-                foreach (var p in sorted) { sb.Append(p[0]); sb.Append(','); sb.Append(p[1]); sb.Append(','); }
+                foreach (var p in sorted)
+                {
+                    sb.Append(p[0].ToString("R", System.Globalization.CultureInfo.InvariantCulture));
+                    sb.Append(',');
+                    sb.Append(p[1].ToString("R", System.Globalization.CultureInfo.InvariantCulture));
+                    sb.Append(',');
+                }
                 string sig = sb.ToString();
                 if (bySig.TryGetValue(sig, out var g)) bySig[sig] = (g.idx, g.dirSum + rings[i].dir, g.count + 1);
                 else bySig[sig] = (i, rings[i].dir, 1);
@@ -328,9 +441,16 @@ namespace FigmaGraph
                 for (int hi = 0; hi < deduped.Count; hi++)
                 {
                     if (deduped[hi].kind != "hole") continue;
-                    for (int a = deduped[hi].parent; a >= 0; a = deduped[a].parent)
-                        if (a == oi) { its.Add(hi); break; }
+                    int owner = deduped[hi].parent;
+                    while (owner >= 0 && deduped[owner].kind == "skip")
+                        owner = deduped[owner].parent;
+                    if (owner == oi) its.Add(hi);
                 }
+                its.Sort((a, b) =>
+                {
+                    int cmp = MaxX(deduped[b].pts).CompareTo(MaxX(deduped[a].pts));
+                    return cmp != 0 ? cmp : a.CompareTo(b);
+                });
                 var ring = deduped[oi].pts;
                 if (SignedArea(Flat(ring)) < 0) { ring = new List<double[]>(ring); ring.Reverse(); }
                 foreach (var h in its)

@@ -1,6 +1,6 @@
 const LGV1_MAGIC = [0x4c, 0x47, 0x56, 0x31];
 const LGPK_MAGIC = [0x4c, 0x47, 0x50, 0x4b];
-const MAX_DEPTH = 4096;
+const MAX_DEPTH = 128;
 const MAX_SAFE_VARINT = Number.MAX_SAFE_INTEGER;
 
 class LGValueError extends Error {

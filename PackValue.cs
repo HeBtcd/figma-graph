@@ -294,6 +294,7 @@ namespace FigmaGraph
 
             int stringCount = (int)stringCount64;
             string[] strings = new string[stringCount];
+            HashSet<string> seenStrings = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < stringCount; i++)
             {
                 ulong length64 = ReadUvarint(reader, "string length");
@@ -303,17 +304,24 @@ namespace FigmaGraph
                     throw Error("truncated string data", reader.Position);
                 int length = (int)length64;
                 int stringPosition = reader.Position;
+                string s;
                 try
                 {
-                    strings[i] = reader.ReadUtf8String(length);
+                    s = reader.ReadUtf8String(length);
                 }
                 catch (DecoderFallbackException exception)
                 {
                     throw new PackFormatException("invalid UTF-8 in string table", stringPosition, exception);
                 }
+                if (!seenStrings.Add(s))
+                    throw Error("duplicate string table entry", stringPosition);
+                strings[i] = s;
             }
 
-            PackValue value = ReadValue(reader, strings, 0);
+            StringTableReader stringTable = new StringTableReader(strings);
+            PackValue value = ReadValue(reader, stringTable, 0);
+            if (stringTable.FirstUseCount != stringCount)
+                throw Error("string table contains unused entries", reader.Position);
             if (reader.Remaining != 0)
                 throw Error("trailing bytes after root value", reader.Position);
             return value;
@@ -476,8 +484,19 @@ namespace FigmaGraph
                     writer.WriteByte(TagTrue);
                     break;
                 case PackValueKind.Double:
-                    writer.WriteByte(TagDouble);
-                    WriteDoubleLittleEndian(writer, value.AsDouble());
+                    {
+                        double d = value.AsDouble();
+                        if (IsFinite(d) && d == Math.Truncate(d) && d >= int.MinValue && d <= int.MaxValue)
+                        {
+                            writer.WriteByte(TagInteger);
+                            WriteUvarint(writer, ZigzagEncode((int)d));
+                        }
+                        else
+                        {
+                            writer.WriteByte(TagDouble);
+                            WriteDoubleLittleEndian(writer, d);
+                        }
+                    }
                     break;
                 case PackValueKind.String:
                     writer.WriteByte(TagString);
@@ -509,7 +528,7 @@ namespace FigmaGraph
             }
         }
 
-        private static PackValue ReadValue(Reader reader, string[] strings, int depth)
+        private static PackValue ReadValue(Reader reader, StringTableReader stringTable, int depth)
         {
             if (depth > MaxDepth)
                 throw Error("value graph exceeds maximum depth of " + MaxDepth, reader.Position);
@@ -532,7 +551,7 @@ namespace FigmaGraph
                         return PackValue.FromDouble(value);
                     }
                 case TagString:
-                    return PackValue.FromDecodedString(strings[ReadStringIndex(reader, strings.Length)]);
+                    return PackValue.FromDecodedString(stringTable.Use(reader));
                 case TagArray:
                     {
                         ulong count64 = ReadUvarint(reader, "array length");
@@ -543,7 +562,7 @@ namespace FigmaGraph
                         int count = (int)count64;
                         List<PackValue> items = new List<PackValue>(count);
                         for (int i = 0; i < count; i++)
-                            items.Add(ReadValue(reader, strings, depth + 1));
+                            items.Add(ReadValue(reader, stringTable, depth + 1));
                         return PackValue.FromDecodedArray(items);
                     }
                 case TagObject:
@@ -555,14 +574,15 @@ namespace FigmaGraph
                             throw Error("truncated object", reader.Position);
                         int count = (int)count64;
                         List<KeyValuePair<string, PackValue>> pairs = new List<KeyValuePair<string, PackValue>>(count);
-                        HashSet<string> keys = new HashSet<string>(StringComparer.Ordinal);
+                        string previousKey = null;
                         for (int i = 0; i < count; i++)
                         {
-                            int keyIndex = ReadStringIndex(reader, strings.Length);
-                            string key = strings[keyIndex];
-                            if (!keys.Add(key))
-                                throw Error("duplicate object key: " + key, reader.Position);
-                            PackValue child = ReadValue(reader, strings, depth + 1);
+                            int keyPosition = reader.Position;
+                            string key = stringTable.Use(reader);
+                            if (previousKey != null && string.CompareOrdinal(key, previousKey) <= 0)
+                                throw Error("object keys are duplicate or not in canonical sorted order: " + key, keyPosition);
+                            previousKey = key;
+                            PackValue child = ReadValue(reader, stringTable, depth + 1);
                             pairs.Add(new KeyValuePair<string, PackValue>(key, child));
                         }
                         return PackValue.FromDecodedObject(pairs);
@@ -581,13 +601,34 @@ namespace FigmaGraph
             }
         }
 
-        private static int ReadStringIndex(Reader reader, int stringCount)
+        private sealed class StringTableReader
         {
-            int position = reader.Position;
-            ulong index = ReadUvarint(reader, "string table index");
-            if (index >= (ulong)stringCount)
-                throw Error("bad string table index " + index, position);
-            return (int)index;
+            private readonly string[] _strings;
+            private readonly bool[] _used;
+            public int FirstUseCount;
+
+            public StringTableReader(string[] strings)
+            {
+                _strings = strings;
+                _used = new bool[strings.Length];
+            }
+
+            public string Use(Reader reader)
+            {
+                int position = reader.Position;
+                ulong index64 = ReadUvarint(reader, "string table index");
+                if (index64 >= (ulong)_strings.Length)
+                    throw Error("bad string table index " + index64, position);
+                int index = (int)index64;
+                if (!_used[index])
+                {
+                    if (index != FirstUseCount)
+                        throw Error("string table entries are not in first-use order", position);
+                    _used[index] = true;
+                    FirstUseCount++;
+                }
+                return _strings[index];
+            }
         }
 
         private static ulong ZigzagEncode(int value)

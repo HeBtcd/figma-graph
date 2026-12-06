@@ -1,10 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildHotGraph, effectLocalDocument } from "./canon-to-lgpack.mjs";
+import { encode as encodeValue, decode as decodeValue } from "./pack-value.mjs";
 import { normalizeDoc, renderCanon } from "../src/render.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -196,4 +198,169 @@ test("CLI canon-to-lgpack and render.mjs reject invalid or unsupported inputs wi
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("CLI render.mjs succeeds on valid .design.json fixtures (--stdout and --format svg/md)", () => {
+  const stdoutMd = execFileSync(process.execPath, [renderCli, examplePath, "--stdout"], { encoding: "utf8" });
+  assert.match(stdoutMd, /^# example\.design/m);
+  assert.match(stdoutMd, /data:image\/svg\+xml;base64,/);
+
+  const dir = mkdtempSync(join(tmpdir(), "render-cli-"));
+  try {
+    execFileSync(process.execPath, [renderCli, richPath, "--out", dir, "--format", "svg"], { encoding: "utf8" });
+    const svgs = readdirSync(dir).filter((f) => f.endsWith(".svg"));
+    assert.ok(svgs.length > 0);
+    for (const f of svgs) {
+      const content = readFileSync(join(dir, f), "utf8");
+      assert.match(content, /^<svg\b/);
+      assert.doesNotMatch(content, /\bNaN\b/);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("canon-to-lgpack preserves non-adjacent masks, all 4 corner radii, and u32 seeds > 2^31-1 into C#", () => {
+  const doc = {
+    document: {
+      id: "0:0",
+      type: "DOCUMENT",
+      children: [{
+        id: "0:1",
+        type: "CANVAS",
+        name: "Page",
+        children: [{
+          id: "1:0",
+          type: "FRAME",
+          name: "Container",
+          size: { x: 200, y: 200 },
+          children: [
+            { id: "1:1", type: "RECTANGLE", name: "OldMask", mask: true, size: { x: 50, y: 50 } },
+            { id: "1:2", type: "RECTANGLE", name: "Filler1", size: { x: 50, y: 50 } },
+            { id: "1:3", type: "RECTANGLE", name: "ActiveMask", isMask: true, size: { x: 80, y: 80 } },
+            { id: "1:4", type: "RECTANGLE", name: "Filler2", size: { x: 40, y: 40 } },
+            {
+              id: "1:5",
+              type: "RECTANGLE",
+              name: "Target",
+              size: { x: 60, y: 60 },
+              rectangleCornerRadii: [4, 8, 12, 16],
+              strokeWeight: 3,
+              strokeAlign: "INSIDE",
+              fills: [{ type: "SOLID", visible: true, opacity: 1, color: { r: 0.2, g: 0.4, b: 0.6, a: 1 } }],
+              effects: [{ type: "TEXTURE", visible: true, radius: 2, clipToShape: true, seed: 3000000000, noiseSizeX: 1 }],
+            },
+          ],
+        }],
+      }],
+    },
+  };
+  const sliced = effectLocalDocument(doc, "1:5");
+  const siblingIds = sliced.document.children[0].children[0].children.map((n) => n.id);
+  assert.deepEqual(siblingIds, ["1:3", "1:5"]);
+
+  const { hot } = buildHotGraph(sliced);
+  const idx = hot.nodes.id.indexOf("1:5");
+  assert.equal(hot.nodes.cornerRadii.tl[idx], 4);
+  assert.equal(hot.nodes.cornerRadii.tr[idx], 8);
+  assert.equal(hot.nodes.cornerRadii.br[idx], 12);
+  assert.equal(hot.nodes.cornerRadii.bl[idx], 16);
+
+  const dir = mkdtempSync(join(tmpdir(), "lgpack-u32-"));
+  try {
+    const docPath = join(dir, "u32.design.json");
+    const outLgpk = join(dir, "u32.lgpk");
+    writeFileSync(docPath, JSON.stringify(doc));
+    execFileSync(process.execPath, [compiler, docPath, outLgpk, "--root", "1:5"], { encoding: "utf8" });
+    const csharpOut = execFileSync("dotnet", ["run", "--project", csproj, "--", outLgpk], {
+      cwd: repoRoot,
+      encoding: "utf8",
+    });
+    assert.match(csharpOut, /texSeed=3000000000/);
+    assert.match(csharpOut, /radii=\[4,8,12,16\]/);
+    assert.match(csharpOut, /paintRefs=1/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("pack-value LGV1 parity: integer/float canonical encoding and MaxDepth=128", () => {
+  assert.equal(Buffer.from(encodeValue(1.0)).equals(Buffer.from(encodeValue(1))), true);
+  assert.equal(Buffer.from(encodeValue(-0)).equals(Buffer.from(encodeValue(0))), true);
+  assert.equal(decodeValue(encodeValue(3000000000)), 3000000000);
+
+  let deep = null;
+  for (let i = 0; i <= 129; i++) deep = [deep];
+  assert.throws(() => encodeValue(deep), /nested too deeply/);
+});
+
+test("render.js scales gradients to node size, fixes inner-shadow spread, supports aliases, and does not mutate input", () => {
+  const freezeDeep = (obj) => {
+    if (!obj || typeof obj !== "object") return obj;
+    Object.freeze(obj);
+    for (const v of Object.values(obj)) freezeDeep(v);
+    return obj;
+  };
+  const doc = freezeDeep({
+    document: {
+      id: "0:0",
+      type: "DOCUMENT",
+      children: [{
+        id: "0:1",
+        type: "CANVAS",
+        name: "Page",
+        children: [{
+          id: "1:1",
+          type: "FRAME",
+          name: "Root",
+          absoluteBoundingBox: { x: 0, y: 0, width: 300, height: 200 },
+          children: [
+            {
+              id: "1:2",
+              type: "RECTANGLE",
+              name: "MaskShape",
+              isMask: true,
+              absoluteBoundingBox: { x: 20, y: 20, width: 200, height: 100 },
+              fills: [{ type: "SOLID", color: { r: 1, g: 1, b: 1, a: 1 } }],
+            },
+            {
+              id: "1:3",
+              type: "RECTANGLE",
+              name: "GradBox",
+              absoluteBoundingBox: { x: 40, y: 30, width: 200, height: 100 },
+              fills: [{
+                type: "GRADIENT_LINEAR",
+                handles: [{ x: 0, y: 0.5 }, { x: 1, y: 0.5 }],
+                stops: [
+                  { position: 0, color: { r: 1, g: 0, b: 0, a: 1 } },
+                  { position: 1, color: { r: 0, g: 0, b: 1, a: 1 } },
+                ],
+              }],
+              strokes: [{ type: "SOLID", color: { r: 0, g: 1, b: 0, a: 1 } }],
+              strokeWeight: 2,
+              effects: [
+                { type: "INNER_SHADOW", visible: true, radius: 4, spread: 6, offset: { x: 0, y: 0 }, color: { r: 0, g: 0, b: 0, a: 0.5 } },
+                { type: "INNER_SHADOW", visible: true, radius: 8, spread: -3, offset: { x: 0, y: 0 }, color: { r: 0, g: 0, b: 0, a: 0.5 } },
+              ],
+            },
+          ],
+        }],
+      }],
+    },
+  });
+
+  const normalized = normalizeDoc(doc);
+  assert.notEqual(normalized, doc);
+  assert.equal(doc.document.children[0].children[0].transform, undefined);
+  assert.deepEqual(normalized.document.children[0].children[0].transform, { m00: 1, m01: 0, m02: 0, m10: 0, m11: 1, m12: 0 });
+
+  const { pages } = renderCanon(doc);
+  const svg = pages[0].nodes[0].svg;
+  assert.match(svg, /<linearGradient[^>]*x1="0" y1="50" x2="200" y2="50"/);
+  assert.doesNotMatch(svg, /<linearGradient[^>]*gradientTransform=/);
+  assert.match(svg, /<feMorphology in="inv0" operator="dilate" radius="6"/);
+  assert.match(svg, /<feMorphology in="inv0" operator="erode" radius="3"/);
+  assert.doesNotMatch(svg, /radius="-/);
+  assert.match(svg, /<mask id="/);
+  assert.match(svg, /stroke="#00ff00"/);
 });

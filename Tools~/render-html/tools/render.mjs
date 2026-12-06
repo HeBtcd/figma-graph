@@ -77,6 +77,10 @@ const findBrowser = () => {
 if (want("png") && !toStdout) {
   const browser = findBrowser();
   if (!browser) {
+    if (format === "png") {
+      console.error("png: no Chromium-class browser found (set CHROME_PATH)");
+      process.exit(1);
+    }
     console.error("png: no Chromium-class browser found (set CHROME_PATH) — .md and .svg still written");
   } else {
     for (const page of result.pages) {
@@ -101,6 +105,5 @@ if (want("png") && !toStdout) {
 
 const total = result.pages.reduce((k, p) => k + p.nodes.length, 0);
 console.log(`${total} node(s) · ${result.pages.length} page(s) · ${format} → ${toStdout ? "stdout" : outDir}`);
-for (const s of figNotes) console.error(`  note   ${s}`);
 for (const row of result.report.approx) console.error(`  approx ${row.key} ×${row.count}  ${row.nodes.join(", ")}`);
 for (const row of result.report.gaps) console.error(`  gap    ${row.key} ×${row.count}  ${row.nodes.join(", ")}`);

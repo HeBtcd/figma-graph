@@ -32,13 +32,13 @@ namespace FigmaGraph
         }
         public static double MaskCoverage(string maskType, Texel maskTexel, bool binary)
         {
+            if (maskType != Alpha && maskType != Luminance && maskType != Outline)
+                throw new ArgumentException("unrecognised mask type: " + maskType);
             double a = maskTexel.A;
-            if (binary) return a == 0.0 ? 1.0 : 0.0;
+            if (binary) return a == 0.0 ? 0.0 : 1.0;
             if (maskType == Alpha) return a;
             if (maskType == Luminance) return a * LuminanceMaskLuminance(maskTexel);
-            if (maskType == Outline)
-                return a;
-            throw new ArgumentException("unrecognised mask type: " + maskType);
+            return a;
         }
         public static Texel MaskComposite(Texel target, Texel backdrop, double coverage, bool passThrough)
         {

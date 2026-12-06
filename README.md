@@ -18,7 +18,7 @@
 
 - `Tools~/render-html/tools/canon-to-lgpack.mjs`: compiles canonical design JSON to deterministic `LGPK` containers (`--profile effect-local|effect-values`, `--root <id>`, `--report <path>`).
 - `Tools~/render-html/tools/render.mjs`: renders canonical `design.json` via `Tools~/render-html/src/render.js` to `.md`, `.svg`, and optional `.png` (set `CHROME_PATH` for Chromium-backed PNG output).
-- `Tools~/lgpack-e2e/lgpack-e2e.csproj` and `Tools~/rect-stroke-test/rect-stroke-test.csproj`: .NET verification harnesses for `LGPK`/`PackedGraph` and `RectStroke`.
+- `Tools~/lgpack-e2e/lgpack-e2e.csproj`, `Tools~/rect-stroke-test/rect-stroke-test.csproj`, and `Tools~/figma-graph-test/figma-graph-test.csproj`: .NET verification harnesses for `LGPK`/`PackedGraph`, `RectStroke`, and core geometry/codec/mask invariants.
 
 ## Test
 
@@ -28,4 +28,4 @@ Requires Node.js 22+ and the .NET SDK.
 npm test
 ```
 
-Runs `node --test Tools~/render-html/tools/test-pack.test.mjs` and `dotnet run -c Release --project Tools~/rect-stroke-test`.
+Runs `node --test Tools~/render-html/tools/test-pack.test.mjs`, `dotnet run -c Release --project Tools~/rect-stroke-test`, and `dotnet run -c Release --project Tools~/figma-graph-test`.

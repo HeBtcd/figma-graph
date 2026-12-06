@@ -62,32 +62,45 @@ const report = () => {
 
 const visiblePaint = (paints) => (Array.isArray(paints) ? paints.find((p) => p && p.visible !== false) : null);
 
-const gradientDef = (paint, defs, id, ctm) => {
-  const stops = (paint.stops ?? [])
-    .slice()
-    .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
-    .map((s) => `<stop offset="${n(s.position ?? 0)}" stop-color="${hex(s.color ?? { r: 0, g: 0, b: 0 })}" stop-opacity="${n(s.color?.a ?? 1)}"/>`)
-    .join("");
-  const t = M.of(paint.transform) ?? M.id;
+const gradientHandles = (paint, isRadial) => {
+  const raw = paint.handles ?? paint.gradientHandles ?? paint.gradientHandlePositions;
+  if (Array.isArray(raw) && raw.length >= 2) {
+    return raw.map((p) => (Array.isArray(p) ? { x: Number(p[0] ?? 0), y: Number(p[1] ?? 0) } : { x: Number(p?.x ?? 0), y: Number(p?.y ?? 0) }));
+  }
+  const t = M.of(paint.transform ?? paint.gradientTransform) ?? M.id;
   const toLocal = (p) => ({
     x: t.a * p.x + t.c * p.y + t.e,
     y: t.b * p.x + t.d * p.y + t.f,
   });
-  const h = [{ x: 0, y: 0.5 }, { x: 1, y: 0.5 }, { x: 0.5, y: 1 }];
-  if (paint.type === "GRADIENT_LINEAR" && h.length >= 2) {
-    const p0 = toLocal(h[0]);
-    const p1 = toLocal(h[1]);
+  const base = isRadial
+    ? [{ x: 0.5, y: 0.5 }, { x: 1, y: 0.5 }, { x: 0.5, y: 1 }]
+    : [{ x: 0, y: 0.5 }, { x: 1, y: 0.5 }, { x: 0.5, y: 1 }];
+  return base.map(toLocal);
+};
+
+const gradientDef = (paint, defs, id, w, h) => {
+  const stops = (paint.stops ?? paint.gradientStops ?? [])
+    .slice()
+    .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+    .map((s) => `<stop offset="${n(s.position ?? 0)}" stop-color="${hex(s.color ?? { r: 0, g: 0, b: 0 })}" stop-opacity="${n(s.color?.a ?? 1)}"/>`)
+    .join("");
+  const sx = w > 0 ? w : 1;
+  const sy = h > 0 ? h : 1;
+  const pts = gradientHandles(paint, paint.type === "GRADIENT_RADIAL");
+  if (paint.type === "GRADIENT_LINEAR" && pts.length >= 2) {
+    const p0 = pts[0];
+    const p1 = pts[1];
     defs.push(
-      `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${n(p0.x)}" y1="${n(p0.y)}" x2="${n(p1.x)}" y2="${n(p1.y)}" gradientTransform="${M.svg(ctm)}">${stops}</linearGradient>`,
+      `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${n(p0.x * sx)}" y1="${n(p0.y * sy)}" x2="${n(p1.x * sx)}" y2="${n(p1.y * sy)}">${stops}</linearGradient>`,
     );
     return `url(#${id})`;
   }
-  if (paint.type === "GRADIENT_RADIAL" && h.length >= 2) {
-    const c0 = toLocal(h[0]);
-    const c1 = toLocal(h[1]);
-    const r = Math.hypot(c1.x - c0.x, c1.y - c0.y);
+  if (paint.type === "GRADIENT_RADIAL" && pts.length >= 2) {
+    const c0 = pts[0];
+    const c1 = pts[1];
+    const r = Math.hypot((c1.x - c0.x) * sx, (c1.y - c0.y) * sy);
     defs.push(
-      `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${n(c0.x)}" cy="${n(c0.y)}" r="${n(r)}" gradientTransform="${M.svg(ctm)}">${stops}</radialGradient>`,
+      `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${n(c0.x * sx)}" cy="${n(c0.y * sy)}" r="${n(r)}">${stops}</radialGradient>`,
     );
     return `url(#${id})`;
   }
@@ -100,8 +113,12 @@ const shadowFilter = (e, id, pad) => {
   const c = e.color ?? { r: 0, g: 0, b: 0, a: 1 };
   const sigma = Math.max(0, (e.radius ?? 0) * SHADOW_SIGMA);
   const spread = e.spread ?? 0;
-  const grow = spread > 0 ? `<feMorphology in="SourceAlpha" operator="dilate" radius="${n(spread)}" result="a"/>` : "";
-  const src = spread > 0 ? "a" : "SourceAlpha";
+  const grow = spread > 0
+    ? `<feMorphology in="SourceAlpha" operator="dilate" radius="${n(spread)}" result="a"/>`
+    : spread < 0
+      ? `<feMorphology in="SourceAlpha" operator="erode" radius="${n(-spread)}" result="a"/>`
+      : "";
+  const src = spread !== 0 ? "a" : "SourceAlpha";
   return (
     `<filter id="${id}" x="${n(-pad)}" y="${n(-pad)}" width="${n(1 + 2 * pad)}" height="${n(1 + 2 * pad)}" filterUnits="objectBoundingBox">` +
     `${grow}<feGaussianBlur in="${src}" stdDeviation="${n(sigma)}" result="b"/>` +
@@ -121,7 +138,11 @@ const innerShadowFilter = (e, id, pad) => {
   const c = e.color ?? { r: 0, g: 0, b: 0, a: 1 };
   const sigma = Math.max(0, (e.radius ?? 0) * SHADOW_SIGMA);
   const spread = e.spread ?? 0;
-  const shrink = spread ? `<feMorphology in="inv0" operator="erode" radius="${n(spread)}" result="inv"/>` : `<feComponentTransfer in="inv0" result="inv"><feFuncA type="linear" slope="1"/></feComponentTransfer>`;
+  const shrink = spread > 0
+    ? `<feMorphology in="inv0" operator="dilate" radius="${n(spread)}" result="inv"/>`
+    : spread < 0
+      ? `<feMorphology in="inv0" operator="erode" radius="${n(-spread)}" result="inv"/>`
+      : `<feComponentTransfer in="inv0" result="inv"><feFuncA type="linear" slope="1"/></feComponentTransfer>`;
   return (
     `<filter id="${id}" x="${n(-pad)}" y="${n(-pad)}" width="${n(1 + 2 * pad)}" height="${n(1 + 2 * pad)}" filterUnits="objectBoundingBox">` +
     `<feComponentTransfer in="SourceAlpha" result="inv0"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>` +
@@ -135,8 +156,8 @@ const innerShadowFilter = (e, id, pad) => {
 
 
 const diamondDef = (paint, defs, id, ctm) => {
-  const t = paint.transform;
-  const stops = (paint.stops ?? [])
+  const t = paint.transform ?? paint.gradientTransform;
+  const stops = (paint.stops ?? paint.gradientStops ?? [])
     .slice()
     .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
     .map((s) => `<stop offset="${n(s.position ?? 0)}" stop-color="${hex(s.color ?? { r: 0, g: 0, b: 0 })}" stop-opacity="${n(s.color?.a ?? 1)}"/>`)
@@ -161,8 +182,8 @@ const diamondDef = (paint, defs, id, ctm) => {
 
 const angularDef = (paint, defs, id, ctm, ctx, node) => {
   ctx.report.approx("GRADIENT_ANGULAR wedge-fan", node);
-  const t = paint.transform;
-  const stops = (paint.stops ?? []).slice().sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+  const t = paint.transform ?? paint.gradientTransform;
+  const stops = (paint.stops ?? paint.gradientStops ?? []).slice().sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
   if (!stops.length) return null;
   const lerp = (a, b, k) => a + (b - a) * k;
   const sample = (pos) => {
@@ -210,7 +231,7 @@ const imagePaintDef = (paint, defs, id, ctx, node) => {
 };
 
 
-const paintAttr = (paint, node, ctx, ctm, channel = "fill") => {
+const paintAttr = (paint, node, ctx, ctm, w, h, channel = "fill") => {
   const a = paint.opacity ?? 1;
   const opAttr = channel === "stroke" ? "stroke-opacity" : "fill-opacity";
   if (paint.type === "SOLID") {
@@ -219,7 +240,7 @@ const paintAttr = (paint, node, ctx, ctm, channel = "fill") => {
     return `${channel}="${hex(c)}"${al < 1 ? ` ${opAttr}="${n(al)}"` : ""}`;
   }
   if (paint.type === "GRADIENT_LINEAR" || paint.type === "GRADIENT_RADIAL") {
-    const ref = gradientDef(paint, ctx.defs, `g${ctx.uid()}`, ctm);
+    const ref = gradientDef(paint, ctx.defs, `g${ctx.uid()}`, w, h);
     if (ref) return `${channel}="${ref}"${a < 1 ? ` ${opAttr}="${n(a)}"` : ""}`;
     ctx.report.gap(`paint ${paint.type}`, node);
     return null;
@@ -243,11 +264,14 @@ const paintAttr = (paint, node, ctx, ctm, channel = "fill") => {
   return null;
 };
 
-const fillAttrs = (node, ctx, ctm) => {
-  const paints = (Array.isArray(node.fillPaints) ? node.fillPaints : []).filter((p) => p && p.visible !== false);
+const fillPaintsOf = (node) => (Array.isArray(node.fillPaints) ? node.fillPaints : Array.isArray(node.fills) ? node.fills : []);
+const strokePaintsOf = (node) => (Array.isArray(node.strokePaints) ? node.strokePaints : Array.isArray(node.strokes) ? node.strokes : []);
+
+const fillAttrs = (node, ctx, ctm, w, h) => {
+  const paints = fillPaintsOf(node).filter((p) => p && p.visible !== false);
   const attrs = [];
   for (const p of paints) {
-    const attr = paintAttr(p, node, ctx, ctm);
+    const attr = paintAttr(p, node, ctx, ctm, w, h);
     if (attr) attrs.push(attr);
   }
   return attrs;
@@ -296,13 +320,13 @@ const renderNode = (node, ctx, outer) => {
 
   const kids = Array.isArray(node.children) ? node.children : [];
   const isText = node.type === "TEXT";
-  const hasShape = !isText && (visiblePaint(node.fillPaints) || visiblePaint(node.strokePaints) || node.type === "FRAME");
+  const hasShape = !isText && (visiblePaint(fillPaintsOf(node)) || visiblePaint(strokePaintsOf(node)) || node.type === "FRAME");
 
   let inner = "";
   if (hasShape) {
-    const attrs = fillAttrs(node, ctx, ctm);
-    const parts = shapeBody(node, ctx, ctm);
     const { w, h, r } = rectOf(node);
+    const fAttrs = fillAttrs(node, ctx, ctm, w, h);
+    const parts = shapeBody(node, ctx, ctm);
     const draw = (fillAttr) =>
       parts
         .map((part) => {
@@ -318,15 +342,12 @@ const renderNode = (node, ctx, outer) => {
       ctx.defs.push(shadowFilter(e, id, 0.5 + Math.min(1, ((e.radius ?? 0) + Math.abs(e.offset?.y ?? 0)) / Math.max(1, h))));
       inner += `<g filter="url(#${id})">${draw('fill="#000"')}</g>`;
     }
-    for (const attr of attrs) inner += draw(attr);
+    for (const attr of fAttrs) inner += draw(attr);
     if (node.cornerSmoothing > 0) ctx.report.gap(`cornerSmoothing ${node.cornerSmoothing}`, node);
 
     const strokeGeo = Array.isArray(node.strokeGeometry) ? node.strokeGeometry : [];
-    const strokePaints = (Array.isArray(node.strokePaints) ? node.strokePaints : []).filter((p) => p && p.visible !== false);
+    const strokePaints = strokePaintsOf(node).filter((p) => p && p.visible !== false);
     if (strokePaints.length && strokeGeo.length) {
-
-
-
       const align = String(node.strokeAlign ?? "CENTER").toUpperCase();
       let clipAttr = "";
       if (align === "INSIDE" || align === "OUTSIDE") {
@@ -349,7 +370,7 @@ const renderNode = (node, ctx, outer) => {
         })
         .join("");
       for (const p of strokePaints) {
-        const attr = paintAttr(p, node, ctx, ctm);
+        const attr = paintAttr(p, node, ctx, ctm, w, h);
         if (attr) inner += `<g${clipAttr}>${body.replaceAll("FILL", attr)}</g>`;
       }
     } else if (strokePaints.length) {
@@ -357,7 +378,7 @@ const renderNode = (node, ctx, outer) => {
       if (align !== "CENTER") ctx.report.approx("strokeAlign via centered stroke", node);
       const sw = node.strokeWeight ?? 1;
       for (const p of strokePaints) {
-        const attr = paintAttr(p, node, ctx, ctm, "stroke");
+        const attr = paintAttr(p, node, ctx, ctm, w, h, "stroke");
         if (attr) inner += draw(`fill="none" ${attr} stroke-width="${n(sw)}"`);
       }
     }
@@ -375,9 +396,9 @@ const renderNode = (node, ctx, outer) => {
     ctx.report.approx("text:no-shaping", node);
     const s = node;
     const fs = (s.fontSize?.value ?? s.fontSize ?? 14);
-    const fill = visiblePaint(node.fillPaints);
+    const fill = visiblePaint(fillPaintsOf(node));
     const color = fill?.color ? hex(fill.color) : "#000";
-    inner += `<text x="0" y="${n(fs * 0.8)}" font-family="${esc(s.fontName?.family ?? "sans-serif")}" font-size="${n(fs)}" fill="${color}">${esc(node.textData?.characters ?? "")}</text>`;
+    inner += `<text x="0" y="${n(fs * 0.8)}" font-family="${esc(s.fontName?.family ?? "sans-serif")}" font-size="${n(fs)}" fill="${color}">${esc(node.textData?.characters ?? node.characters ?? "")}</text>`;
   }
 
 
@@ -386,7 +407,7 @@ const renderNode = (node, ctx, outer) => {
   let pending = [];
   for (let i = 0; i < kids.length; i++) {
     const k = kids[i];
-    if (k && k.mask) { pending.push(k); continue; }
+    if (k && (k.mask || k.isMask)) { pending.push(k); continue; }
     if (pending.length) { regions.push({ masks: pending, kids: [] }); pending = []; }
     if (regions.length) regions[regions.length - 1].kids.push(k);
     else regions.push({ masks: [], kids: [k] });
@@ -397,7 +418,7 @@ const renderNode = (node, ctx, outer) => {
     if (!r.masks.length) { content += innerKids; continue; }
     const mid = `m${ctx.uid()}`;
     let md = "";
-    for (const m of r.masks) md += renderNode({ ...m, mask: false, effects: [] }, ctx, ctm);
+    for (const m of r.masks) md += renderNode({ ...m, mask: false, isMask: false, effects: [] }, ctx, ctm);
     ctx.defs.push(`<mask id="${mid}" maskUnits="userSpaceOnUse">${md.replace(/fill="[^"]*"/g, 'fill="#fff"')}</mask>`);
     content += `<g mask="url(#${mid})">${innerKids}</g>`;
   }
@@ -419,7 +440,17 @@ const renderNode = (node, ctx, outer) => {
   return `<g${attrs.length ? ` ${attrs.join(" ")}` : ""}>${content}</g>`;
 };
 
+const cloneDocTree = (node) => {
+  if (!node || typeof node !== "object") return node;
+  if (Array.isArray(node)) return node.map(cloneDocTree);
+  const copy = { ...node };
+  if (Array.isArray(node.children)) copy.children = node.children.map(cloneDocTree);
+  if (node.document && typeof node.document === "object") copy.document = cloneDocTree(node.document);
+  return copy;
+};
+
 const normalizeDoc = (doc) => {
+  const cloned = cloneDocTree(doc);
   const walk = (node, parentAbs) => {
     if (!node || typeof node !== "object") return;
     const size = node.size ?? { x: node.absoluteBoundingBox?.width ?? 0, y: node.absoluteBoundingBox?.height ?? 0 };
@@ -434,10 +465,10 @@ const normalizeDoc = (doc) => {
     if (!node.size) node.size = { x: size.x, y: size.y };
     for (const c of node.children ?? []) walk(c, { x: here.x, y: here.y });
   };
-  for (const page of (doc.document ?? doc).children ?? []) {
+  for (const page of (cloned.document ?? cloned).children ?? []) {
     for (const c of page.children ?? []) walk(c, { x: 0, y: 0 });
   }
-  return doc;
+  return cloned;
 };
 
 const renderCanon = (doc) => {

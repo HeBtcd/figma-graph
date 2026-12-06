@@ -183,6 +183,7 @@ namespace FigmaGraph
     public struct BlurData
     {
         public bool Enabled;
+        public string BlendMode;
         public double BlurRadius;
         public double BlurStartRadius;
         public double BlurOffsetX;
@@ -205,6 +206,7 @@ namespace FigmaGraph
         {
             BlurData data = new BlurData();
             data.Enabled = true;
+            data.BlendMode = "NORMAL";
             data.BlurOpType = "NORMAL";
             return data;
         }
@@ -214,9 +216,10 @@ namespace FigmaGraph
     public struct TextureData
     {
         public bool Enabled;
+        public string BlendMode;
         public double BlurRadius;
         public bool ClipToShape;
-        public int Seed;
+        public long Seed;
         public double NoiseSizeX;
 
         public bool IsEnabled
@@ -235,6 +238,7 @@ namespace FigmaGraph
         {
             TextureData data = new TextureData();
             data.Enabled = true;
+            data.BlendMode = "NORMAL";
             return data;
         }
     }
@@ -248,7 +252,7 @@ namespace FigmaGraph
         public double NoiseSizeX;
         public string NoiseType;
         public double SecondaryColorAlpha;
-        public int Seed;
+        public long Seed;
 
         public bool IsEnabled
         {
@@ -276,6 +280,7 @@ namespace FigmaGraph
     public struct GlassData
     {
         public bool Enabled;
+        public string BlendMode;
         public double BlurRadius;
         public double SecondaryColorAlpha;
         public double Splay;
@@ -302,6 +307,7 @@ namespace FigmaGraph
         {
             GlassData data = new GlassData();
             data.Enabled = true;
+            data.BlendMode = "NORMAL";
             return data;
         }
     }
@@ -310,6 +316,7 @@ namespace FigmaGraph
     public struct UnknownEffectData
     {
         public bool Enabled;
+        public string BlendMode;
         public string TypeName;
 
         public bool IsEnabled
@@ -328,6 +335,7 @@ namespace FigmaGraph
         {
             UnknownEffectData data = new UnknownEffectData();
             data.Enabled = true;
+            data.BlendMode = "NORMAL";
             data.TypeName = typeName;
             return data;
         }
@@ -781,6 +789,7 @@ namespace FigmaGraph
                 case PackedEffects.Discriminant.BackgroundBlur:
                 {
                     BlurData data = Blurs[effect.DataIndex];
+                    if (data.BlendMode != null) id["blendMode"] = data.BlendMode;
                     id["blurOpType"] = data.BlurOpType;
                     id["blurRadius"] = data.BlurRadius;
                     if (data.BlurOpType == "PROGRESSIVE")
@@ -794,6 +803,7 @@ namespace FigmaGraph
                 case PackedEffects.Discriminant.Texture:
                 {
                     TextureData data = Textures[effect.DataIndex];
+                    if (data.BlendMode != null) id["blendMode"] = data.BlendMode;
                     id["blurRadius"] = data.BlurRadius;
                     id["clipToShape"] = data.ClipToShape;
                     id["seed"] = data.Seed;
@@ -814,6 +824,7 @@ namespace FigmaGraph
                 case PackedEffects.Discriminant.Glass:
                 {
                     GlassData data = Glasses[effect.DataIndex];
+                    if (data.BlendMode != null) id["blendMode"] = data.BlendMode;
                     id["bevelSize"] = data.BevelSize;
                     id["blurRadius"] = data.BlurRadius;
                     id["chromaticAberration"] = data.ChromaticAberration;
@@ -823,6 +834,13 @@ namespace FigmaGraph
                     id["specularAngle"] = data.SpecularAngle;
                     id["specularIntensity"] = data.SpecularIntensity;
                     id["splay"] = data.Splay;
+                    break;
+                }
+                case PackedEffects.Discriminant.Unknown:
+                {
+                    UnknownEffectData data = UnknownEffects[effect.DataIndex];
+                    if (data.BlendMode != null) id["blendMode"] = data.BlendMode;
+                    if (data.TypeName != null) id["type"] = data.TypeName;
                     break;
                 }
             }

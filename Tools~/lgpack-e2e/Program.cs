@@ -90,10 +90,23 @@ namespace FigmaGraphLgpackE2E
                 if (graph.Effects.Kinds[r] == PackedEffects.Discriminant.DropShadow) dropRefCount++;
 
             string clips = "";
+            int paintRefsCount = 0;
+            int geomCount = 0;
+            int textCount = 0;
+            string radiiTag = "";
             if (graph.Profile != "effect-values")
             {
+                paintRefsCount = graph.Paints.Refs.Length;
+                geomCount = graph.Geometry.Count;
+                textCount = graph.Texts.Count;
                 for (int n = 0; n < graph.NodeCount; n++)
+                {
                     clips += (n > 0 ? "," : "") + graph.NodeId(n) + "=" + (graph.ClipsContent(n) ? "1" : "0");
+                    double[] cr = graph.CornerRadii(n);
+                    if (cr.Length != 4) throw new InvalidDataException("CornerRadii length != 4");
+                    if (n == target)
+                        radiiTag = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:0.###},{1:0.###},{2:0.###},{3:0.###}", cr[0], cr[1], cr[2], cr[3]);
+                }
             }
 
             DropShadowData[] drops = new DropShadowData[graph.Effects.DropShadows.Length];
@@ -108,7 +121,9 @@ namespace FigmaGraphLgpackE2E
                 ? string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:0.###},{1:0.###},{2:0.###}", graph.Effects.DropShadows[0].ColorR, graph.Effects.DropShadows[0].ColorG, graph.Effects.DropShadows[0].ColorB)
                 : "none";
 
-            Console.WriteLine("OK " + System.IO.Path.GetFileName(path) + " profile=" + graph.Profile + " nodes=" + graph.NodeCount + " drawnEffects=" + total + " dropTable=" + graph.Effects.DropShadows.Length + " dropRefs=" + dropRefCount + " dropRgb=" + dropRgb + " clips=[" + clips + "] requires=" + graph.Requires.Count);
+            string texSeed = graph.Effects.Textures.Length > 0 ? graph.Effects.Textures[0].Seed.ToString(System.Globalization.CultureInfo.InvariantCulture) : "none";
+
+            Console.WriteLine("OK " + System.IO.Path.GetFileName(path) + " profile=" + graph.Profile + " nodes=" + graph.NodeCount + " drawnEffects=" + total + " dropTable=" + graph.Effects.DropShadows.Length + " dropRefs=" + dropRefCount + " dropRgb=" + dropRgb + " texSeed=" + texSeed + " paintRefs=" + paintRefsCount + " geom=" + geomCount + " texts=" + textCount + " radii=[" + radiiTag + "] clips=[" + clips + "] requires=" + graph.Requires.Count);
         }
 
         private static void VerifyGeometryPipeline()

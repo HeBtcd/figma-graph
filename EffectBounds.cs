@@ -86,7 +86,7 @@ namespace FigmaGraph
                 return false;
             }
             double i = 1 / det;
-            result = new Vec2((m11 * point.X - m10 * point.Y) * i, (-m01 * point.X + m00 * point.Y) * i);
+            result = new Vec2((m11 * point.X - m01 * point.Y) * i, (-m10 * point.X + m00 * point.Y) * i);
             return true;
         }
     }

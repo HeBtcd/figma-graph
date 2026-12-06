@@ -216,10 +216,13 @@ namespace FigmaGraph
         private static void FlattenCubic(double[] p0, double[] c1, double[] c2, double[] p1,
             double tol, List<double> outp)
         {
+            int savedCount = outp.Count;
             double fl = Math.Min(Math.Abs(tol), 0.25);
             bool exhausted = false;
-            for (int retry = 0; retry <= MaxRetries; retry++)
+            for (int retry = 0; retry <= MaxRetries + 1; retry++)
             {
+                if (outp.Count > savedCount)
+                    outp.RemoveRange(savedCount, outp.Count - savedCount);
                 int pieces = 0;
                 bool overflow = false;
                 uint os = 0;

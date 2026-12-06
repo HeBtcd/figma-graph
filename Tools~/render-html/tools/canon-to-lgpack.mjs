@@ -321,11 +321,27 @@ function rootOf(input) {
   return input;
 }
 
-function corner(v, path) {
-  const value = Array.isArray(v) ? v[0] : v;
-  if (value === undefined || value === null) return 0;
-  if (typeof value !== "number" || !Number.isFinite(value)) fail(path, "expected finite cornerRadius");
-  return value;
+function cornerRadiiOf(node, path) {
+  const rect = pick(node, ["rectangleCornerRadii"]);
+  if (rect !== undefined) {
+    if (!Array.isArray(rect) || rect.length !== 4) fail(path, "expected rectangleCornerRadii array of length 4");
+    return rect.map((v) => {
+      if (typeof v !== "number" || !Number.isFinite(v)) fail(path, "expected finite rectangleCornerRadii entry");
+      return v;
+    });
+  }
+  const c = pick(node, ["cornerRadius"]);
+  if (c === undefined) return [0, 0, 0, 0];
+  if (Array.isArray(c)) {
+    if (c.length !== 1 && c.length !== 4) fail(path, "expected cornerRadius number or 4-element array");
+    const nums = c.map((v) => {
+      if (typeof v !== "number" || !Number.isFinite(v)) fail(path, "expected finite cornerRadius");
+      return v;
+    });
+    return nums.length === 1 ? [nums[0], nums[0], nums[0], nums[0]] : nums;
+  }
+  if (typeof c !== "number" || !Number.isFinite(c)) fail(path, "expected finite cornerRadius");
+  return [c, c, c, c];
 }
 function sizePart(node, axis, boxKey) {
   if (isObj(node.size) && typeof node.size[axis] === "number" && Number.isFinite(node.size[axis])) return node.size[axis];
@@ -394,7 +410,7 @@ export function buildHotGraph(input, options = {}) {
     visible: [], mask: [], maskType: [], clipsContent: [], opacity: [], blendMode: [],
     transform: { m00: [], m01: [], m02: [], m10: [], m11: [], m12: [] },
     size: { x: [], y: [] },
-    cornerRadius: [], cornerSmoothing: [],
+    cornerRadius: [], cornerRadii: { tl: [], tr: [], br: [], bl: [] }, cornerSmoothing: [],
     strokeWeight: [], strokeAlign: [], strokeCap: [], strokeJoin: [],
     fillPaintOffset: [], fillPaintCount: [], strokePaintOffset: [], strokePaintCount: [],
     effectOffset: [], effectCount: [],
@@ -476,7 +492,11 @@ export function buildHotGraph(input, options = {}) {
     nodes.transform.m00.push(m.m00); nodes.transform.m01.push(m.m01); nodes.transform.m02.push(m.m02);
     nodes.transform.m10.push(m.m10); nodes.transform.m11.push(m.m11); nodes.transform.m12.push(m.m12);
     nodes.size.x.push(sizePart(node, "x", "width")); nodes.size.y.push(sizePart(node, "y", "height"));
-    nodes.cornerRadius.push(corner(node.cornerRadius, p));
+    const radii = cornerRadiiOf(node, p);
+    const scalarCorner = typeof node.cornerRadius === "number" && Number.isFinite(node.cornerRadius) ? node.cornerRadius : radii[0];
+    nodes.cornerRadius.push(scalarCorner);
+    nodes.cornerRadii.tl.push(radii[0]); nodes.cornerRadii.tr.push(radii[1]);
+    nodes.cornerRadii.br.push(radii[2]); nodes.cornerRadii.bl.push(radii[3]);
     nodes.cornerSmoothing.push(num(node, ["cornerSmoothing"], 0, p));
     nodes.strokeWeight.push(num(node, ["strokeWeight"], 0, p));
     nodes.strokeAlign.push(str(node, ["strokeAlign"], "", p));
@@ -626,11 +646,19 @@ export function effectLocalDocument(input, rootId) {
     const chainChild = path[i + 1];
     const siblings = Array.isArray(path[i].children) ? path[i].children : [];
     const masks = [];
-    const chainIndex = siblings.indexOf(chainChild);
-    for (let j = chainIndex - 1; j >= 0; j--) {
-      const sibling = siblings[j];
-      if (!isObj(sibling) || !bool(sibling, ["mask", "isMask"], false, "document")) break;
-      masks.unshift(copyAppearanceTree(sibling));
+    if (!bool(chainChild, ["mask", "isMask"], false, "document")) {
+      const chainIndex = siblings.indexOf(chainChild);
+      let collecting = false;
+      for (let j = chainIndex - 1; j >= 0; j--) {
+        const sibling = siblings[j];
+        const sibMask = isObj(sibling) && bool(sibling, ["mask", "isMask"], false, "document");
+        if (sibMask) {
+          collecting = true;
+          masks.unshift(copyAppearanceTree(sibling));
+        } else if (collecting) {
+          break;
+        }
+      }
     }
     current.children = [...masks, child];
     child = current;
